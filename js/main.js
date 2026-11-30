@@ -214,6 +214,8 @@ function initReveal(reduceMotion) {
   const revealEls = document.querySelectorAll(".reveal");
   const about = document.querySelector(".about");
   const hero = document.querySelector(".hero");
+  const labMain = document.querySelector(".dobokulab-main");
+  const labAbout = document.querySelector(".dobokulab-top-about");
 
   function showReveal(el) {
     if (el.classList.contains("about")) {
@@ -230,6 +232,7 @@ function initReveal(reduceMotion) {
   }
 
   const heroReveals = hero ? hero.querySelectorAll(".reveal") : [];
+  const labIntro = labMain ? labMain.querySelectorAll(".reveal") : [];
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -243,18 +246,28 @@ function initReveal(reduceMotion) {
 
   revealEls.forEach((el) => {
     if (hero && hero.contains(el)) return;
+    if (labMain && labMain.contains(el)) return;
     observer.observe(el);
   });
 
   if (about) observer.observe(about);
 
+  const isInView = (el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+  };
+
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
       heroReveals.forEach(showReveal);
+      labIntro.forEach((el) => {
+        if (isInView(el)) showReveal(el);
+        else observer.observe(el);
+      });
     });
   });
 
-  if (!hero && !about) return;
+  if (!hero && !about && !labMain && !labAbout) return;
 
   let parallaxFrame = 0;
 
@@ -269,6 +282,19 @@ function initReveal(reduceMotion) {
       const center = rect.top + rect.height * 0.45 - window.innerHeight * 0.5;
       const shift = Math.max(-42, Math.min(42, -center * 0.045));
       about.style.setProperty("--about-shift", `${shift}px`);
+    }
+    if (labMain) {
+      const shift = Math.max(
+        -28,
+        Math.min(28, -labMain.getBoundingClientRect().top * 0.08)
+      );
+      labMain.style.setProperty("--lab-hero-shift", `${shift}px`);
+    }
+    if (labAbout) {
+      const rect = labAbout.getBoundingClientRect();
+      const center = rect.top + rect.height * 0.62 - window.innerHeight * 0.5;
+      const shift = Math.max(-24, Math.min(24, -center * 0.035));
+      labAbout.style.setProperty("--lab-about-shift", `${shift}px`);
     }
   };
 
