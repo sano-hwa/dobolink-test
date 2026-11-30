@@ -1887,7 +1887,7 @@ a.btn-pill--light:focus-visible {
 @media (min-width: 3000px) {
   .dobokulab-top-about {
     background:
-      url(../images/topabout_bg.png) no-repeat center bottom / 100%auto,
+      url(../images/topabout_bg.png) no-repeat center bottom / 100% auto,
       linear-gradient(
         0deg,
         rgba(236, 250, 254, 1) 0%,
@@ -1905,6 +1905,18 @@ a.btn-pill--light:focus-visible {
   .dobokulab-top-movie__header .dobokulab-btn,
   .dobokulab-top-article__header .dobokulab-btn {
     min-width: 240px;
+  }
+}
+@media (max-width: 1400px) {
+  .dobokulab-top-about {
+    background:
+      url(../images/topabout_bg.png) no-repeat center bottom / auto 59.78vw,
+      linear-gradient(
+        0deg,
+        rgba(236, 250, 254, 1) 0%,
+        rgba(236, 250, 254, 1) 50%,
+        rgba(112, 177, 198, 1) 100%
+      );
   }
 }
 @media (max-width: 1200px) {
@@ -2006,7 +2018,7 @@ a.btn-pill--light:focus-visible {
   }
 
   .dobokulab-top-about {
-    padding: 72px 0 150px;
+    padding: 72px 0 10vw;
   }
 
   .dobokulab-top-about__title {
