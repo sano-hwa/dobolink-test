@@ -350,17 +350,22 @@ function initPublish() {
     };
 
     const stackedQuery = window.matchMedia("(max-width: 1100px)");
+    const stackedGap = 16;
+    const stackedOffset = () => nav.offsetHeight + stackedGap;
 
     const syncOffset = () => {
       document.documentElement.style.setProperty(
         "--ad-nav-offset",
-        stackedQuery.matches ? `${nav.offsetHeight + 16}px` : "32px"
+        stackedQuery.matches ? `${stackedOffset()}px` : "32px"
       );
     };
 
     const update = () => {
       if (!sections.length) return;
-      const line = stackedQuery.matches ? nav.getBoundingClientRect().bottom + 8 : 120;
+      // アンカー着地はナビ下端 + stackedGap。判定線がそれより上だと押した項目の直前が残る。
+      const line = stackedQuery.matches
+        ? nav.getBoundingClientRect().bottom + stackedGap + 1
+        : 120;
       let current = sections[0];
       sections.forEach((section) => {
         if (section.getBoundingClientRect().top <= line) current = section;
@@ -381,7 +386,7 @@ function initPublish() {
         const target = document.querySelector(window.location.hash);
         if (!target) return;
         const top =
-          target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16;
+          target.getBoundingClientRect().top + window.scrollY - stackedOffset();
         window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
       });
     }
