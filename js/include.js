@@ -1,5 +1,21 @@
 const slots = [...document.querySelectorAll("[data-include]")];
 
+// js/include.js の位置がプロジェクトの起点。ドメイン直下でなくても同じ場所を指す。
+const siteRoot = (() => {
+  const src = document.currentScript?.src;
+  if (!src) return "";
+  const { pathname } = new URL(src);
+  const marker = "/js/include.js";
+  const at = pathname.lastIndexOf(marker);
+  return at === -1 ? "" : pathname.slice(0, at);
+})();
+
+const prefixSiteRoot = (value) => {
+  const path = value.trim();
+  if (!siteRoot || !path.startsWith("/") || path.startsWith("//")) return value;
+  return `${siteRoot}${path}`;
+};
+
 const load = async (slot) => {
   const url = new URL(slot.getAttribute("data-include"), document.baseURI);
   const response = await fetch(url);
@@ -15,6 +31,8 @@ const isRelativeAsset = (value) => {
 };
 
 const resolveAsset = (value, baseUrl) => {
+  const rooted = prefixSiteRoot(value);
+  if (rooted !== value) return rooted;
   if (!isRelativeAsset(value)) return value;
   const resolved = new URL(value.trim(), baseUrl);
   return `${resolved.pathname}${resolved.search}${resolved.hash}`;
@@ -42,6 +60,9 @@ const rewriteAssets = (root, baseUrl) => {
   });
   root.querySelectorAll("[poster]").forEach((el) => {
     el.setAttribute("poster", resolveAsset(el.getAttribute("poster"), baseUrl));
+  });
+  root.querySelectorAll("a[href], area[href]").forEach((el) => {
+    el.setAttribute("href", prefixSiteRoot(el.getAttribute("href")));
   });
 };
 
