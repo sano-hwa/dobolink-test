@@ -405,19 +405,12 @@ function initPublish() {
   const bubble = document.querySelector(".ad-bubble");
   const footer = document.querySelector(".site-footer");
   if (bubble && footer) {
-    const mobile = window.matchMedia("(max-width: 402px)");
-    let footerVisible = false;
-    const syncBubble = () => {
-      bubble.classList.toggle("is-hidden", mobile.matches && footerVisible);
-    };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        footerVisible = entry.isIntersecting;
-        syncBubble();
+        bubble.classList.toggle("is-hidden", entry.isIntersecting);
       });
     });
     observer.observe(footer);
-    mobile.addEventListener("change", syncBubble);
   }
 }
 
