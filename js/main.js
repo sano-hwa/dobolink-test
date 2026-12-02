@@ -329,12 +329,105 @@ function initBanner(reduceMotion) {
   bannerObserver.observe(footer);
 }
 
+function initPublish() {
+  const nav = document.querySelector(".ad-nav");
+  if (nav) {
+    const links = [...nav.querySelectorAll("a")];
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean)
+      .sort((a, b) => {
+        const position = a.compareDocumentPosition(b);
+        if (position & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+        if (position & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+        return 0;
+      });
+
+    const setCurrent = (id) => {
+      links.forEach((link) => {
+        link.classList.toggle("is-current", link.getAttribute("href") === `#${id}`);
+      });
+    };
+
+    const stackedQuery = window.matchMedia("(max-width: 1100px)");
+
+    const syncOffset = () => {
+      document.documentElement.style.setProperty(
+        "--ad-nav-offset",
+        stackedQuery.matches ? `${nav.offsetHeight + 16}px` : "32px"
+      );
+    };
+
+    const update = () => {
+      if (!sections.length) return;
+      const line = stackedQuery.matches ? nav.getBoundingClientRect().bottom + 8 : 120;
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.getBoundingClientRect().top <= line) current = section;
+      });
+      setCurrent(current.id);
+    };
+
+    syncOffset();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", () => {
+      syncOffset();
+      update();
+    });
+
+    if (window.location.hash && stackedQuery.matches) {
+      requestAnimationFrame(() => {
+        const target = document.querySelector(window.location.hash);
+        if (!target) return;
+        const top =
+          target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 16;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      });
+    }
+  }
+
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const tabs = [...root.querySelectorAll("[role='tab']")];
+    const panels = [...root.querySelectorAll("[role='tabpanel']")];
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item, itemIndex) => {
+          const selected = itemIndex === index;
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+          item.tabIndex = selected ? 0 : -1;
+          panels[itemIndex].hidden = !selected;
+        });
+      });
+    });
+  });
+
+  const bubble = document.querySelector(".ad-bubble");
+  const footer = document.querySelector(".site-footer");
+  if (bubble && footer) {
+    const mobile = window.matchMedia("(max-width: 402px)");
+    let footerVisible = false;
+    const syncBubble = () => {
+      bubble.classList.toggle("is-hidden", mobile.matches && footerVisible);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        footerVisible = entry.isIntersecting;
+        syncBubble();
+      });
+    });
+    observer.observe(footer);
+    mobile.addEventListener("change", syncBubble);
+  }
+}
+
 function initPage() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   initPickup(reduceMotion);
   initMenu();
   initReveal(reduceMotion);
   initBanner(reduceMotion);
+  initPublish();
 }
 
 if (window.__includesReady) {
