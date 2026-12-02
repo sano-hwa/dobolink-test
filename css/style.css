@@ -3699,7 +3699,7 @@ body:has(.ad-hero) {
 .ad-hero {
   position: relative;
   display: block;
-  width: 1512px;
+  width: 1520px;
   margin-inline: auto;
   min-height: 860px;
   padding: 0;
@@ -3807,14 +3807,14 @@ body:has(.ad-hero) {
   top: -26px;
   right: -16px;
   width: 69px;
-  height: 55px;
+  aspect-ratio: 69 / 55;
 }
 
 .ad-hero__mark--open {
   bottom: -22px;
   left: -28px;
-  width: 70px;
-  height: 55px;
+  width: 69px;
+  aspect-ratio: 69 / 55;
 }
 
 .ad-hero__book {
@@ -4495,51 +4495,448 @@ body:has(.ad-hero) {
   margin-top: 0.4em;
 }
 
-@media (max-width: 1100px) {
+/* 1520px未満は、1520pxのヒーローを段階的に縮小する。緑背景は右端まで伸ばす */
+@media (max-width: 1519px) {
   .ad-hero {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "title"
-      "visual"
-      "lead";
-    row-gap: 28px;
-    padding: 28px 15px 24px;
+    width: 1360px;
+    min-height: 769px;
   }
 
-  .ad-hero__panel {
-    display: none;
+  .ad-hero__title {
+    top: 115px;
+    left: 45px;
+    padding: 13px 27px;
+    font-size: 36px;
   }
 
-  .ad-hero__visual {
-    min-height: 460px;
-  }
-
-  .ad-hero__quote {
-    top: 12px;
-    right: 8px;
-    left: 48px;
-    min-height: 220px;
-    padding: 36px 24px 28px;
-  }
-
-  .ad-hero__quote p {
-    font-size: 28px;
-  }
-
-  .ad-hero__book {
-    bottom: 86px;
-    width: 104px;
+  .ad-hero__lead {
+    top: 249px;
+    left: 45px;
+    width: 533px;
   }
 
   .ad-hero__lead p {
-    width: auto;
-    padding: 0;
-    border: 0;
-    font-size: 16px;
-    line-height: 1.8;
-    white-space: normal;
+    padding: 13px 9px;
+    font-size: 21px;
   }
 
+  .ad-hero__panel {
+    top: 128px;
+    left: 643px;
+    right: calc((1360px - 100vw) / 2);
+    height: 470px;
+    border-radius: 27px 0 0 27px;
+  }
+
+  .ad-hero__quote {
+    top: 71px;
+    left: 767px;
+    width: 553px;
+    height: 336px;
+    min-height: 336px;
+    padding: 73px 59px 36px;
+  }
+
+  .ad-hero__quote p {
+    font-size: 48px;
+  }
+
+  .ad-hero__mark--close {
+    top: -23px;
+    right: -14px;
+    width: 62px;
+  }
+
+  .ad-hero__mark--open {
+    bottom: -20px;
+    left: -25px;
+    width: 62px;
+  }
+
+  .ad-hero__book {
+    top: 393px;
+    left: 565px;
+    width: 264px;
+  }
+
+  .ad-bubble {
+    right: 27px;
+    bottom: 27px;
+    width: 236px;
+    height: 109px;
+  }
+
+  .ad-bubble__shape {
+    width: 236px;
+    height: 109px;
+  }
+
+  .ad-bubble__text {
+    top: 21px;
+    left: 32px;
+    font-size: 21px;
+  }
+
+  .ad-bubble__book {
+    right: -20px;
+    width: 61px;
+    height: 58px;
+  }
+}
+
+@media (max-width: 1359px) {
+  .ad-hero {
+    width: 1200px;
+    min-height: 679px;
+  }
+
+  .ad-hero__title {
+    top: 101px;
+    left: 39px;
+    padding: 12px 24px;
+    font-size: 32px;
+  }
+
+  .ad-hero__lead {
+    top: 219px;
+    left: 39px;
+    width: 471px;
+  }
+
+  .ad-hero__lead p {
+    padding: 12px 8px;
+    font-size: 18px;
+  }
+
+  .ad-hero__panel {
+    top: 113px;
+    left: 568px;
+    right: calc((1200px - 100vw) / 2);
+    height: 414px;
+    border-radius: 24px 0 0 24px;
+  }
+
+  .ad-hero__quote {
+    top: 62px;
+    left: 677px;
+    width: 488px;
+    height: 296px;
+    min-height: 296px;
+    padding: 65px 52px 32px;
+  }
+
+  .ad-hero__quote p {
+    font-size: 43px;
+  }
+
+  .ad-hero__mark--close {
+    top: -21px;
+    right: -13px;
+    width: 54px;
+  }
+
+  .ad-hero__mark--open {
+    bottom: -17px;
+    left: -22px;
+    width: 54px;
+  }
+
+  .ad-hero__book {
+    top: 347px;
+    left: 498px;
+    width: 233px;
+  }
+
+  .ad-bubble {
+    right: 24px;
+    bottom: 24px;
+    width: 208px;
+    height: 96px;
+  }
+
+  .ad-bubble__shape {
+    width: 208px;
+    height: 96px;
+  }
+
+  .ad-bubble__text {
+    top: 19px;
+    left: 28px;
+    font-size: 19px;
+  }
+
+  .ad-bubble__book {
+    right: -17px;
+    width: 54px;
+    height: 51px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .ad-hero {
+    width: 1040px;
+    min-height: 588px;
+  }
+
+  .ad-hero__title {
+    top: 88px;
+    left: 34px;
+    padding: 10px 21px;
+    font-size: 27px;
+  }
+
+  .ad-hero__lead {
+    top: 190px;
+    left: 34px;
+    width: 408px;
+  }
+
+  .ad-hero__lead p {
+    padding: 10px 7px;
+    font-size: 16px;
+  }
+
+  .ad-hero__panel {
+    top: 98px;
+    left: 492px;
+    right: calc((1040px - 100vw) / 2);
+    height: 359px;
+    border-radius: 21px 0 0 21px;
+  }
+
+  .ad-hero__quote {
+    top: 54px;
+    left: 586px;
+    width: 423px;
+    height: 257px;
+    min-height: 257px;
+    padding: 56px 45px 27px;
+  }
+
+  .ad-hero__quote p {
+    font-size: 37px;
+  }
+
+  .ad-hero__mark--close {
+    top: -18px;
+    right: -11px;
+    width: 47px;
+  }
+
+  .ad-hero__mark--open {
+    bottom: -15px;
+    left: -19px;
+    width: 47px;
+  }
+
+  .ad-hero__book {
+    top: 300px;
+    left: 432px;
+    width: 202px;
+  }
+
+  .ad-bubble {
+    right: 21px;
+    bottom: 21px;
+    width: 181px;
+    height: 83px;
+  }
+
+  .ad-bubble__shape {
+    width: 181px;
+    height: 83px;
+  }
+
+  .ad-bubble__text {
+    top: 16px;
+    left: 25px;
+    font-size: 16px;
+  }
+
+  .ad-bubble__book {
+    right: -15px;
+    width: 47px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 1039px) {
+  .ad-hero {
+    width: 880px;
+    min-height: 498px;
+  }
+
+  .ad-hero__title {
+    top: 74px;
+    left: 29px;
+    padding: 9px 17px;
+    font-size: 23px;
+  }
+
+  .ad-hero__lead {
+    top: 161px;
+    left: 29px;
+    width: 350px;
+  }
+
+  .ad-hero__lead p {
+    padding: 9px 6px;
+    font-size: 14px;
+  }
+
+  .ad-hero__panel {
+    top: 83px;
+    left: 416px;
+    right: calc((880px - 100vw) / 2);
+    height: 304px;
+    border-radius: 17px 0 0 17px;
+  }
+
+  .ad-hero__quote {
+    top: 46px;
+    left: 496px;
+    width: 358px;
+    height: 217px;
+    min-height: 217px;
+    padding: 47px 38px 23px;
+  }
+
+  .ad-hero__quote p {
+    font-size: 31px;
+  }
+
+  .ad-hero__mark--close {
+    top: -15px;
+    right: -9px;
+    width: 40px;
+  }
+
+  .ad-hero__mark--open {
+    bottom: -13px;
+    left: -16px;
+    width: 40px;
+  }
+
+  .ad-hero__book {
+    top: 269px;
+    left: 391px;
+    width: 132px;
+  }
+
+  .ad-bubble {
+    right: 17px;
+    bottom: 17px;
+    width: 153px;
+    height: 71px;
+  }
+
+  .ad-bubble__shape {
+    width: 153px;
+    height: 71px;
+  }
+
+  .ad-bubble__text {
+    top: 14px;
+    left: 21px;
+    font-size: 14px;
+  }
+
+  .ad-bubble__book {
+    right: -13px;
+    width: 39px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 879px) {
+  .ad-hero {
+    width: 768px;
+    min-height: 435px;
+  }
+
+  .ad-hero__title {
+    top: 65px;
+    left: 25px;
+    padding: 8px 15px;
+    font-size: 20px;
+  }
+
+  .ad-hero__lead {
+    top: 140px;
+    left: 25px;
+    width: 301px;
+  }
+
+  .ad-hero__lead p {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+
+  .ad-hero__panel {
+    top: 72px;
+    left: 363px;
+    right: calc((768px - 100vw) / 2);
+    height: 265px;
+    border-radius: 15px 0 0 15px;
+  }
+
+  .ad-hero__quote {
+    top: 40px;
+    left: 433px;
+    width: 312px;
+    height: 189px;
+    min-height: 189px;
+    padding: 41px 33px 20px;
+  }
+
+  .ad-hero__quote p {
+    font-size: 27px;
+  }
+
+  .ad-hero__mark--close {
+    top: -13px;
+    right: -8px;
+    width: 35px;
+  }
+
+  .ad-hero__mark--open {
+    bottom: -11px;
+    left: -14px;
+    width: 35px;
+  }
+
+  .ad-hero__book {
+    top: 222px;
+    left: 319px;
+    width: 149px;
+  }
+
+  .ad-bubble {
+    right: 15px;
+    bottom: 15px;
+    width: 133px;
+    height: 62px;
+  }
+
+  .ad-bubble__shape {
+    width: 133px;
+    height: 62px;
+  }
+
+  .ad-bubble__text {
+    top: 12px;
+    left: 18px;
+    font-size: 12px;
+  }
+
+  .ad-bubble__book {
+    right: -11px;
+    width: 34px;
+    height: 33px;
+  }
+}
+
+@media (max-width: 1100px) {
   .ad-layout {
     display: block;
     width: 100%;
@@ -4588,7 +4985,8 @@ body:has(.ad-hero) {
     --shift: calc((100vw - 402px) / 365);
     position: relative;
     display: block;
-    min-height: calc(825px - 180 * var(--shift));
+    width: 100%;
+    min-height: 650px;
     padding: 0;
   }
 
@@ -4651,11 +5049,11 @@ body:has(.ad-hero) {
     top: 148px;
     left: calc(73.62px + 171 * var(--shift));
     right: auto;
-    width: 313.38px;
-    height: 190.16px;
-    min-height: 190.16px;
+    width: 300px;
+    height: 180px;
+    min-height: 180px;
     padding: 42px 34px 24px 32px;
-    border-radius: 4px 5px 19px 5px;
+    border-radius: 4px 5px 12px 5px;
   }
 
   .ad-hero__quote p {
@@ -4671,11 +5069,11 @@ body:has(.ad-hero) {
 
   .ad-hero__mark--close {
     top: -8px;
-    right: 7px;
+    right: -5px;
   }
 
   .ad-hero__mark--open {
-    bottom: 5px;
+    bottom: -7px;
     left: -7px;
   }
 
@@ -4687,11 +5085,6 @@ body:has(.ad-hero) {
   }
 
   .ad-bubble {
-    position: absolute;
-    top: calc(721px - 180 * var(--shift));
-    right: auto;
-    bottom: auto;
-    left: calc(204px + 369 * var(--shift));
     width: 180px;
     height: 80px;
   }
@@ -4926,9 +5319,9 @@ body:has(.ad-hero) {
   .ad-hero__quote {
     top: calc(148px * var(--s));
     left: calc(73.62px * var(--s));
-    width: calc(313.38px * var(--s));
-    height: calc(190.16px * var(--s));
-    min-height: calc(190.16px * var(--s));
+    width: calc(300px * var(--s));
+    height: calc(180px * var(--s));
+    min-height: calc(180px * var(--s));
     padding: calc(42px * var(--s)) calc(34px * var(--s)) calc(24px * var(--s))
       calc(32px * var(--s));
   }
@@ -4973,72 +5366,5 @@ body:has(.ad-hero) {
 
   .ad-bubble__book {
     width: calc(45px * var(--s));
-  }
-}
-
-@media (min-width: 1512px) {
-  .ad-hero {
-    position: relative;
-    display: block;
-    width: 1512px;
-    margin-inline: auto;
-    min-height: 860px;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .ad-hero__title {
-    position: absolute;
-    top: 128px;
-    left: 50px;
-    font-size: 40px;
-    padding: 15px 30px;
-  }
-
-  .ad-hero__lead {
-    position: absolute;
-    top: 278px;
-    left: 50px;
-    width: 596px;
-  }
-
-  .ad-hero__lead p {
-    font-size: 24px;
-    padding: 15px 10px;
-  }
-
-  .ad-hero__visual {
-    position: static;
-    height: 0;
-    min-height: 0;
-  }
-
-  .ad-hero__panel {
-    top: 143px;
-    left: 719px;
-    right: calc((1512px - 100vw) / 2);
-    width: auto;
-    height: 525px;
-  }
-
-  .ad-hero__quote {
-    top: 79px;
-    left: 857px;
-    right: auto;
-    width: 618px;
-    height: 375px;
-    min-height: 375px;
-    padding: 82px 66px 40px;
-  }
-
-  .ad-hero__quote p {
-    font-size: 54px;
-  }
-
-  .ad-hero__book {
-    top: 439px;
-    left: 631px;
-    bottom: auto;
-    width: 295px;
   }
 }
