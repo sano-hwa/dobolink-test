@@ -1129,6 +1129,8 @@ p {
 }
 
 .dobokulab-main {
+  position: relative;
+  z-index: 1;
   height: 100dvh;
   background:
     url(../images/dobokulab_main_bg.png) no-repeat center bottom / contain,
@@ -1148,25 +1150,238 @@ p {
   max-width: 90%;
 }
 
-.dobokulab-main__image {
+.dobokulab-main__visual {
   grid-area: image;
+  position: relative;
   align-self: center;
   justify-self: center;
-  max-width: 90%;
+  width: min(530px, 90%);
   translate: 0 var(--lab-hero-shift, 0px);
+}
+
+.dobokulab-main__image {
+  width: 100%;
   transform-origin: center bottom;
   animation: dobokulab-main-float 4.2s ease-in-out 1.1s infinite;
+}
+
+.dobokulab-intro {
+  position: absolute;
+  left: 9.8%;
+  top: 85.8%;
+  z-index: 2;
+  display: grid;
+  width: 73.8%;
+  aspect-ratio: 403.181 / 218.226;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--black);
+  container-type: inline-size;
+  transform-origin: 30% 90%;
+  animation: dobokulab-intro-float 3.1s ease-in-out 0.35s infinite;
+  transition: scale 0.3s ease;
+}
+
+.dobokulab-intro:hover,
+.dobokulab-intro:focus-visible {
+  scale: 1.04;
+}
+
+.dobokulab-intro:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+.dobokulab-intro__shape {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.dobokulab-intro__label {
+  grid-area: 1 / 1;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 10% 12% 12%;
+  pointer-events: none;
+}
+
+.dobokulab-intro__lead {
+  font-size: 6.14cqw;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.dobokulab-intro__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.4cqw;
+  margin-top: 1.4cqw;
+  color: var(--green);
+  font-size: 4.1cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.dobokulab-intro__more img {
+  width: 8.7cqw;
+  height: auto;
+}
+
+.lab-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.lab-modal[hidden] {
+  display: none;
+}
+
+.lab-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.lab-modal.is-open .lab-modal__backdrop {
+  opacity: 1;
+}
+
+.lab-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(975px, 100%);
+  opacity: 0;
+  scale: 0.94;
+  translate: 0 18px;
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lab-modal.is-open .lab-modal__panel {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+
+.lab-modal__close {
+  position: absolute;
+  top: -22px;
+  right: -25px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  transition: scale 0.3s ease;
+}
+
+.lab-modal__close:hover,
+.lab-modal__close:focus-visible {
+  scale: 1.06;
+}
+
+.lab-modal__close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.lab-modal__close img {
+  width: 22px;
+  height: 22px;
+}
+
+.lab-modal__dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 386px);
+  align-items: start;
+  column-gap: 16px;
+  width: 100%;
+  height: min(746px, calc(100dvh - 48px));
+  padding: 72px 36px 40px 55px;
+  overflow: auto;
+  background: #fff;
+  border: 5px solid var(--green);
+  border-radius: 30px;
+}
+
+.lab-modal__kana {
+  color: var(--green);
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.lab-modal__name {
+  margin-top: 4px;
+  color: var(--green);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lab-modal__text {
+  max-width: 473px;
+  margin-top: 28px;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.lab-modal__text p + p {
+  margin-top: 1em;
+}
+
+.lab-modal__character {
+  width: min(386px, 100%);
+  height: auto;
+  margin-top: 8px;
+  margin-right: -12px;
+  justify-self: end;
+  align-self: start;
+  pointer-events: none;
 }
 
 @keyframes dobokulab-main-float {
   0%,
   100% {
-    translate: 0 var(--lab-hero-shift, 0px);
+    translate: 0 0;
     rotate: -1.4deg;
   }
   50% {
-    translate: 0 calc(var(--lab-hero-shift, 0px) - 16px);
+    translate: 0 -16px;
     rotate: 1.4deg;
+  }
+}
+
+@keyframes dobokulab-intro-float {
+  0%,
+  100% {
+    translate: 0 8px;
+    rotate: 1.6deg;
+  }
+  50% {
+    translate: 0 -12px;
+    rotate: -2deg;
   }
 }
 
@@ -1324,6 +1539,7 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   .dobokulab-main__image,
+  .dobokulab-intro,
   .dobokulab-top-about__cloud,
   .dobokulab-top-about__cloud img {
     animation: none;
@@ -1821,7 +2037,7 @@ p {
   --reveal-delay: 0.06s;
 }
 
-.dobokulab-main__image.reveal {
+.dobokulab-main__visual.reveal {
   --reveal-delay: 0.16s;
 }
 
@@ -2005,6 +2221,17 @@ a.dobokulab-btn.reveal {
     width: 16px;
     margin-left: 5px;
   }
+  .dobokulab-main__list {
+    gap: 20px;
+  }
+  .dobokulab-main__list-link {
+    width: min(280px, 90%);
+    min-width: 260px;
+    height: 60px;
+    padding: 10px;
+    font-size: 32px;
+    line-height: 1;
+  }
 }
 
 @media (max-width: 1000px) {
@@ -2036,11 +2263,65 @@ a.dobokulab-btn.reveal {
     width: 100%;
   }
 
-  .dobokulab-main__image {
+  .dobokulab-main__visual {
     order: 2;
     width: min(268px, 72%);
-    max-width: none;
     margin-top: 12px;
+  }
+
+  .dobokulab-intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 94%;
+    margin: -6% auto 0;
+  }
+
+  .lab-modal {
+    padding: 16px;
+  }
+
+  .lab-modal__close {
+    top: -12px;
+    right: -6px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .lab-modal__close img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lab-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    padding: 28px 20px 16px;
+    border-width: 4px;
+    border-radius: 24px;
+  }
+
+  .lab-modal__kana {
+    font-size: 20px;
+  }
+
+  .lab-modal__name {
+    font-size: 40px;
+  }
+
+  .lab-modal__text {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .lab-modal__character {
+    width: min(220px, 68%);
+    margin: 8px auto 0;
+    align-self: center;
   }
 
   .dobokulab-main__list {
@@ -2050,15 +2331,6 @@ a.dobokulab-btn.reveal {
     gap: 20px;
     margin-top: 12px;
     width: 100%;
-  }
-
-  .dobokulab-main__list-link {
-    width: min(300px, 90%);
-    min-width: 280px;
-    height: 60px;
-    padding: 10px;
-    font-size: 32px;
-    line-height: 1;
   }
 
   .dobokulab-top-about {
@@ -2897,6 +3169,8 @@ a.dobokulab-btn.reveal {
   .menu-btn__line,
   .nav,
   .nav__panel,
+  .lab-modal__backdrop,
+  .lab-modal__panel,
   .pickup__track,
   .pickup__dot,
   .reveal,
@@ -2940,6 +3214,13 @@ a.dobokulab-btn.reveal {
   .about::after {
     opacity: 1;
     transform: none;
+  }
+
+  .lab-modal:not([hidden]) .lab-modal__backdrop,
+  .lab-modal:not([hidden]) .lab-modal__panel {
+    opacity: 1;
+    scale: 1;
+    translate: none;
   }
 }
 

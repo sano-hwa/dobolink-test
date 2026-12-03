@@ -28,13 +28,31 @@
     <div data-include="../include/menu.html"></div>
 
     <section class="dobokulab-main">
-      <img
-        src="../images/dobokurin_main.png"
-        alt=""
-        width="530"
-        height="auto"
-        class="dobokulab-main__image reveal"
-      />
+      <div class="dobokulab-main__visual reveal">
+        <img
+          src="../images/dobokurin_main.png"
+          alt=""
+          width="530"
+          height="783"
+          class="dobokulab-main__image"
+        />
+        <button
+          type="button"
+          class="dobokulab-intro"
+          data-intro-open
+          aria-haspopup="dialog"
+          aria-controls="lab-intro"
+          aria-expanded="false"
+        >
+          <img
+            class="dobokulab-intro__shape"
+            src="../images/dobokulab_intro_bubble.svg"
+            alt=""
+            width="403"
+            height="218"
+          />
+        </button>
+      </div>
       <h1 class="dobokulab-main__title reveal">
         <img
           src="../images/logo_dobokulab.svg"
@@ -322,6 +340,54 @@
       </div>
     </section>
     <div data-include="../include/footer.html"></div>
+
+    <div class="lab-modal" id="lab-intro" data-intro-modal hidden>
+      <div class="lab-modal__backdrop" data-intro-close></div>
+      <div class="lab-modal__panel">
+        <button
+          type="button"
+          class="lab-modal__close"
+          data-intro-close
+          aria-label="閉じる"
+        >
+          <img
+            src="../images/dobokulab_modal_close_x.svg"
+            alt=""
+            width="22"
+            height="22"
+          />
+        </button>
+        <div
+          class="lab-modal__dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lab-intro-title"
+        >
+          <div class="lab-modal__copy">
+            <p class="lab-modal__kana">どぼく　りん</p>
+            <h2 class="lab-modal__name" id="lab-intro-title">土木 凛</h2>
+            <div class="lab-modal__text">
+              <p>
+                テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。
+              </p>
+              <p>
+                テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。
+              </p>
+              <p>
+                テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。
+              </p>
+            </div>
+          </div>
+          <img
+            class="lab-modal__character"
+            src="../images/dobokurin_modal.png"
+            alt=""
+            width="386"
+            height="555"
+          />
+        </div>
+      </div>
+    </div>
 
     <script src="../js/include.js"></script>
     <script src="../js/main.js"></script>

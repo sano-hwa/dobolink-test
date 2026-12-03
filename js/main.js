@@ -175,7 +175,8 @@ function initMenu() {
     menuButton.classList.toggle("menu-btn--open", open);
     menuButton.setAttribute("aria-expanded", open ? "true" : "false");
     menuButton.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    document.body.classList.toggle("u-scroll-lock", open);
+    const introOpen = document.querySelector(".lab-modal:not([hidden])");
+    document.body.classList.toggle("u-scroll-lock", open || !!introOpen);
 
     if (open) {
       overlay.hidden = false;
@@ -419,6 +420,67 @@ function initPublish() {
   }
 }
 
+function initLabIntro() {
+  const modal = document.querySelector("[data-intro-modal]");
+  const openers = document.querySelectorAll("[data-intro-open]");
+  if (!modal || !openers.length) return;
+
+  const closeButton = modal.querySelector(".lab-modal__close");
+  let introOpen = false;
+  let lastFocus = null;
+  let closeTimer = 0;
+  let openFrame = 0;
+
+  function setScrollLock(open) {
+    const menuOpen = document.querySelector(".nav--open");
+    document.body.classList.toggle("u-scroll-lock", open || !!menuOpen);
+  }
+
+  function setIntro(open) {
+    if (open === introOpen) return;
+    introOpen = open;
+    window.clearTimeout(closeTimer);
+    window.cancelAnimationFrame(openFrame);
+    openers.forEach((opener) => {
+      opener.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    if (open) {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      setScrollLock(true);
+      openFrame = requestAnimationFrame(() => {
+        openFrame = requestAnimationFrame(() => {
+          if (!introOpen) return;
+          modal.classList.add("is-open");
+          closeButton.focus();
+        });
+      });
+      return;
+    }
+
+    modal.classList.remove("is-open");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    closeTimer = window.setTimeout(() => {
+      if (introOpen) return;
+      modal.hidden = true;
+      setScrollLock(false);
+    }, 450);
+  }
+
+  openers.forEach((opener) => {
+    opener.addEventListener("click", () => setIntro(true));
+  });
+
+  modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-intro-close]")) setIntro(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && introOpen) setIntro(false);
+  });
+}
+
 function initPage() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   initPickup(reduceMotion);
@@ -426,6 +488,7 @@ function initPage() {
   initReveal(reduceMotion);
   initBanner(reduceMotion);
   initPublish();
+  initLabIntro();
 }
 
 if (window.__includesReady) {
