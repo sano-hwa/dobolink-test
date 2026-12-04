@@ -6294,3 +6294,40 @@ body:has(.ad-hero) {
     font-size: 18px;
   }
 }
+
+.lab-articles--movie .lab-articles__title {
+  color: var(--orange);
+}
+
+.lab-articles--movie .lab-articles__mascot {
+  top: -12px;
+  left: calc(50% - 375px);
+  width: 209px;
+}
+
+.lab-articles--movie .lab-card {
+  border-color: var(--orange);
+}
+
+.lab-card__media {
+  position: relative;
+}
+
+.lab-card__play {
+  position: absolute;
+  top: calc(50% + 5px);
+  left: 50%;
+  width: 81.0509px;
+  height: 56.7384px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .lab-articles--movie .lab-articles__mascot {
+    top: auto;
+    left: auto;
+    width: 160px;
+  }
+}
