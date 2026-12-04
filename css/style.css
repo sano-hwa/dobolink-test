@@ -1167,20 +1167,22 @@ p {
 
 .dobokulab-intro {
   position: absolute;
-  left: 9.8%;
-  top: 85.8%;
+  right: 70px;
+  bottom: -50px;
   z-index: 2;
-  display: grid;
-  width: 73.8%;
-  aspect-ratio: 403.181 / 218.226;
   padding: 0;
-  border: 0;
-  background: transparent;
   color: var(--black);
-  container-type: inline-size;
-  transform-origin: 30% 90%;
-  animation: dobokulab-intro-float 3.1s ease-in-out 0.35s infinite;
   transition: scale 0.3s ease;
+  background-color: var(--green);
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: 0.2em;
+  display: block;
+  width: fit-content;
+  padding: 20px 30px;
+  line-height: 1;
+  font-family: var(--lubrifont);
+  border-radius: 80px;
 }
 
 .dobokulab-intro:hover,
@@ -1400,7 +1402,6 @@ p {
   background-color: var(--softred);
   color: #fff;
   font-size: 40px;
-  font-weight: 700;
   line-height: 1.6;
   padding: 10px 20px;
   border-radius: 80px;
@@ -2232,11 +2233,20 @@ a.dobokulab-btn.reveal {
     font-size: 32px;
     line-height: 1;
   }
+  .dobokulab-intro {
+    letter-spacing: 0.1em;
+    font-size: 26px;
+  }
 }
 
 @media (max-width: 1000px) {
   .dobokulab-top-about__txt {
     font-size: 18px;
+  }
+  .dobokulab-intro {
+    font-size: 22px;
+    padding: 10px 20px;
+    bottom: 0px;
   }
 }
 @media (max-width: 767px) {
@@ -2271,8 +2281,7 @@ a.dobokulab-btn.reveal {
 
   .dobokulab-intro {
     position: relative;
-    left: auto;
-    top: auto;
+    right: auto;
     width: 94%;
     margin: -6% auto 0;
   }
@@ -2642,6 +2651,13 @@ a.dobokulab-btn.reveal {
   }
   .dobokulab-top-about__txt {
     font-size: 14px;
+  }
+}
+
+
+@media (max-width: 380px) {
+  .dobokulab-intro {
+    font-size: 18px;
   }
 }
 
