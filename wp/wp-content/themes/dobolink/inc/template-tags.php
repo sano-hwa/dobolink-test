@@ -1,0 +1,263 @@
+<?php
+/**
+ * テンプレート用のヘルパー。
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function dobolink_uri( $path = '' ) {
+	$base = get_template_directory_uri();
+	if ( $path === '' ) {
+		return $base;
+	}
+	return $base . '/' . ltrim( $path, '/' );
+}
+
+function dobolink_asset_version( $path ) {
+	$file = get_template_directory() . '/' . ltrim( $path, '/' );
+	if ( file_exists( $file ) ) {
+		return (string) filemtime( $file );
+	}
+	return '1.0.0';
+}
+
+function dobolink_articles_url() {
+	return home_url( '/articles/' );
+}
+
+function dobolink_lab_articles_url() {
+	return home_url( '/dobokulab/articles/' );
+}
+
+function dobolink_movies_url() {
+	return home_url( '/dobokulab/movies/' );
+}
+
+function dobolink_publications_url() {
+	return home_url( '/publications/' );
+}
+
+function dobolink_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	return home_url( '/' . trim( $slug, '/' ) . '/' );
+}
+
+function dobolink_is_lab_post( $post = null ) {
+	$post = get_post( $post );
+	if ( ! $post ) {
+		return false;
+	}
+	return has_category( 'lab', $post );
+}
+
+/**
+ * 一覧や詳細の見出しに出すテーマ名。
+ * 振り分け用の「記事」「土木ラボ」以外のカテゴリーを優先する。
+ */
+function dobolink_topic_name( $post_id = null ) {
+	$categories = get_the_category( $post_id );
+	if ( ! $categories ) {
+		return '';
+	}
+	$structural = array( 'articles', 'lab' );
+	foreach ( $categories as $category ) {
+		if ( ! in_array( $category->slug, $structural, true ) ) {
+			return $category->name;
+		}
+	}
+	return $categories[0]->name;
+}
+
+function dobolink_summary( $words = 40 ) {
+	if ( has_excerpt() ) {
+		return get_the_excerpt();
+	}
+	return wp_trim_words( wp_strip_all_tags( get_the_content() ), $words, '…' );
+}
+
+function dobolink_youtube_id( $url ) {
+	$url = trim( (string) $url );
+	if ( $url === '' ) {
+		return '';
+	}
+	if ( preg_match( '/^[A-Za-z0-9_-]{11}$/', $url ) ) {
+		return $url;
+	}
+
+	$parts = wp_parse_url( $url );
+	if ( empty( $parts['host'] ) ) {
+		return '';
+	}
+
+	$host = strtolower( preg_replace( '/^www\./', '', $parts['host'] ) );
+	$path = isset( $parts['path'] ) ? trim( $parts['path'], '/' ) : '';
+
+	if ( $host === 'youtu.be' ) {
+		$id = strtok( $path, '/' );
+		return ( is_string( $id ) && preg_match( '/^[A-Za-z0-9_-]{11}$/', $id ) ) ? $id : '';
+	}
+
+	$hosts = array( 'youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com' );
+	if ( ! in_array( $host, $hosts, true ) ) {
+		return '';
+	}
+
+	if ( ! empty( $parts['query'] ) ) {
+		$query = array();
+		parse_str( $parts['query'], $query );
+		if ( ! empty( $query['v'] ) && preg_match( '/^[A-Za-z0-9_-]{11}$/', $query['v'] ) ) {
+			return $query['v'];
+		}
+	}
+
+	if ( preg_match( '#^(?:embed|shorts|live|v)/([A-Za-z0-9_-]{11})#', $path, $matches ) ) {
+		return $matches[1];
+	}
+
+	return '';
+}
+
+function dobolink_youtube_embed_url( $id, $autoplay = false ) {
+	if ( ! preg_match( '/^[A-Za-z0-9_-]{11}$/', (string) $id ) ) {
+		return '';
+	}
+	$args = array( 'rel' => '0' );
+	if ( $autoplay ) {
+		$args['autoplay'] = '1';
+	}
+	return 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $id ) . '?' . http_build_query( $args );
+}
+
+function dobolink_pagination() {
+	global $wp_query;
+	$total = isset( $wp_query->max_num_pages ) ? (int) $wp_query->max_num_pages : 0;
+	if ( $total < 2 ) {
+		return;
+	}
+
+	$current = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+	$pages   = array();
+
+	if ( $total <= 6 ) {
+		$pages = range( 1, $total );
+	} else {
+		$start = 2;
+		$end   = 5;
+		if ( $current >= 5 && $current <= $total - 3 ) {
+			$start = $current - 1;
+			$end   = $current + 1;
+		} elseif ( $current > $total - 3 ) {
+			$start = $total - 4;
+			$end   = $total - 1;
+		}
+		$pages[] = 1;
+		if ( $start > 2 ) {
+			$pages[] = 'ellipsis';
+		}
+		for ( $i = $start; $i <= $end; $i++ ) {
+			$pages[] = $i;
+		}
+		if ( $end < $total - 1 ) {
+			$pages[] = 'ellipsis';
+		}
+		$pages[] = $total;
+	}
+
+	echo '<nav class="pub-pager reveal" aria-label="ページ">';
+	foreach ( $pages as $page ) {
+		if ( $page === 'ellipsis' ) {
+			echo '<span class="pub-pager__ellipsis">・・・</span>';
+			continue;
+		}
+		$class = 'pub-pager__page';
+		$attr  = '';
+		if ( (int) $page === $current ) {
+			$class .= ' pub-pager__page--current';
+			$attr   = ' aria-current="page"';
+		}
+		printf(
+			'<a class="%1$s" href="%2$s"%3$s>%4$d</a>',
+			esc_attr( $class ),
+			esc_url( get_pagenum_link( $page, false ) ),
+			$attr,
+			(int) $page
+		);
+	}
+	echo '</nav>';
+}
+
+function dobolink_article_loop() {
+	if ( have_posts() ) {
+		echo '<ul class="article-list">';
+		while ( have_posts() ) {
+			the_post();
+			get_template_part( 'template-parts/card', 'article' );
+		}
+		echo '</ul>';
+		dobolink_pagination();
+		return;
+	}
+	echo '<p class="archive-empty">記事はまだありません。</p>';
+}
+
+function dobolink_pickup_slides() {
+	if ( ! is_front_page() ) {
+		return array();
+	}
+
+	$query  = new WP_Query(
+		array(
+			'post_type'           => 'post',
+			'posts_per_page'      => 6,
+			'category_name'       => 'articles',
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		)
+	);
+	$slides = array();
+
+	if ( $query->have_posts() ) {
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$image = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+			if ( ! $image ) {
+				$image = dobolink_uri( 'images/article-hero.jpg' );
+			}
+			$slides[] = array(
+				'title' => get_the_title(),
+				'text'  => dobolink_summary( 48 ),
+				'date'  => get_the_date( 'Y/m/d' ),
+				'image' => $image,
+				'alt'   => get_the_title(),
+				'focus' => 'center center',
+			);
+		}
+		wp_reset_postdata();
+	}
+
+	if ( ! $slides ) {
+		$slides[] = array(
+			'title' => '土木を、もっとおもしろく。',
+			'text'  => '技術、現場、歴史。土木の価値を、選び、編み、届けます。',
+			'date'  => '',
+			'image' => dobolink_uri( 'images/article-hero.jpg' ),
+			'alt'   => '',
+			'focus' => 'center center',
+		);
+	}
+
+	return $slides;
+}
+
+function dobolink_arrow( $file, $class ) {
+	printf(
+		'<img class="%1$s" src="%2$s" alt="" width="16" height="18" />',
+		esc_attr( $class ),
+		esc_url( dobolink_uri( 'images/' . $file ) )
+	);
+}

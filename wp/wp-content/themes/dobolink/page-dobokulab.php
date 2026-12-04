@@ -1,0 +1,179 @@
+<?php
+/**
+ * Template Name: 教えて！みんなの土木ラボ
+ */
+get_header();
+
+$lab_movies = new WP_Query(
+	array(
+		'post_type'      => 'movies',
+		'posts_per_page' => 3,
+		'no_found_rows'  => true,
+	)
+);
+$lab_posts = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'posts_per_page'      => 3,
+		'category_name'       => 'lab',
+		'no_found_rows'       => true,
+		'ignore_sticky_posts' => true,
+	)
+);
+$img = static function ( $file ) {
+	return esc_url( dobolink_uri( 'images/' . $file ) );
+};
+?>
+<section class="dobokulab-main">
+  <div class="dobokulab-main__visual reveal">
+    <img src="<?php echo $img( 'dobokurin_main.png' ); ?>" alt="" width="530" height="783" class="dobokulab-main__image" />
+    <button type="button" class="dobokulab-intro" data-intro-open aria-haspopup="dialog" aria-controls="lab-intro" aria-expanded="false">自己紹介はこちら</button>
+  </div>
+  <h1 class="dobokulab-main__title reveal">
+    <img src="<?php echo $img( 'logo_dobokulab.svg' ); ?>" alt="教えて！みんなの土木ラボ～くらしの中で発見する！土木の世界～" width="785" height="auto" class="dobokulab-main__title-image" />
+  </h1>
+  <ul class="dobokulab-main__list">
+    <li class="dobokulab-main__list-item reveal">
+      <a href="#movie" class="dobokulab-main__list-link">動画で学ぼう</a>
+    </li>
+    <li class="dobokulab-main__list-item reveal">
+      <a href="#article" class="dobokulab-main__list-link">読んで学ぼう</a>
+    </li>
+  </ul>
+</section>
+
+<section class="dobokulab-top-about">
+  <div class="dobokulab-top-about__sky" aria-hidden="true">
+    <div class="dobokulab-top-about__cloud dobokulab-top-about__cloud--1"><img src="<?php echo $img( 'cloud_01.svg' ); ?>" alt="" width="209" height="107" /></div>
+    <div class="dobokulab-top-about__cloud dobokulab-top-about__cloud--2"><img src="<?php echo $img( 'cloud_02.svg' ); ?>" alt="" width="194" height="151" /></div>
+    <div class="dobokulab-top-about__cloud dobokulab-top-about__cloud--3"><img src="<?php echo $img( 'cloud_03.svg' ); ?>" alt="" width="179" height="109" /></div>
+    <div class="dobokulab-top-about__cloud dobokulab-top-about__cloud--4"><img src="<?php echo $img( 'cloud_04.svg' ); ?>" alt="" width="187" height="91" /></div>
+    <div class="dobokulab-top-about__cloud dobokulab-top-about__cloud--5"><img src="<?php echo $img( 'cloud_05.svg' ); ?>" alt="" width="187" height="91" /></div>
+  </div>
+  <h2 class="dobokulab-top-about__title reveal">
+    <img src="<?php echo $img( 'about_dobokulab.svg' ); ?>" alt="みんなの土木ラボとは？" width="745" height="auto" />
+  </h2>
+  <p class="dobokulab-top-about__disc reveal">土木をもっと<br />身近に感じよう</p>
+  <div class="dobokulab-top-about__content">
+    <p class="dobokulab-top-about__txt reveal reveal--left">
+      「みんなの土木ラボ」は、道路や橋、トンネル、ダム、水道など、私たちの暮らしを支える「土木」について、動画や記事で楽しく学べる情報サイトです。<br />
+      <br />
+      身近なまちのなかにある土木のはたらきを知り、社会を支える技術の大切さや、未来のまちづくりのヒントを見つけましょう。
+    </p>
+    <img src="<?php echo $img( 'dobokurin_topabout.png' ); ?>" alt="" width="400" height="auto" class="dobokulab-top-about__img reveal reveal--right" />
+  </div>
+</section>
+
+<section class="dobokulab-top-movie" id="movie">
+  <div class="dobokulab-top-movie__header">
+    <h2 class="dobokulab-top-movie__title reveal reveal--left">
+      <picture class="dobokulab-top-movie__picture">
+        <source srcset="<?php echo $img( 'dobokulab_top_movie_title_sp.svg' ); ?>" media="(max-width: 767px)" />
+        <img src="<?php echo $img( 'dobokulab_top_movie_title_pc.svg' ); ?>" alt="動画で学ぼう" width="745" height="auto" />
+      </picture>
+    </h2>
+    <a href="<?php echo esc_url( dobolink_movies_url() ); ?>" class="dobokulab-btn reveal">
+      <span class="dobokulab-btn__label">すべて見る</span>
+      <span class="dobokulab-btn__label dobokulab-btn__label--sp">もっと見る</span>
+    </a>
+  </div>
+  <?php if ( $lab_movies->have_posts() ) : ?>
+    <ul class="dobokulab-top-movie__list">
+      <?php
+      while ( $lab_movies->have_posts() ) :
+        $lab_movies->the_post();
+        $youtube_id = dobolink_youtube_id( get_post_meta( get_the_ID(), 'youtube_url', true ) );
+        $embed      = dobolink_youtube_embed_url( $youtube_id );
+        ?>
+        <li class="dobokulab-top-movie__list-item reveal">
+          <p class="dobokulab-top-movie__list-text"><?php the_title(); ?></p>
+          <?php if ( $embed ) : ?>
+            <div class="dobokulab-top-movie__list-youtube">
+              <iframe width="560" height="315" src="<?php echo esc_url( $embed ); ?>" title="<?php the_title_attribute(); ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+          <?php endif; ?>
+        </li>
+      <?php endwhile; ?>
+    </ul>
+    <?php wp_reset_postdata(); ?>
+  <?php endif; ?>
+</section>
+
+<section class="dobokulab-top-article" id="article">
+  <div class="dobokulab-top-article__container">
+    <div class="dobokulab-top-article__header">
+      <h2 class="dobokulab-top-article__title reveal reveal--right">
+        <picture class="dobokulab-top-article__picture">
+          <source srcset="<?php echo $img( 'dobokulab_top_article_title_sp.svg' ); ?>" media="(max-width: 767px)" />
+          <img src="<?php echo $img( 'dobokulab_top_article_title_pc.svg' ); ?>" alt="読んで学ぼう" width="745" height="auto" />
+        </picture>
+      </h2>
+      <a href="<?php echo esc_url( dobolink_lab_articles_url() ); ?>" class="dobokulab-btn reveal">
+        <span class="dobokulab-btn__label">すべて見る</span>
+        <span class="dobokulab-btn__label dobokulab-btn__label--sp">もっと見る</span>
+      </a>
+    </div>
+    <?php if ( $lab_posts->have_posts() ) : ?>
+      <ul class="dobokulab-top-article__list">
+        <?php
+        while ( $lab_posts->have_posts() ) :
+          $lab_posts->the_post();
+          $thumb = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+          if ( ! $thumb ) {
+            $thumb = dobolink_uri( 'images/article-hero.jpg' );
+          }
+          ?>
+          <li class="dobokulab-top-article__list-item reveal">
+            <a href="<?php the_permalink(); ?>" class="dobokulab-top-article__list-link">
+              <img src="<?php echo esc_url( $thumb ); ?>" alt="" width="45%" height="auto" class="dobokulab-top-article__list-img" />
+              <dl class="dobokulab-top-article__list-content">
+                <dt class="dobokulab-top-article__list-title"><?php the_title(); ?></dt>
+                <dd class="dobokulab-top-article__list-dd">
+                  <p class="dobokulab-top-article__list-text"><?php echo esc_html( dobolink_summary( 40 ) ); ?></p>
+                  <span class="dobokulab-top-article__list-morebtn">もっと見る</span>
+                </dd>
+              </dl>
+            </a>
+          </li>
+        <?php endwhile; ?>
+      </ul>
+      <?php wp_reset_postdata(); ?>
+    <?php endif; ?>
+  </div>
+  <div class="dobokulab-top-article__search reveal">
+    <p class="dobokulab-top-article__search-title">知りたいテーマからさがそう</p>
+    <ul class="dobokulab-top-article__search-list">
+      <?php
+      $themes = array( '土木とは？', '移動', '水と自然', '防災', '仕事' );
+      foreach ( $themes as $theme ) :
+        ?>
+        <li class="dobokulab-top-article__search-item">
+          <a href="<?php echo esc_url( dobolink_lab_articles_url() ); ?>" class="dobokulab-top-article__search-link"><?php echo esc_html( $theme ); ?></a>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </div>
+</section>
+
+<div class="lab-modal" id="lab-intro" data-intro-modal hidden>
+  <div class="lab-modal__backdrop" data-intro-close></div>
+  <div class="lab-modal__panel">
+    <button type="button" class="lab-modal__close" data-intro-close aria-label="閉じる">
+      <img src="<?php echo $img( 'dobokulab_modal_close_x.svg' ); ?>" alt="" width="22" height="22" />
+    </button>
+    <div class="lab-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="lab-intro-title">
+      <div class="lab-modal__copy">
+        <p class="lab-modal__kana">どぼく　りん</p>
+        <h2 class="lab-modal__name" id="lab-intro-title">土木 凛</h2>
+        <div class="lab-modal__text">
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
+          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
+        </div>
+      </div>
+      <img class="lab-modal__character" src="<?php echo $img( 'dobokurin_modal.png' ); ?>" alt="" width="386" height="555" />
+    </div>
+  </div>
+</div>
+<?php
+get_footer();

@@ -1,0 +1,186 @@
+<?php
+get_header();
+
+$home_articles = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'posts_per_page'      => 3,
+		'category_name'       => 'articles',
+		'no_found_rows'       => true,
+		'ignore_sticky_posts' => true,
+	)
+);
+$home_books = new WP_Query(
+	array(
+		'post_type'      => 'publications',
+		'posts_per_page' => 5,
+		'no_found_rows'  => true,
+	)
+);
+?>
+<header class="hero">
+  <div class="hero__brand">
+    <p class="tagline reveal">
+      <span class="tagline__text">土木を、もっと<span class="tagline__em">おもしろく。</span></span>
+      <img class="tagline__line" src="<?php echo esc_url( dobolink_uri( 'images/catch-line.svg' ) ); ?>" alt="" width="308" height="33" />
+    </p>
+    <img class="brand-logo reveal" src="<?php echo esc_url( dobolink_uri( 'images/logo-dobolink.svg' ) ); ?>" alt="DOBOLINK" width="416" height="67" />
+    <p class="brand-lead reveal">技術、現場、歴史。土木の価値を、選び、編み、届けます。</p>
+  </div>
+
+  <figure class="hero__visual reveal reveal--scale"></figure>
+
+  <section class="pickup reveal" aria-label="ピックアップ">
+    <p class="pickup__label">PICK UP</p>
+    <div class="pickup__card">
+      <div class="pickup__window">
+        <div class="pickup__track"></div>
+      </div>
+    </div>
+    <div class="pickup__nav">
+      <div class="pickup__dots" role="tablist" aria-label="ピックアップのスライド"></div>
+      <p class="pickup__count" data-pickup-count></p>
+    </div>
+  </section>
+</header>
+
+<main class="top">
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__inner">
+      <div class="about__label reveal">
+        <img class="about__mark" src="<?php echo esc_url( dobolink_uri( 'images/bracket-left.svg' ) ); ?>" alt="" width="13" height="21" />
+        <p class="about__label-text">当サイトについて</p>
+        <img class="about__mark" src="<?php echo esc_url( dobolink_uri( 'images/bracket-right.svg' ) ); ?>" alt="" width="13" height="21" />
+      </div>
+      <p class="about__en reveal">About</p>
+      <div class="about__layout">
+        <div class="about__copy">
+          <h2 class="about__title reveal" id="about-title">
+            <span class="about__line">土木を、</span><span class="about__line about__line--accent">もっと<ruby>おもしろく<rt>・・・・・</rt></ruby>。</span>
+          </h2>
+          <div class="about__box reveal">
+            <p>「（サイト名）」は、「土木を、もっとおもしろく。」をテーマにしたオウンドメディアです。</p>
+            <p>技術、現場、歴史。土木の価値を、選び、編み、届けます。</p>
+            <p>
+              サイト説明が入ります。サイト説明が入ります。<br />サイト説明が入ります。サイト説明が入ります。サイト説明が入ります。<br />サイト説明が入ります。<br />サイト説明が入ります。サイト説明が入ります。サイト説明が入ります。サイト説明が入ります。
+            </p>
+          </div>
+          <a class="btn-pill reveal" href="<?php echo esc_url( dobolink_page_url( 'about' ) ); ?>">詳しくみる<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="articles" id="articles" aria-labelledby="articles-title">
+    <div class="articles__layout">
+      <div class="articles__intro">
+        <div class="articles__heading reveal">
+          <p class="eyebrow">今、読んでほしい土木情報</p>
+          <h2 class="display" id="articles-title">Articles</h2>
+        </div>
+        <a class="btn-pill reveal" href="<?php echo esc_url( dobolink_articles_url() ); ?>">詳しくみる<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+      </div>
+      <div class="articles__list">
+        <?php
+        $article_index = 0;
+        if ( $home_articles->have_posts() ) :
+          while ( $home_articles->have_posts() ) :
+            $home_articles->the_post();
+            $flip         = $article_index % 2 === 1;
+            $photo_reveal = $flip ? 'reveal reveal--left' : 'reveal reveal--right';
+            $copy_reveal  = $flip ? 'reveal reveal--right' : 'reveal reveal--left';
+            $topic        = dobolink_topic_name();
+            $image        = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+            if ( ! $image ) {
+              $image = dobolink_uri( 'images/article-hero.jpg' );
+            }
+            ?>
+            <article class="article<?php echo $flip ? ' article--flip' : ''; ?>">
+              <img class="article__photo <?php echo esc_attr( $photo_reveal ); ?>" src="<?php echo esc_url( $image ); ?>" alt="" width="1800" height="1350" />
+              <div class="article__copy <?php echo esc_attr( $copy_reveal ); ?>">
+                <div class="article__meta">
+                  <?php if ( $topic !== '' ) : ?>
+                    <span class="article__category"><?php echo esc_html( $topic ); ?></span>
+                  <?php endif; ?>
+                  <time class="article__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time>
+                </div>
+                <h3 class="article__title"><?php the_title(); ?></h3>
+                <div class="article__foot">
+                  <p class="article__text"><?php echo esc_html( dobolink_summary( 40 ) ); ?></p>
+                  <a class="text-link" href="<?php the_permalink(); ?>">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>" alt="" width="40" height="40" /></a>
+                </div>
+              </div>
+            </article>
+            <?php
+            $article_index++;
+          endwhile;
+          wp_reset_postdata();
+        endif;
+        ?>
+      </div>
+    </div>
+  </section>
+
+  <section class="publications" id="publications" aria-labelledby="publications-title">
+    <div class="publications__head reveal">
+      <div>
+        <p class="eyebrow">土木を知る一冊を、ここから。</p>
+        <h2 class="display" id="publications-title">Publications</h2>
+      </div>
+      <a class="btn-pill btn-pill--light" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-dark.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+    </div>
+
+    <?php if ( $home_books->have_posts() ) : ?>
+      <?php
+      $home_books->the_post();
+      $cover = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+      if ( ! $cover ) {
+        $cover = dobolink_uri( 'images/publication-cover.jpg' );
+      }
+      $lead = get_post_field( 'post_excerpt', get_the_ID() );
+      ?>
+      <div class="featured reveal">
+        <img class="featured__cover" src="<?php echo esc_url( $cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
+        <div class="featured__copy">
+          <p class="featured__label"><?php echo wp_kses( nl2br( esc_html( get_the_title() ) ), array( 'br' => array() ) ); ?></p>
+          <?php if ( $lead ) : ?>
+            <p class="featured__lead"><?php echo wp_kses( nl2br( esc_html( $lead ) ), array( 'br' => array() ) ); ?></p>
+          <?php endif; ?>
+          <a class="text-link text-link--light" href="<?php the_permalink(); ?>">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle-light.svg' ) ); ?>" alt="" width="40" height="40" /></a>
+        </div>
+      </div>
+
+      <?php if ( $home_books->have_posts() ) : ?>
+        <ul class="book-list">
+          <?php
+          while ( $home_books->have_posts() ) :
+            $home_books->the_post();
+            $item_cover = get_the_post_thumbnail_url( get_the_ID(), 'medium_large' );
+            if ( ! $item_cover ) {
+              $item_cover = dobolink_uri( 'images/publication-cover.jpg' );
+            }
+            $item_excerpt = get_post_field( 'post_excerpt', get_the_ID() );
+            ?>
+            <li class="book-list__item reveal">
+              <a class="book-list__link" href="<?php the_permalink(); ?>">
+                <img class="book-list__cover" src="<?php echo esc_url( $item_cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
+                <p class="book-list__text">
+                  <?php echo esc_html( get_the_title() ); ?>
+                  <?php if ( $item_excerpt ) : ?>
+                    <br /><?php echo wp_kses( nl2br( esc_html( $item_excerpt ) ), array( 'br' => array() ) ); ?>
+                  <?php endif; ?>
+                </p>
+              </a>
+            </li>
+          <?php endwhile; ?>
+        </ul>
+      <?php endif; ?>
+      <?php wp_reset_postdata(); ?>
+    <?php endif; ?>
+  </section>
+</main>
+<a class="hero__banner reveal" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">
+  <img class="hero__banner-image" src="<?php echo esc_url( dobolink_uri( 'images/banner.png' ) ); ?>" alt="教えて！みんなの土木ラボ　くらしの中で発見する！土木の世界" width="530" height="211" />
+</a>
+<?php
+get_footer();

@@ -1,0 +1,12 @@
+/*
+Theme Name: DOBOLINK
+Author: 株式会社オフィス・スペース
+Description: 土木を、もっとおもしろく。記事は投稿、書籍は publications、土木ラボの動画は movies です。
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: dobolink
+*/
+
+/* 表示用のCSSは css/style.css を読み込みます。 */

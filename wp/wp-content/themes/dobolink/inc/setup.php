@@ -1,0 +1,173 @@
+<?php
+/**
+ * テーマの初期設定、固定ページ、スタイルとスクリプト。
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function dobolink_body_class( $classes ) {
+	if ( is_singular( 'post' ) ) {
+		$classes[] = dobolink_is_lab_post() ? 'is-lab-article' : 'is-dobolink-article';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'dobolink_body_class' );
+
+function dobolink_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support(
+		'html5',
+		array( 'search-form', 'gallery', 'caption', 'style', 'script' )
+	);
+	add_image_size( 'dobolink-card', 760, 488, true );
+}
+add_action( 'after_setup_theme', 'dobolink_setup' );
+
+function dobolink_resource_hints( $urls, $relation ) {
+	if ( $relation === 'preconnect' ) {
+		$urls[] = array( 'href' => 'https://fonts.googleapis.com' );
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'dobolink_resource_hints', 10, 2 );
+
+function dobolink_enqueue() {
+	wp_enqueue_style(
+		'dobolink-fonts',
+		'https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=WDXL+Lubrifont+JP+N&family=Zen+Maru+Gothic:wght@700;900&display=swap',
+		array(),
+		null
+	);
+	wp_enqueue_style(
+		'dobolink',
+		dobolink_uri( 'css/style.css' ),
+		array( 'dobolink-fonts' ),
+		dobolink_asset_version( 'css/style.css' )
+	);
+	wp_enqueue_script(
+		'dobolink-main',
+		dobolink_uri( 'js/main.js' ),
+		array(),
+		dobolink_asset_version( 'js/main.js' ),
+		true
+	);
+	wp_add_inline_script(
+		'dobolink-main',
+		'window.DOBOLINK = ' . wp_json_encode(
+			array(
+				'pickup' => dobolink_pickup_slides(),
+			)
+		) . ';',
+		'before'
+	);
+}
+add_action( 'wp_enqueue_scripts', 'dobolink_enqueue' );
+
+function dobolink_noscript_css() {
+	echo "<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>\n";
+}
+add_action( 'wp_head', 'dobolink_noscript_css', 20 );
+
+function dobolink_ensure_terms() {
+	if ( ! term_exists( 'articles', 'category' ) ) {
+		wp_insert_term(
+			'記事',
+			'category',
+			array(
+				'slug'        => 'articles',
+				'description' => 'DOBOLINKの記事（/articles/）',
+			)
+		);
+	}
+	if ( ! term_exists( 'lab', 'category' ) ) {
+		wp_insert_term(
+			'土木ラボ',
+			'category',
+			array(
+				'slug'        => 'lab',
+				'description' => 'みんなの土木ラボの記事（/dobokulab/articles/）',
+			)
+		);
+	}
+
+	$articles = get_category_by_slug( 'articles' );
+	$default  = get_category( (int) get_option( 'default_category' ) );
+	if ( $articles && $default && $default->slug === 'uncategorized' ) {
+		update_option( 'default_category', (int) $articles->term_id );
+	}
+}
+
+function dobolink_ensure_pages() {
+	$pages = array(
+		'about'     => array(
+			'title'    => 'DOBOLINKとは',
+			'template' => 'page-about.php',
+		),
+		'terms'     => array(
+			'title'    => '利用規約',
+			'template' => 'page-terms.php',
+		),
+		'publish'   => array(
+			'title'    => 'メディア掲載について',
+			'template' => 'page-publish.php',
+		),
+		'dobokulab' => array(
+			'title'    => '教えて！みんなの土木ラボ',
+			'template' => 'page-dobokulab.php',
+		),
+	);
+
+	foreach ( $pages as $slug => $page ) {
+		$existing = get_page_by_path( $slug );
+		if ( $existing ) {
+			if ( get_page_template_slug( $existing->ID ) === '' ) {
+				update_post_meta( $existing->ID, '_wp_page_template', $page['template'] );
+			}
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_title'  => $page['title'],
+				'post_name'   => $slug,
+				'post_status' => 'publish',
+				'post_type'   => 'page',
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_wp_page_template', $page['template'] );
+		}
+	}
+}
+
+function dobolink_install() {
+	dobolink_ensure_terms();
+	dobolink_ensure_pages();
+	if ( get_option( 'permalink_structure' ) === '' ) {
+		update_option( 'permalink_structure', '/%postname%/' );
+	}
+	flush_rewrite_rules( false );
+	update_option( 'dobolink_rewrite_version', DOBOLINK_REWRITE_VERSION );
+}
+
+function dobolink_after_switch() {
+	dobolink_register_post_types();
+	dobolink_register_rewrites();
+	dobolink_install();
+}
+add_action( 'after_switch_theme', 'dobolink_after_switch' );
+
+function dobolink_maybe_install() {
+	if ( get_option( 'dobolink_rewrite_version' ) === DOBOLINK_REWRITE_VERSION ) {
+		return;
+	}
+	dobolink_install();
+}
+add_action( 'init', 'dobolink_maybe_install', 99 );
