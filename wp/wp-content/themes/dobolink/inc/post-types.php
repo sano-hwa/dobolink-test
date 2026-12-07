@@ -1,6 +1,6 @@
 <?php
 /**
- * 書籍と動画のカスタム投稿。
+ * 土木ラボの記事、書籍、動画のカスタム投稿。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -8,6 +8,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function dobolink_register_post_types() {
+	register_post_type(
+		'articles',
+		array(
+			'labels'       => array(
+				'name'               => '土木ラボの記事',
+				'singular_name'      => '土木ラボの記事',
+				'add_new'            => '新規追加',
+				'add_new_item'       => '土木ラボの記事を追加',
+				'edit_item'          => '土木ラボの記事を編集',
+				'new_item'           => '新しい土木ラボの記事',
+				'view_item'          => '記事を表示',
+				'search_items'       => '土木ラボの記事を検索',
+				'not_found'          => '記事はありません',
+				'not_found_in_trash' => 'ゴミ箱に記事はありません',
+				'menu_name'          => '土木ラボ',
+			),
+			'public'       => true,
+			'show_in_rest' => true,
+			'has_archive'  => 'dobokulab/articles',
+			'menu_icon'    => 'dashicons-welcome-learn-more',
+			'menu_position'=> 7,
+			'rewrite'      => array(
+				'slug'       => 'dobokulab/articles',
+				'with_front' => false,
+			),
+			'taxonomies'   => array( 'category', 'post_tag' ),
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author' ),
+		)
+	);
+
 	register_post_type(
 		'publications',
 		array(
@@ -84,9 +114,12 @@ function dobolink_publication_editor_hint( $post ) {
 add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
-	if ( $post->post_type !== 'post' ) {
+	if ( $post->post_type === 'post' ) {
+		echo '<p class="description">この投稿は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。</p>';
 		return;
 	}
-	echo '<p class="description">カテゴリー「記事」は /articles/ 、「土木ラボ」は /dobokulab/articles/ に出ます。土木ラボの記事は「土木ラボ」を選んでください。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。</p>';
+	if ( $post->post_type === 'articles' ) {
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。</p>';
+	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );

@@ -1,22 +1,25 @@
 <?php
 /**
- * 記事のURLと、記事 / 土木ラボの振り分け。
+ * /articles/ は投稿。/dobokulab/articles/ はカスタム投稿 articles のアーカイブ。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function dobolink_query_vars( $vars ) {
+	$vars[] = 'dobolink_posts';
+	return $vars;
+}
+add_filter( 'query_vars', 'dobolink_query_vars' );
+
 function dobolink_register_rewrites() {
 	$rules = array(
-		'^articles/([^/]+)/?$'                  => 'index.php?post_type=post&name=$matches[1]',
-		'^dobokulab/articles/([^/]+)/?$'         => 'index.php?post_type=post&name=$matches[1]',
-		'^dobokulab/movies/?$'                   => 'index.php?post_type=movies',
-		'^dobokulab/articles/?$'                 => 'index.php?category_name=lab',
-		'^articles/?$'                           => 'index.php?category_name=articles',
-		'^dobokulab/movies/page/([0-9]+)/?$'     => 'index.php?post_type=movies&paged=$matches[1]',
-		'^dobokulab/articles/page/([0-9]+)/?$'   => 'index.php?category_name=lab&paged=$matches[1]',
-		'^articles/page/([0-9]+)/?$'             => 'index.php?category_name=articles&paged=$matches[1]',
+		'^articles/([^/]+)/?$'              => 'index.php?post_type=post&name=$matches[1]',
+		'^dobokulab/movies/?$'              => 'index.php?post_type=movies',
+		'^articles/?$'                      => 'index.php?dobolink_posts=1',
+		'^dobokulab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
+		'^articles/page/([0-9]+)/?$'        => 'index.php?dobolink_posts=1&paged=$matches[1]',
 	);
 
 	foreach ( $rules as $regex => $query ) {
@@ -33,31 +36,26 @@ function dobolink_post_permalink( $permalink, $post, $leavename ) {
 	if ( $slug === '' ) {
 		return $permalink;
 	}
-	$base = dobolink_is_lab_post( $post ) ? 'dobokulab/articles/' : 'articles/';
-	return home_url( user_trailingslashit( $base . $slug ) );
+	return home_url( user_trailingslashit( 'articles/' . $slug ) );
 }
 add_filter( 'post_link', 'dobolink_post_permalink', 10, 3 );
-
-function dobolink_category_permalink( $url, $term, $taxonomy ) {
-	if ( $taxonomy !== 'category' ) {
-		return $url;
-	}
-	if ( $term->slug === 'articles' ) {
-		return dobolink_articles_url();
-	}
-	if ( $term->slug === 'lab' ) {
-		return dobolink_lab_articles_url();
-	}
-	return $url;
-}
-add_filter( 'term_link', 'dobolink_category_permalink', 10, 3 );
 
 function dobolink_posts_per_page( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
 
-	$is_article_list = $query->is_category( array( 'articles', 'lab' ) ) || $query->is_tag() || $query->is_search();
+	if ( $query->get( 'dobolink_posts' ) ) {
+		$query->set( 'post_type', 'post' );
+		$query->set( 'posts_per_page', 12 );
+		$query->set( 'ignore_sticky_posts', true );
+		$query->is_home     = false;
+		$query->is_archive  = true;
+		$query->is_singular = false;
+		return;
+	}
+
+	$is_article_list = $query->is_post_type_archive( 'articles' ) || $query->is_tag() || $query->is_search();
 	if ( $is_article_list || $query->is_post_type_archive( 'movies' ) ) {
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
@@ -80,68 +78,19 @@ function dobolink_posts_per_page( $query ) {
 }
 add_action( 'pre_get_posts', 'dobolink_posts_per_page' );
 
-/**
- * 土木ラボに入れた投稿は記事一覧から外し、どちらも無ければ記事側に置く。
- */
-function dobolink_sync_post_channel( $post_id ) {
-	static $running = false;
-	if ( $running || wp_is_post_revision( $post_id ) ) {
-		return;
+function dobolink_posts_template( $template ) {
+	if ( get_query_var( 'dobolink_posts' ) ) {
+		$custom = locate_template( 'category-articles.php' );
+		if ( $custom ) {
+			return $custom;
+		}
 	}
-	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-		return;
-	}
-	if ( get_post_type( $post_id ) !== 'post' || ! current_user_can( 'edit_post', $post_id ) ) {
-		return;
-	}
-
-	$terms = wp_get_post_terms( $post_id, 'category' );
-	if ( is_wp_error( $terms ) ) {
-		return;
-	}
-
-	$articles = get_category_by_slug( 'articles' );
-	$lab      = get_category_by_slug( 'lab' );
-	if ( ! $articles || ! $lab ) {
-		return;
-	}
-
-	$ids     = array();
-	$slugs   = array();
-	foreach ( $terms as $term ) {
-		$ids[]   = (int) $term->term_id;
-		$slugs[] = $term->slug;
-	}
-
-	$has_lab      = in_array( 'lab', $slugs, true );
-	$has_articles = in_array( 'articles', $slugs, true );
-	$changed      = false;
-
-	if ( $has_lab && $has_articles ) {
-		$ids          = array_values( array_diff( $ids, array( (int) $articles->term_id ) ) );
-		$has_articles = false;
-		$changed      = true;
-	}
-
-	if ( ! $has_lab && ! $has_articles ) {
-		$ids[]   = (int) $articles->term_id;
-		$changed = true;
-	}
-
-	if ( ! $changed ) {
-		return;
-	}
-
-	$running = true;
-	wp_set_post_categories( $post_id, $ids );
-	$running = false;
+	return $template;
 }
-add_action( 'save_post_post', 'dobolink_sync_post_channel' );
+add_filter( 'template_include', 'dobolink_posts_template' );
 
 function dobolink_document_title( $parts ) {
-	if ( is_category( 'articles' ) ) {
-		$parts['title'] = '記事一覧';
-	} elseif ( is_category( 'lab' ) ) {
+	if ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
 		$parts['title'] = '記事一覧';
 	} elseif ( is_post_type_archive( 'publications' ) ) {
 		$parts['title'] = '書籍情報';

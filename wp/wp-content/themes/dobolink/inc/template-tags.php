@@ -47,14 +47,6 @@ function dobolink_page_url( $slug ) {
 	return home_url( '/' . trim( $slug, '/' ) . '/' );
 }
 
-function dobolink_is_lab_post( $post = null ) {
-	$post = get_post( $post );
-	if ( ! $post ) {
-		return false;
-	}
-	return has_category( 'lab', $post );
-}
-
 /**
  * 一覧や詳細の見出しに出すテーマ名。
  * 振り分け用の「記事」「土木ラボ」以外のカテゴリーを優先する。
@@ -214,7 +206,6 @@ function dobolink_pickup_slides() {
 		array(
 			'post_type'           => 'post',
 			'posts_per_page'      => 6,
-			'category_name'       => 'articles',
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
 		)

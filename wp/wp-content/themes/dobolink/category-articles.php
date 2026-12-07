@@ -1,6 +1,6 @@
 <?php
 /**
- * /articles/
+ * /articles/ の投稿一覧。
  */
 get_header();
 get_template_part( 'template-parts/page-head' );

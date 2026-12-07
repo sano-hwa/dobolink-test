@@ -5,7 +5,6 @@ $home_articles = new WP_Query(
 	array(
 		'post_type'           => 'post',
 		'posts_per_page'      => 3,
-		'category_name'       => 'articles',
 		'no_found_rows'       => true,
 		'ignore_sticky_posts' => true,
 	)

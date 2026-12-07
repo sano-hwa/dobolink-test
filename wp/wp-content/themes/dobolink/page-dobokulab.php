@@ -13,9 +13,8 @@ $lab_movies = new WP_Query(
 );
 $lab_posts = new WP_Query(
 	array(
-		'post_type'           => 'post',
+		'post_type'           => 'articles',
 		'posts_per_page'      => 3,
-		'category_name'       => 'lab',
 		'no_found_rows'       => true,
 		'ignore_sticky_posts' => true,
 	)

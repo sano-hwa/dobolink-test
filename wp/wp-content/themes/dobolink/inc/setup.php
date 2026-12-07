@@ -8,8 +8,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function dobolink_body_class( $classes ) {
-	if ( is_singular( 'post' ) ) {
-		$classes[] = dobolink_is_lab_post() ? 'is-lab-article' : 'is-dobolink-article';
+	if ( is_singular( 'articles' ) ) {
+		$classes[] = 'is-lab-article';
+	} elseif ( is_singular( 'post' ) ) {
+		$classes[] = 'is-dobolink-article';
 	}
 	return $classes;
 }
@@ -76,35 +78,6 @@ function dobolink_noscript_css() {
 }
 add_action( 'wp_head', 'dobolink_noscript_css', 20 );
 
-function dobolink_ensure_terms() {
-	if ( ! term_exists( 'articles', 'category' ) ) {
-		wp_insert_term(
-			'記事',
-			'category',
-			array(
-				'slug'        => 'articles',
-				'description' => 'DOBOLINKの記事（/articles/）',
-			)
-		);
-	}
-	if ( ! term_exists( 'lab', 'category' ) ) {
-		wp_insert_term(
-			'土木ラボ',
-			'category',
-			array(
-				'slug'        => 'lab',
-				'description' => 'みんなの土木ラボの記事（/dobokulab/articles/）',
-			)
-		);
-	}
-
-	$articles = get_category_by_slug( 'articles' );
-	$default  = get_category( (int) get_option( 'default_category' ) );
-	if ( $articles && $default && $default->slug === 'uncategorized' ) {
-		update_option( 'default_category', (int) $articles->term_id );
-	}
-}
-
 function dobolink_ensure_pages() {
 	$pages = array(
 		'about'     => array(
@@ -148,8 +121,14 @@ function dobolink_ensure_pages() {
 }
 
 function dobolink_install() {
-	dobolink_ensure_terms();
 	dobolink_ensure_pages();
+	$default = get_category( (int) get_option( 'default_category' ) );
+	if ( $default && $default->slug === 'articles' ) {
+		$uncategorized = get_category_by_slug( 'uncategorized' );
+		if ( $uncategorized ) {
+			update_option( 'default_category', (int) $uncategorized->term_id );
+		}
+	}
 	if ( get_option( 'permalink_structure' ) === '' ) {
 		update_option( 'permalink_structure', '/%postname%/' );
 	}
