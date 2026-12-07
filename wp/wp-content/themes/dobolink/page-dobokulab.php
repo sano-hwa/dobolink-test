@@ -170,7 +170,7 @@ $img = static function ( $file ) {
           <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
         </div>
       </div>
-      <img class="lab-modal__character" src="<?php echo $img( 'dobokurin_modal.png' ); ?>" alt="" width="386" height="555" />
+      <img class="lab-modal__character" src="<?php echo $img( 'dobokurin.png' ); ?>" alt="" width="386" height="555" />
     </div>
   </div>
 </div>
