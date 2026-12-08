@@ -165,9 +165,28 @@ $img = static function ( $file ) {
         <p class="lab-modal__kana">どぼく　りん</p>
         <h2 class="lab-modal__name" id="lab-intro-title">土木 凛</h2>
         <div class="lab-modal__text">
-          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
-          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
-          <p>テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト。</p>
+          <dl class="lab-modal__text-list">
+            <dt class="lab-modal__text-list-title">性格</dt>
+            <dd class="lab-modal__text-list-txt">好奇心旺盛で明るく元気。気になったことは、とことん調べたくなるタイプ。</dd>
+            <dt class="lab-modal__text-list-title">好きなこと</dt>
+            <dd class="lab-modal__text-list-txt">橋やトンネル、ダムなど、土木に関することを調べたり、街の中で土木の面白さを発見したりすること。</dd>
+            <dt class="lab-modal__text-list-title">将来の夢</dt>
+            <dd class="lab-modal__text-list-txt">みんなの暮らしを支え、社会を守る土木技術者になること。</dd>
+          </dl>
+          <h3 class="lab-modal__text-title">自己紹介</h3>
+          <p class="lab-modal__text-txt">
+            はじめまして！土木凛（どぼく りん）です！<br />
+            <br />
+            わたしは土木が大好きな16歳。<br />
+            橋やトンネル、ダムなど、街やみんなの暮らしを支える土木のことに興味津々！<br />
+            <br />
+            「これってどうやって作るんだろう？」「どうしてこんな形をしているの？」そんな疑問を見つけると、調べずにはいられません！<br />
+            <br />
+            将来の夢は、みんなの暮らしを支える土木技術者になること。<br />
+            この「土木ラボ」で、土木の面白さやヒミツをみんなと一緒に探していきたいな！<br />
+            <br />
+            よろしくね！
+          </p>
         </div>
       </div>
       <img class="lab-modal__character" src="<?php echo $img( 'dobokurin.png' ); ?>" alt="" width="386" height="555" />

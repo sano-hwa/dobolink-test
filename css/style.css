@@ -1155,7 +1155,7 @@ p {
   position: relative;
   align-self: center;
   justify-self: center;
-  width: min(530px, 90%);
+  width: min(500px, 90%);
   translate: 0 var(--lab-hero-shift, 0px);
 }
 
@@ -1167,15 +1167,15 @@ p {
 
 .dobokulab-intro {
   position: absolute;
-  left: -230px;
-  top: -20px;
+  left: -170px;
+  top: 100px;
   z-index: 2;
   padding: 0;
   color: var(--black);
   transition: scale 0.3s ease;
   background-color: var(--green);
   color: #fff;
-  font-size: 32px;
+  font-size: 26px;
   letter-spacing: 0.2em;
   display: block;
   width: fit-content;
@@ -1373,6 +1373,41 @@ p {
   justify-self: center;
   pointer-events: none;
   flex-shrink: 0;
+  position: sticky;
+  top: 0px;
+}
+
+.lab-modal__text-list {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px dotted var(--green);
+  margin-bottom: 70px;
+}
+
+.lab-modal__text-list-title {
+  font-size: 16px;
+  font-weight: 700;
+  width: 7em;
+  padding: 10px 0px;
+  border-bottom: 1px dotted var(--green);
+  color: var(--green);
+}
+
+.lab-modal__text-list-txt {
+  font-size: 16px;
+  width: calc(100% - 7em);
+  padding: 10px 0px;
+  border-bottom: 1px dotted var(--green);
+}
+
+.lab-modal__text-title {
+  color: var(--green);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1em;
+  border-left: 7px solid var(--green);
+  padding-left: 10px;
+  margin-bottom: 20px;
 }
 
 @keyframes dobokulab-main-float {
@@ -2171,6 +2206,9 @@ a.dobokulab-btn.reveal {
 }
 
 @media (max-width: 1600px) {
+  .dobokulab-main__title {
+    width: min(650px, 80%);
+  }
   .dobokulab-top-movie__title,
   .dobokulab-top-article__title {
     width: 280px;
@@ -2178,6 +2216,18 @@ a.dobokulab-btn.reveal {
   .dobokulab-top-movie__header .dobokulab-btn,
   .dobokulab-top-article__header .dobokulab-btn {
     min-width: 240px;
+  }
+  .dobokulab-main__list-link {
+    font-size: 32px;
+    min-width: 280px;
+  }
+  .dobokulab-main__visual {
+    width: min(400px, 90%);
+  }
+  .dobokulab-intro {
+    left: -150px;
+    top: 80px;
+    font-size: 22px;
   }
 }
 @media (max-width: 1400px) {
@@ -2190,6 +2240,19 @@ a.dobokulab-btn.reveal {
         rgba(236, 250, 254, 1) 50%,
         rgba(112, 177, 198, 1) 100%
       );
+  }
+  .dobokulab-main__visual {
+    width: 28.57vw;
+  }
+  .dobokulab-intro {
+    left: -10.71vw;
+    top: 5.71vw;
+    font-size: 1.57vw;
+    padding: 1.42vw 2.14vw;
+  }
+  .dobokulab-intro::after {
+    right: 0.29vw;
+    bottom: -1.14vw;
   }
 }
 @media (max-width: 1200px) {
@@ -2245,22 +2308,16 @@ a.dobokulab-btn.reveal {
     font-size: 32px;
     line-height: 1;
   }
-  .dobokulab-intro {
-    letter-spacing: 0.1em;
-    font-size: 26px;
-    left: -150px;
-  }
 }
 
 @media (max-width: 1000px) {
+  .dobokulab-main {
+    grid-template-rows: 52% 1fr;
+  }
   .dobokulab-top-about__txt {
     font-size: 18px;
   }
-  .dobokulab-intro {
-    font-size: 22px;
-    padding: 10px 20px;
-    left: -120px;
-  }
+
   .dobokulab-intro::after {
     right: 4px;
     bottom: -18px;
@@ -2295,14 +2352,19 @@ a.dobokulab-btn.reveal {
     width: min(280px, 92%);
     margin-top: 30px;
   }
+  .dobokulab-intro {
+    top: 52px;
+    left: -40px;
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+  .dobokulab-intro::after {
+    right: 0.29vw;
+    bottom: -1.14vw;
+  }
   .dobokulab-main__image {
     position: relative;
     left: 100px;
-  }
-
-  .dobokulab-intro {
-    top: 24px;
-    left: -50px;
   }
 
   .lab-modal {
@@ -2684,6 +2746,21 @@ a.dobokulab-btn.reveal {
   }
   .dobokulab-top-about__txt {
     font-size: 14px;
+  }
+  .lab-modal__text-list {
+    display: block;
+  }
+  .lab-modal__text-list-title {
+    width: 100%;
+    padding: 10px 0px;
+    color: var(--green);
+    border-bottom: none;
+    padding-bottom: 0px;
+  }
+  .lab-modal__text-list-txt {
+    width: 100%;
+    padding: 10px 0px;
+    border-bottom: 1px dotted var(--green);
   }
 }
 
