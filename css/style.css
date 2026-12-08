@@ -1445,7 +1445,8 @@ p {
   margin-top: 70px;
 }
 
-.dobokulab-main__list-link {
+.dobokulab-main__list-link,
+.dobokulab__totop {
   background-color: var(--softred);
   color: #fff;
   font-size: 40px;
@@ -1460,7 +1461,13 @@ p {
   transition: background-color 0.3s ease;
 }
 
-.dobokulab-main__list-link:hover {
+.dobokulab__totop {
+  max-width: 300px;
+  margin: 50px auto 0;
+}
+
+.dobokulab-main__list-link:hover,
+.dobokulab__totop:hover {
   background-color: var(--deepred);
 }
 
@@ -2253,7 +2260,8 @@ a.dobokulab-btn.reveal {
   .dobokulab-top-article__header .dobokulab-btn {
     min-width: 240px;
   }
-  .dobokulab-main__list-link {
+  .dobokulab-main__list-link,
+  .dobokulab__totop {
     font-size: 32px;
     min-width: 280px;
   }
@@ -2336,7 +2344,8 @@ a.dobokulab-btn.reveal {
   .dobokulab-main__list {
     gap: 20px;
   }
-  .dobokulab-main__list-link {
+  .dobokulab-main__list-link,
+  .dobokulab__totop {
     width: min(280px, 90%);
     min-width: 260px;
     height: 60px;
@@ -2808,6 +2817,9 @@ a.dobokulab-btn.reveal {
   }
   .dobokulab-top__comingsoon {
     font-size: 28px;
+  }
+  .dobokulab__totop {
+    font-size: 24px;
   }
 }
 

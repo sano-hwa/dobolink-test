@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOBOLINK_REWRITE_VERSION', '2' );
+define( 'DOBOLINK_REWRITE_VERSION', '3' );
 
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/post-types.php';

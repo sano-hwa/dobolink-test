@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function dobolink_query_vars( $vars ) {
 	$vars[] = 'dobolink_posts';
+	$vars[] = 'dobolink_lab_category';
 	return $vars;
 }
 add_filter( 'query_vars', 'dobolink_query_vars' );
@@ -20,6 +21,8 @@ function dobolink_register_rewrites() {
 		'^articles/?$'                      => 'index.php?dobolink_posts=1',
 		'^dobokulab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
 		'^articles/page/([0-9]+)/?$'        => 'index.php?dobolink_posts=1&paged=$matches[1]',
+		'^dobokulab/articles/category/([^/]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]',
+		'^dobokulab/articles/category/([^/]+)/page/([0-9]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]&paged=$matches[2]',
 	);
 
 	foreach ( $rules as $regex => $query ) {
@@ -42,6 +45,29 @@ add_filter( 'post_link', 'dobolink_post_permalink', 10, 3 );
 
 function dobolink_posts_per_page( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	$lab_category = $query->get( 'dobolink_lab_category' );
+	if ( $lab_category ) {
+		$query->set( 'post_type', 'articles' );
+		$query->set( 'posts_per_page', 12 );
+		$query->set( 'ignore_sticky_posts', true );
+		$term = get_category_by_slug( $lab_category );
+		if ( ! $term || is_wp_error( $term ) ) {
+			$query->set_404();
+			$query->set( 'post__in', array( 0 ) );
+			return;
+		}
+		$tax_query = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'term_id',
+				'terms'    => array( (int) $term->term_id ),
+			),
+		);
+		$query->set( 'tax_query', $tax_query );
+		$query->tax_query = new WP_Tax_Query( $tax_query );
 		return;
 	}
 
@@ -79,6 +105,12 @@ function dobolink_posts_per_page( $query ) {
 add_action( 'pre_get_posts', 'dobolink_posts_per_page' );
 
 function dobolink_posts_template( $template ) {
+	if ( get_query_var( 'dobolink_lab_category' ) && ! is_404() ) {
+		$custom = locate_template( 'archive-articles.php' );
+		if ( $custom ) {
+			return $custom;
+		}
+	}
 	if ( get_query_var( 'dobolink_posts' ) ) {
 		$custom = locate_template( 'category-articles.php' );
 		if ( $custom ) {
@@ -87,9 +119,41 @@ function dobolink_posts_template( $template ) {
 	}
 	return $template;
 }
+
+function dobolink_lab_category_canonical( $redirect ) {
+	if ( get_query_var( 'dobolink_lab_category' ) ) {
+		return false;
+	}
+	return $redirect;
+}
+add_filter( 'redirect_canonical', 'dobolink_lab_category_canonical' );
+
+function dobolink_lab_category_status() {
+	$slug = get_query_var( 'dobolink_lab_category' );
+	if ( ! $slug ) {
+		return;
+	}
+	$term = get_category_by_slug( $slug );
+	if ( $term && ! is_wp_error( $term ) ) {
+		return;
+	}
+	global $wp_query;
+	$wp_query->set_404();
+	status_header( 404 );
+	nocache_headers();
+}
+add_action( 'template_redirect', 'dobolink_lab_category_status' );
 add_filter( 'template_include', 'dobolink_posts_template' );
 
 function dobolink_document_title( $parts ) {
+	$lab_slug = get_query_var( 'dobolink_lab_category' );
+	if ( $lab_slug ) {
+		$term = get_category_by_slug( $lab_slug );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$parts['title'] = $term->name;
+		}
+		return $parts;
+	}
 	if ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
 		$parts['title'] = '記事一覧';
 	} elseif ( is_post_type_archive( 'publications' ) ) {

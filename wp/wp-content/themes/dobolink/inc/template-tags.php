@@ -31,6 +31,52 @@ function dobolink_lab_articles_url() {
 	return home_url( '/dobokulab/articles/' );
 }
 
+function dobolink_lab_category_url( $category ) {
+	$slug = $category instanceof WP_Term ? $category->slug : (string) $category;
+	return home_url( user_trailingslashit( 'dobokulab/articles/category/' . $slug ) );
+}
+
+/**
+ * 公開中の土木ラボ記事に付いているテーマカテゴリー。
+ * 振り分け用の「記事」「土木ラボ」と未分類は含めない。
+ */
+function dobolink_lab_categories() {
+	$post_ids = get_posts(
+		array(
+			'post_type'      => 'articles',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	if ( ! $post_ids ) {
+		return array();
+	}
+
+	$terms = wp_get_object_terms(
+		$post_ids,
+		'category',
+		array(
+			'orderby' => 'name',
+			'order'   => 'ASC',
+		)
+	);
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return array();
+	}
+
+	$skip = array( 'articles', 'lab', 'uncategorized' );
+	return array_values(
+		array_filter(
+			$terms,
+			static function ( $term ) use ( $skip ) {
+				return ! in_array( $term->slug, $skip, true );
+			}
+		)
+	);
+}
+
 function dobolink_movies_url() {
 	return home_url( '/dobokulab/movies/' );
 }

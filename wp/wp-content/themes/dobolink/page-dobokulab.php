@@ -145,19 +145,21 @@ $img = static function ( $file ) {
         <p class="dobokulab-top__comingsoon">現在準備中です...</p>
     <?php endif; ?>
   </div>
-  <div class="dobokulab-top-article__search reveal">
-    <p class="dobokulab-top-article__search-title">知りたいテーマからさがそう</p>
-    <ul class="dobokulab-top-article__search-list">
-      <?php
-      $themes = array( '土木とは？', '移動', '水と自然', '防災', '仕事' );
-      foreach ( $themes as $theme ) :
-        ?>
-        <li class="dobokulab-top-article__search-item">
-          <a href="<?php echo esc_url( dobolink_lab_articles_url() ); ?>" class="dobokulab-top-article__search-link"><?php echo esc_html( $theme ); ?></a>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-  </div>
+  <?php
+  $lab_categories = dobolink_lab_categories();
+  if ( $lab_categories ) :
+    ?>
+    <div class="dobokulab-top-article__search reveal">
+      <p class="dobokulab-top-article__search-title">知りたいテーマからさがそう</p>
+      <ul class="dobokulab-top-article__search-list">
+        <?php foreach ( $lab_categories as $lab_category ) : ?>
+          <li class="dobokulab-top-article__search-item">
+            <a href="<?php echo esc_url( dobolink_lab_category_url( $lab_category ) ); ?>" class="dobokulab-top-article__search-link"><?php echo esc_html( $lab_category->name ); ?></a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  <?php endif; ?>
 </section>
 
 <div class="lab-modal" id="lab-intro" data-intro-modal hidden>
