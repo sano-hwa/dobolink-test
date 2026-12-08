@@ -97,6 +97,8 @@ $img = static function ( $file ) {
       <?php endwhile; ?>
     </ul>
     <?php wp_reset_postdata(); ?>
+    <?php else: ?>
+      <p class="dobokulab-top__comingsoon">現在準備中です...</p>
   <?php endif; ?>
 </section>
 
@@ -139,6 +141,8 @@ $img = static function ( $file ) {
         <?php endwhile; ?>
       </ul>
       <?php wp_reset_postdata(); ?>
+      <?php else: ?>
+        <p class="dobokulab-top__comingsoon">現在準備中です...</p>
     <?php endif; ?>
   </div>
   <div class="dobokulab-top-article__search reveal">

@@ -1798,6 +1798,19 @@ p {
   pointer-events: none;
 }
 
+.dobokulab-top__comingsoon {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+}
+
 .dobokulab-top-article {
   background:
     url(../images/dobokulab_top_article_bg.svg) no-repeat right
@@ -2345,6 +2358,9 @@ a.dobokulab-btn.reveal {
     right: 4px;
     bottom: -18px;
   }
+  .dobokulab-top__comingsoon {
+    font-size: 38px;
+  }
 }
 @media (max-width: 767px) {
   .dobokulab-main {
@@ -2532,7 +2548,6 @@ a.dobokulab-btn.reveal {
   }
 
   .dobokulab-top-movie__title {
-    order: 1;
     align-self: flex-start;
     position: relative;
     width: calc(100% - 15px);
@@ -2556,6 +2571,13 @@ a.dobokulab-btn.reveal {
     background: url(../images/dobokulab_top_movie_img.png) no-repeat center
       bottom / contain;
     pointer-events: none;
+  }
+
+  .dobokulab-top__comingsoon {
+    color: #151515;
+    background-color: rgba(255, 255, 255, 0.8);
+    margin: 100px 0px;
+    padding: 20px 0px;
   }
 
   .dobokulab-top-movie__picture,
@@ -2639,7 +2661,6 @@ a.dobokulab-btn.reveal {
   }
 
   .dobokulab-top-article__title {
-    order: 1;
     align-self: flex-end;
     position: relative;
     width: calc(100% - 15px);
@@ -2784,6 +2805,9 @@ a.dobokulab-btn.reveal {
     width: 100%;
     padding: 10px 0px;
     border-bottom: 1px dotted var(--green);
+  }
+  .dobokulab-top__comingsoon {
+    font-size: 28px;
   }
 }
 

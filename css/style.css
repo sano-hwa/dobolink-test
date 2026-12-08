@@ -1798,6 +1798,19 @@ p {
   pointer-events: none;
 }
 
+.dobokulab-top__comingsoon {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+}
+
 .dobokulab-top-article {
   background:
     url(../images/dobokulab_top_article_bg.svg) no-repeat right
@@ -2345,6 +2358,9 @@ a.dobokulab-btn.reveal {
     right: 4px;
     bottom: -18px;
   }
+  .dobokulab-top__comingsoon {
+    font-size: 38px;
+  }
 }
 @media (max-width: 767px) {
   .dobokulab-main {
@@ -2532,7 +2548,6 @@ a.dobokulab-btn.reveal {
   }
 
   .dobokulab-top-movie__title {
-    order: 1;
     align-self: flex-start;
     position: relative;
     width: calc(100% - 15px);
@@ -2556,6 +2571,13 @@ a.dobokulab-btn.reveal {
     background: url(../images/dobokulab_top_movie_img.png) no-repeat center
       bottom / contain;
     pointer-events: none;
+  }
+
+  .dobokulab-top__comingsoon {
+    color: #151515;
+    background-color: rgba(255, 255, 255, 0.8);
+    margin: 100px 0px;
+    padding: 20px 0px;
   }
 
   .dobokulab-top-movie__picture,
@@ -2639,7 +2661,6 @@ a.dobokulab-btn.reveal {
   }
 
   .dobokulab-top-article__title {
-    order: 1;
     align-self: flex-end;
     position: relative;
     width: calc(100% - 15px);
@@ -2784,6 +2805,9 @@ a.dobokulab-btn.reveal {
     width: 100%;
     padding: 10px 0px;
     border-bottom: 1px dotted var(--green);
+  }
+  .dobokulab-top__comingsoon {
+    font-size: 28px;
   }
 }
 
@@ -6462,12 +6486,39 @@ body:has(.ad-hero) {
   position: absolute;
   top: calc(50% + 5px);
   left: 50%;
-  z-index: 1;
   width: 81.0509px;
   height: 56.7384px;
   max-width: none;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .lab-articles--movie .lab-articles__mascot {
+    top: auto;
+    left: auto;
+    width: 160px;
+  }
+}
+
+button.lab-card {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+button.lab-card .lab-card__text {
+  display: block;
+}
+
+.lab-articles--movie .lab-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
 }
 
 .lab-card__media img:not(.lab-card__play) {
@@ -6478,15 +6529,102 @@ body:has(.ad-hero) {
   object-fit: cover;
 }
 
-.lab-articles--movie .lab-card:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: 4px;
+.lab-card__play {
+  z-index: 1;
 }
 
-@media (max-width: 860px) {
-  .lab-articles--movie .lab-articles__mascot {
-    top: auto;
-    left: auto;
-    width: 160px;
-  }
+a.pub-card,
+.book-list__link {
+  color: inherit;
+}
+
+.book-list__link {
+  display: block;
+}
+
+.archive-empty {
+  margin: 80px 0;
+  color: #000;
+  font-size: 16px;
+  line-height: 2;
+  text-align: center;
+}
+
+.post__content {
+  margin-top: 77px;
+}
+
+.post__figure--hero + .post__content {
+  margin-top: 63px;
+}
+
+.post__content > * + * {
+  margin-top: 77px;
+}
+
+.post__content h2,
+.post__content h3 {
+  margin: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--green);
+  color: var(--green);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.post__content h2 + *,
+.post__content h3 + * {
+  margin-top: 30px;
+}
+
+.post__content p,
+.post__content li {
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+.post__content p + p {
+  margin-top: 2em;
+}
+
+.post__content ul,
+.post__content ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.post__content figure,
+.post__content .wp-block-image {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.post__content img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.post__content figcaption {
+  color: #737373;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.post__content .wp-block-columns {
+  gap: 40px;
+}
+
+.pub-feature__text p {
+  margin: 0;
+}
+
+.pub-feature__text p + p {
+  margin-top: 1em;
 }
