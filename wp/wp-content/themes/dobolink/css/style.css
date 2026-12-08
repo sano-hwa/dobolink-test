@@ -2818,6 +2818,9 @@ a.dobokulab-btn.reveal {
   .dobokulab-top__comingsoon {
     font-size: 28px;
   }
+  .dobokulab__totop {
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 380px) {

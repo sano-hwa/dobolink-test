@@ -35,6 +35,7 @@ if ( $lab_category_slug ) {
   <?php else : ?>
     <p class="archive-empty"><?php echo $lab_category_name ? 'このカテゴリーの記事はまだありません。' : '記事はまだありません。'; ?></p>
   <?php endif; ?>
+  <a href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>" class="dobokulab__totop">土木ラボトップに戻る</a>
 </main>
 <?php
 get_footer();

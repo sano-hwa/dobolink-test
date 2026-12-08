@@ -46,6 +46,7 @@ get_template_part( 'template-parts/page-head' );
   <?php else : ?>
     <p class="archive-empty">動画はまだありません。</p>
   <?php endif; ?>
+  <a href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>" class="dobokulab__totop">土木ラボトップに戻る</a>
 </main>
 <?php
 get_footer();
