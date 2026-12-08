@@ -82,14 +82,16 @@ $img = static function ( $file ) {
       while ( $lab_movies->have_posts() ) :
         $lab_movies->the_post();
         $youtube_id = dobolink_youtube_id( get_post_meta( get_the_ID(), 'youtube_url', true ) );
-        $embed      = dobolink_youtube_embed_url( $youtube_id );
+        $watch      = dobolink_youtube_watch_url( $youtube_id );
+        $thumb      = dobolink_youtube_thumb_url( $youtube_id );
         ?>
         <li class="dobokulab-top-movie__list-item reveal">
           <p class="dobokulab-top-movie__list-text"><?php the_title(); ?></p>
-          <?php if ( $embed ) : ?>
-            <div class="dobokulab-top-movie__list-youtube">
-              <iframe width="560" height="315" src="<?php echo esc_url( $embed ); ?>" title="<?php the_title_attribute(); ?>" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
+          <?php if ( $watch ) : ?>
+            <a class="dobokulab-top-movie__list-youtube" href="<?php echo esc_url( $watch ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( get_the_title() . 'をYouTubeで見る' ); ?>">
+              <img src="<?php echo esc_url( $thumb ); ?>" alt="" width="1280" height="720" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault');" />
+              <img class="dobokulab-top-movie__play" src="<?php echo $img( 'movie-play.svg' ); ?>" alt="" width="81" height="57" />
+            </a>
           <?php endif; ?>
         </li>
       <?php endwhile; ?>

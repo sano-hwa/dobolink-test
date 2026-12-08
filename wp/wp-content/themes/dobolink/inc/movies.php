@@ -53,7 +53,7 @@ function dobolink_movies_meta_box_html( $post ) {
 		<label for="dobolink-youtube-url" class="screen-reader-text">YouTubeのURL</label>
 		<input id="dobolink-youtube-url" name="dobolink_youtube_url" type="url" class="widefat" value="<?php echo esc_attr( $url ); ?>" placeholder="https://www.youtube.com/watch?v=..." />
 	</p>
-	<p class="description">共有URL、短縮URL（youtu.be）、埋め込みURLのいずれも使えます。一覧のカードをクリックすると、この動画をライトボックスで再生します。カードの文言は上のタイトルです。</p>
+	<p class="description">共有URL、短縮URL（youtu.be）、埋め込みURLのいずれも使えます。一覧にはサムネイルを表示し、カードから YouTube を新しいタブで開きます。カードの文言は上のタイトルです。</p>
 	<?php
 }
 

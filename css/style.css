@@ -1762,17 +1762,40 @@ p {
 }
 
 .dobokulab-top-movie__list-youtube {
+  display: block;
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   border-radius: 40px;
   border: 5px solid var(--orange);
   overflow: hidden;
   box-shadow: 10px 10px 0px var(--orange);
+  background: #1a1a1a;
 }
 
-.dobokulab-top-movie__list-youtube iframe {
+.dobokulab-top-movie__list-youtube:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 6px;
+}
+
+.dobokulab-top-movie__list-youtube img:not(.dobokulab-top-movie__play) {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+.dobokulab-top-movie__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 81px;
+  height: 57px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .dobokulab-top-article {
@@ -6439,11 +6462,25 @@ body:has(.ad-hero) {
   position: absolute;
   top: calc(50% + 5px);
   left: 50%;
+  z-index: 1;
   width: 81.0509px;
   height: 56.7384px;
   max-width: none;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+.lab-card__media img:not(.lab-card__play) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lab-articles--movie .lab-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
 }
 
 @media (max-width: 860px) {

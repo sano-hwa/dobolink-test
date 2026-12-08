@@ -1,7 +1,7 @@
 <?php
 /**
  * /dobokulab/movies/
- * カードを押すと YouTube をライトボックスで再生する。詳細ページはない。
+ * カードは YouTube のサムネイルを表示し、クリックで YouTube を新しいタブで開く。詳細ページはない。
  */
 get_header();
 get_template_part( 'template-parts/page-head' );
@@ -18,18 +18,23 @@ get_template_part( 'template-parts/page-head' );
       while ( have_posts() ) :
         the_post();
         $youtube_id = dobolink_youtube_id( get_post_meta( get_the_ID(), 'youtube_url', true ) );
-        $tag        = $youtube_id ? 'button' : 'div';
+        $watch      = dobolink_youtube_watch_url( $youtube_id );
+        $thumb      = dobolink_youtube_thumb_url( $youtube_id );
+        $tag        = $watch ? 'a' : 'div';
         ?>
         <li class="reveal">
           <<?php echo $tag; ?>
             class="lab-card"
-            <?php if ( $youtube_id ) : ?>
-              type="button"
-              data-youtube-id="<?php echo esc_attr( $youtube_id ); ?>"
-              data-title="<?php echo esc_attr( get_the_title() ); ?>"
+            <?php if ( $watch ) : ?>
+              href="<?php echo esc_url( $watch ); ?>"
+              target="_blank"
+              rel="noopener noreferrer"
             <?php endif; ?>
           >
             <span class="lab-card__media">
+              <?php if ( $thumb ) : ?>
+                <img src="<?php echo esc_url( $thumb ); ?>" alt="" width="1280" height="720" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault');" />
+              <?php endif; ?>
               <img class="lab-card__play" src="<?php echo esc_url( dobolink_uri( 'images/movie-play.svg' ) ); ?>" alt="" width="81" height="57" />
             </span>
             <span class="lab-card__text"><?php the_title(); ?></span>
@@ -42,16 +47,5 @@ get_template_part( 'template-parts/page-head' );
     <p class="archive-empty">動画はまだありません。</p>
   <?php endif; ?>
 </main>
-
-<div class="movie-modal" data-movie-modal hidden>
-  <div class="movie-modal__backdrop" data-movie-close></div>
-  <div class="movie-modal__panel" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title">
-    <button type="button" class="movie-modal__close" data-movie-close aria-label="閉じる">
-      <img src="<?php echo esc_url( dobolink_uri( 'images/dobokulab_modal_close_x.svg' ) ); ?>" alt="" width="22" height="22" />
-    </button>
-    <p class="movie-modal__title" id="movie-modal-title" data-movie-title></p>
-    <div class="movie-modal__frame" data-movie-frame></div>
-  </div>
-</div>
 <?php
 get_footer();

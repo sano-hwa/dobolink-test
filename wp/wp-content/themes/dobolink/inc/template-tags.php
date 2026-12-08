@@ -114,15 +114,18 @@ function dobolink_youtube_id( $url ) {
 	return '';
 }
 
-function dobolink_youtube_embed_url( $id, $autoplay = false ) {
+function dobolink_youtube_watch_url( $id ) {
 	if ( ! preg_match( '/^[A-Za-z0-9_-]{11}$/', (string) $id ) ) {
 		return '';
 	}
-	$args = array( 'rel' => '0' );
-	if ( $autoplay ) {
-		$args['autoplay'] = '1';
+	return 'https://www.youtube.com/watch?v=' . rawurlencode( $id );
+}
+
+function dobolink_youtube_thumb_url( $id ) {
+	if ( ! preg_match( '/^[A-Za-z0-9_-]{11}$/', (string) $id ) ) {
+		return '';
 	}
-	return 'https://www.youtube-nocookie.com/embed/' . rawurlencode( $id ) . '?' . http_build_query( $args );
+	return 'https://img.youtube.com/vi/' . rawurlencode( $id ) . '/maxresdefault.jpg';
 }
 
 function dobolink_pagination() {

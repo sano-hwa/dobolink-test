@@ -181,9 +181,7 @@ function initMenu() {
     menuButton.classList.toggle("menu-btn--open", open);
     menuButton.setAttribute("aria-expanded", open ? "true" : "false");
     menuButton.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
-    const overlayOpen = document.querySelector(
-      ".lab-modal:not([hidden]), .movie-modal:not([hidden])"
-    );
+    const overlayOpen = document.querySelector(".lab-modal:not([hidden])");
     document.body.classList.toggle("u-scroll-lock", open || !!overlayOpen);
 
     if (open) {
@@ -441,8 +439,7 @@ function initLabIntro() {
 
   function setScrollLock(open) {
     const menuOpen = document.querySelector(".nav--open");
-    const movieOpen = document.querySelector(".movie-modal:not([hidden])");
-    document.body.classList.toggle("u-scroll-lock", open || !!menuOpen || !!movieOpen);
+    document.body.classList.toggle("u-scroll-lock", open || !!menuOpen);
   }
 
   function setIntro(open) {
@@ -490,80 +487,6 @@ function initLabIntro() {
   });
 }
 
-function initMovieLightbox() {
-  const modal = document.querySelector("[data-movie-modal]");
-  if (!modal) return;
-
-  const frame = modal.querySelector("[data-movie-frame]");
-  const titleEl = modal.querySelector("[data-movie-title]");
-  const closeButton = modal.querySelector(".movie-modal__close");
-  let open = false;
-  let lastFocus = null;
-  let closeTimer = 0;
-  let openFrame = 0;
-
-  function setScrollLock(isOpen) {
-    const menuOpen = document.querySelector(".nav--open");
-    const introOpen = document.querySelector(".lab-modal:not([hidden])");
-    document.body.classList.toggle("u-scroll-lock", isOpen || !!menuOpen || !!introOpen);
-  }
-
-  function close() {
-    if (!open) return;
-    open = false;
-    window.clearTimeout(closeTimer);
-    window.cancelAnimationFrame(openFrame);
-    modal.classList.remove("is-open");
-    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
-    closeTimer = window.setTimeout(() => {
-      if (open) return;
-      modal.hidden = true;
-      if (frame) frame.replaceChildren();
-      setScrollLock(false);
-    }, 400);
-  }
-
-  function show(id, title, opener) {
-    if (!id || !frame) return;
-    window.clearTimeout(closeTimer);
-    window.cancelAnimationFrame(openFrame);
-    lastFocus = opener || document.activeElement;
-    open = true;
-    const iframe = document.createElement("iframe");
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-    iframe.title = title || "YouTube";
-    iframe.allow =
-      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.allowFullscreen = true;
-    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    frame.replaceChildren(iframe);
-    if (titleEl) titleEl.textContent = title || "";
-    modal.hidden = false;
-    setScrollLock(true);
-    openFrame = requestAnimationFrame(() => {
-      openFrame = requestAnimationFrame(() => {
-        if (!open) return;
-        modal.classList.add("is-open");
-        if (closeButton) closeButton.focus();
-      });
-    });
-  }
-
-  document.querySelectorAll("[data-youtube-id]").forEach((card) => {
-    card.addEventListener("click", () => {
-      show(card.getAttribute("data-youtube-id"), card.getAttribute("data-title") || "", card);
-    });
-  });
-
-  modal.addEventListener("click", (event) => {
-    if (event.target.closest("[data-movie-close]")) close();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && open) close();
-  });
-}
-
 function initPage() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   initPickup(reduceMotion);
@@ -572,7 +495,6 @@ function initPage() {
   initBanner(reduceMotion);
   initPublish();
   initLabIntro();
-  initMovieLightbox();
 }
 
 if (window.__includesReady || !document.querySelector("[data-include]")) {
