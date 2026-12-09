@@ -7,8 +7,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function dobolink_render_speech_block( $attributes, $content ) {
+	ob_start();
+	require get_template_directory() . '/blocks/speech/render.php';
+	return ob_get_clean();
+}
+
 function dobolink_register_blocks() {
-	register_block_type( get_template_directory() . '/blocks/speech' );
+	register_block_type(
+		get_template_directory() . '/blocks/speech',
+		array(
+			'render_callback' => 'dobolink_render_speech_block',
+		)
+	);
 }
 add_action( 'init', 'dobolink_register_blocks' );
 

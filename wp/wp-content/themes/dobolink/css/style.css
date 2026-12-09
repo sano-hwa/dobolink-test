@@ -6801,7 +6801,8 @@ main.post > .lab-speech {
   background: #fff;
 }
 
-.lab-speech__avatar img {
+.lab-speech__avatar img,
+.post__content .lab-speech__avatar img {
   position: absolute;
   top: calc(10.408px * var(--speech-scale));
   left: calc(-37.292px * var(--speech-scale));
@@ -6811,7 +6812,8 @@ main.post > .lab-speech {
   border-radius: 0;
 }
 
-.lab-speech__tail {
+.lab-speech__tail,
+.post__content .lab-speech__tail {
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
@@ -6820,6 +6822,7 @@ main.post > .lab-speech {
   height: calc(32.909px * var(--speech-scale));
   margin-right: calc(-3px * var(--speech-scale));
   border-radius: 0;
+  object-fit: fill;
 }
 
 .lab-speech__bubble {
