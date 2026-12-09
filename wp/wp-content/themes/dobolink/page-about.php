@@ -15,7 +15,7 @@ get_template_part( 'template-parts/page-head' );
         <p class="about-page__en" lang="en">About</p>
       </div>
 
-      <h1 class="about-page__title reveal">土木を、もっと面白く。</h1>
+      <h1 class="about-page__title reveal">土木を、もっとおもしろく。</h1>
 
       <div class="about-page__lead reveal">
         <p>

@@ -164,6 +164,17 @@ function dobolink_article_writer( $post_id = 0 ) {
 }
 
 /**
+ * 記事詳細のディスクリプション。カスタムフィールド description が空なら空文字。
+ */
+function dobolink_article_description( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+	return trim( (string) get_post_meta( $post_id, 'description', true ) );
+}
+
+/**
  * 記事に紐づく掲載誌。公開中の書籍だけ返す。
  */
 function dobolink_article_publication( $post_id = 0 ) {

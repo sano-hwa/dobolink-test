@@ -45,8 +45,11 @@ while ( have_posts() ) :
     ?>
     <p class="post__author reveal">執筆者：<?php echo esc_html( $writer ); ?></p>
   <?php endif; ?>
-  <?php if ( has_excerpt() ) : ?>
-    <p class="post__lead reveal"><?php echo esc_html( get_the_excerpt() ); ?></p>
+  <?php
+  $description = dobolink_article_description();
+  if ( $description !== '' ) :
+    ?>
+    <p class="post__lead reveal"><?php echo wp_kses( nl2br( esc_html( $description ) ), array( 'br' => array() ) ); ?></p>
   <?php endif; ?>
 
   <?php if ( has_post_thumbnail() ) : ?>

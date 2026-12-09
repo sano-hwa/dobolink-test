@@ -6743,6 +6743,10 @@ a.pub-card,
   margin-top: 1em;
 }
 
+.post--lab .post__lead {
+  box-shadow: 10px 10px 0 var(--blue);
+}
+
 .post--lab .post__intro {
   gap: 20px;
 }

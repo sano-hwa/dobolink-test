@@ -150,11 +150,11 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );
@@ -221,6 +221,70 @@ function dobolink_writer_save( $post_id ) {
 }
 add_action( 'save_post_post', 'dobolink_writer_save' );
 add_action( 'save_post_articles', 'dobolink_writer_save' );
+
+function dobolink_register_description_meta() {
+	$args = array(
+		'type'              => 'string',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => 'sanitize_textarea_field',
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_posts' );
+		},
+	);
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		register_post_meta( $type, 'description', $args );
+	}
+}
+add_action( 'init', 'dobolink_register_description_meta' );
+
+function dobolink_description_meta_box() {
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		add_meta_box(
+			'dobolink_description',
+			'ディスクリプション',
+			'dobolink_description_meta_box_html',
+			$type,
+			'normal',
+			'high'
+		);
+	}
+}
+add_action( 'add_meta_boxes', 'dobolink_description_meta_box' );
+
+function dobolink_description_meta_box_html( $post ) {
+	$description = get_post_meta( $post->ID, 'description', true );
+	wp_nonce_field( 'dobolink_description_save', 'dobolink_description_nonce' );
+	?>
+	<p>
+		<label for="dobolink-description" class="screen-reader-text">ディスクリプション</label>
+		<textarea id="dobolink-description" name="dobolink_description" class="widefat" rows="4" placeholder="詳細ページの枠内に表示する文章"><?php echo esc_textarea( $description ); ?></textarea>
+	</p>
+	<p class="description">詳細ページの日付・執筆者の下に、枠付きの文章として表示します。改行はそのまま反映されます。空欄のときはこの枠を出しません。</p>
+	<?php
+}
+
+function dobolink_description_save( $post_id ) {
+	if ( ! isset( $_POST['dobolink_description_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_description_nonce'] ) ), 'dobolink_description_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$description = isset( $_POST['dobolink_description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['dobolink_description'] ) ) : '';
+	$description = trim( $description );
+	if ( $description === '' ) {
+		delete_post_meta( $post_id, 'description' );
+		return;
+	}
+	update_post_meta( $post_id, 'description', $description );
+}
+add_action( 'save_post_post', 'dobolink_description_save' );
+add_action( 'save_post_articles', 'dobolink_description_save' );
 
 function dobolink_register_publication_meta() {
 	$args = array(
