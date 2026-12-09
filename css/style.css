@@ -3463,7 +3463,7 @@ a.dobokulab-btn.reveal {
 }
 
 .page-head {
-  padding: 50px var(--side) 0;
+  padding: 30px var(--side) 0;
 }
 
 .page-head__logo {
@@ -6797,5 +6797,16 @@ main.post > .lab-speech {
 
   .lab-speech__bubble {
     padding: 14px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lab-speech__bubble {
+    padding: 10px;
+  }
+  .lab-speech__bubble p,
+  .lab-speech__bubble li {
+    font-size: 14px;
+    line-height: 1.4em;
   }
 }

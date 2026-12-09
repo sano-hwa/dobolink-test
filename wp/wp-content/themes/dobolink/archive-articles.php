@@ -3,7 +3,16 @@
  * /dobokulab/articles/
  */
 get_header();
-get_template_part( 'template-parts/page-head' );
+get_template_part(
+	'template-parts/page-head',
+	null,
+	array(
+		'logo'   => 'images/logo_dobokulab_nonsub.svg',
+		'alt'    => '教えて！みんなの土木ラボ',
+		'width'  => 447,
+		'height' => 195,
+	)
+);
 
 $lab_category_name = '';
 $lab_category_slug = get_query_var( 'dobolink_lab_category' );

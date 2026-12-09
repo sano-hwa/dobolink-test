@@ -4,7 +4,16 @@
  * カードは YouTube のサムネイルを表示し、クリックで YouTube を新しいタブで開く。詳細ページはない。
  */
 get_header();
-get_template_part( 'template-parts/page-head' );
+get_template_part(
+	'template-parts/page-head',
+	null,
+	array(
+		'logo'   => 'images/logo_dobokulab_nonsub.svg',
+		'alt'    => '教えて！みんなの土木ラボ',
+		'width'  => 447,
+		'height' => 195,
+	)
+);
 ?>
 <main class="lab-articles lab-articles--movie">
   <div class="lab-articles__hero reveal">
