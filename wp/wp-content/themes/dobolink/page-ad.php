@@ -47,7 +47,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
           width="295"
           height="280"
         />
-        <a class="ad-bubble" href="#contact">
+        <a class="ad-bubble" href="https://officespace.co.jp/contact/" target="_blank" rel="noopener noreferrer">
           <img
             class="ad-bubble__shape"
             src="<?php echo esc_url( dobolink_uri( 'images/publish-bubble.svg' ) ); ?>"
