@@ -114,7 +114,7 @@ get_template_part( 'template-parts/page-head' );
               /></a>
             </div>
           </li>
-          <li class="about-content reveal">
+          <!-- <li class="about-content reveal">
             <p class="about-content__label">「土木施工」最新号のお知らせ</p>
             <div class="about-content__body">
               <p class="about-content__text">
@@ -129,8 +129,8 @@ get_template_part( 'template-parts/page-head' );
                   height="40"
               /></a>
             </div>
-          </li>
-          <li class="about-content reveal">
+          </li> -->
+          <!-- <li class="about-content reveal">
             <p class="about-content__label">編集後記</p>
             <div class="about-content__body">
               <p class="about-content__text">
@@ -145,6 +145,22 @@ get_template_part( 'template-parts/page-head' );
                   height="40"
               /></a>
             </div>
+          </li> -->
+          <li class="about-content reveal">
+            <p class="about-content__label">書籍情報</p>
+            <div class="about-content__body">
+              <p class="about-content__text">
+                「土木施工」「橋」など、当社が発行する専門誌・書籍のラインアップやバックナンバーをご案内します。
+              </p>
+              <a class="text-link" href="<?php echo esc_url( home_url( '/publications/' ) ); ?>"
+              >詳しくみる<img
+              class="text-link__icon"
+              src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>"
+              alt=""
+              width="40"
+              height="40"
+              /></a>
+            </div>
           </li>
           <li class="about-content reveal">
             <p class="about-content__label">教えて！みんなの土木ラボ</p>
@@ -153,22 +169,6 @@ get_template_part( 'template-parts/page-head' );
                 小中学生向けに、土木を楽しく学べる動画や解説記事を提供しています。学校の学習にもご活用いただけます。
               </p>
               <a class="text-link" href="<?php echo esc_url( home_url( '/dobokulab/' ) ); ?>"
-                >詳しくみる<img
-                  class="text-link__icon"
-                  src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>"
-                  alt=""
-                  width="40"
-                  height="40"
-              /></a>
-            </div>
-          </li>
-          <li class="about-content reveal">
-            <p class="about-content__label">書籍情報</p>
-            <div class="about-content__body">
-              <p class="about-content__text">
-                「土木施工」「橋」など、当社が発行する専門誌・書籍のラインアップやバックナンバーをご案内します。
-              </p>
-              <a class="text-link" href="<?php echo esc_url( home_url( '/publications/' ) ); ?>"
                 >詳しくみる<img
                   class="text-link__icon"
                   src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>"

@@ -88,9 +88,10 @@ function dobolink_ensure_pages() {
 			'title'    => '利用規約',
 			'template' => 'page-terms.php',
 		),
-		'publish'   => array(
-			'title'    => 'メディア掲載について',
-			'template' => 'page-publish.php',
+		'ad'        => array(
+			'title'        => 'メディア掲載について',
+			'template'     => 'page-ad.php',
+			'former_slugs' => array( 'publish' ),
 		),
 		'dobokulab' => array(
 			'title'    => '教えて！みんなの土木ラボ',
@@ -100,8 +101,28 @@ function dobolink_ensure_pages() {
 
 	foreach ( $pages as $slug => $page ) {
 		$existing = get_page_by_path( $slug );
+		if ( ! $existing && ! empty( $page['former_slugs'] ) ) {
+			foreach ( $page['former_slugs'] as $former_slug ) {
+				$former = get_page_by_path( $former_slug );
+				if ( ! $former ) {
+					continue;
+				}
+				$updated = wp_update_post(
+					array(
+						'ID'        => $former->ID,
+						'post_name' => $slug,
+					),
+					true
+				);
+				if ( ! is_wp_error( $updated ) ) {
+					$existing = get_post( $former->ID );
+				}
+				break;
+			}
+		}
 		if ( $existing ) {
-			if ( get_page_template_slug( $existing->ID ) === '' ) {
+			$current = get_page_template_slug( $existing->ID );
+			if ( $current === '' || ( $slug === 'ad' && $current === 'page-publish.php' ) ) {
 				update_post_meta( $existing->ID, '_wp_page_template', $page['template'] );
 			}
 			continue;

@@ -6,7 +6,7 @@
     </span>
     <img class="promo__arrow" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>" alt="" width="40" height="40" />
   </a>
-  <a class="promo promo--ad reveal" href="<?php echo esc_url( dobolink_page_url( 'publish' ) ); ?>">
+  <a class="promo promo--ad reveal" href="<?php echo esc_url( dobolink_page_url( 'ad' ) ); ?>">
     <span class="promo__body">
       <span class="promo__title">広告掲載のご案内</span>
       <span class="promo__text">DOBOLINKでは、土木に関心の高い読者に向けて、広告掲載の機会をご提供しています。</span>
@@ -33,11 +33,11 @@
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_articles_url() ); ?>">記事一覧</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">あらためて知ろう！〜土木の世界〜</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) ); ?>">広告掲載のご案内</a></li>
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) ); ?>">広告掲載のご案内</a></li>
       </ul>
       <ul class="site-footer__list">
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'terms' ) ); ?>">利用規約</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) . '#contact' ); ?>">お問い合わせ</a></li>
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) . '#contact' ); ?>">お問い合わせ</a></li>
         <li><a class="site-footer__link" href="#company">運営会社</a></li>
       </ul>
     </nav>

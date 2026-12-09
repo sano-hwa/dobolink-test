@@ -18,7 +18,7 @@
         <a class="nav__link" href="<?php echo esc_url( dobolink_articles_url() ); ?>">記事一覧</a>
         <a class="nav__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a>
         <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">教えて！みんなの土木ラボ</a>
-        <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) ); ?>">広告掲載のご案内</a>
+        <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) ); ?>">広告掲載のご案内</a>
       </nav>
       <div class="nav__aside">
         <div class="nav__brand">
@@ -47,7 +47,7 @@
           <a class="nav__sub-link" href="#company"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />運営会社</a>
         </li>
         <li>
-          <a class="nav__sub-link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) . '#contact' ); ?>"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />お問い合わせ</a>
+          <a class="nav__sub-link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) . '#contact' ); ?>"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />お問い合わせ</a>
         </li>
       </ul>
     </div>
