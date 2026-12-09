@@ -37,8 +37,8 @@
       </ul>
       <ul class="site-footer__list">
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'terms' ) ); ?>">利用規約</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) . '#contact' ); ?>">お問い合わせ</a></li>
-        <li><a class="site-footer__link" href="#company">運営会社</a></li>
+        <li><a class="site-footer__link" href="https://officespace.co.jp/contact/" target="_blank">お問い合わせ</a></li>
+        <li><a class="site-footer__link" href="https://officespace.co.jp/corporate/" target="_blank">運営会社</a></li>
       </ul>
     </nav>
   </div>

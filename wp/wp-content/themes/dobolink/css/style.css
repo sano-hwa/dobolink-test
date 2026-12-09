@@ -1707,7 +1707,7 @@ p {
   display: flex;
   align-items: flex-start;
   position: relative;
-  padding-bottom: 500px;
+  padding-bottom: 200px;
 }
 
 .dobokulab-top-movie::before {
@@ -1783,6 +1783,7 @@ p {
   align-items: center;
   flex-grow: 1;
   padding-top: 100px;
+  margin-bottom: 300px;
 }
 
 .dobokulab-top-movie__list-item {
@@ -2332,7 +2333,7 @@ a.dobokulab-btn.reveal {
 }
 @media (max-width: 1200px) {
   .dobokulab-top-movie {
-    padding-bottom: 250px;
+    padding-bottom: 100px;
   }
   .dobokulab-top-movie__title,
   .dobokulab-top-article__title {
@@ -2639,6 +2640,7 @@ a.dobokulab-btn.reveal {
     padding: 36px 15px 0;
     gap: 50px;
     align-items: stretch;
+    margin-bottom: 0px;
   }
 
   .dobokulab-top-movie__list-item {
