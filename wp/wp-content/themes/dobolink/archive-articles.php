@@ -9,6 +9,7 @@ get_template_part(
 	array(
 		'logo'   => 'images/logo_dobokulab_nonsub.svg',
 		'alt'    => '教えて！みんなの土木ラボ',
+		'href'   => dobolink_page_url( 'dobokulab' ),
 		'width'  => 447,
 		'height' => 195,
 	)
