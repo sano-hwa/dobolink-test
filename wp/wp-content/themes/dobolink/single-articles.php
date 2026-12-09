@@ -1,6 +1,6 @@
 <?php
 /**
- * 土木ラボの記事詳細。/dobokulab/articles/ の記事一覧へ戻る。
+ * 土木ラボの記事詳細。/lab/articles/ の記事一覧へ戻る。
  * 見た目は DOBOLINK の記事詳細と同じです。
  */
 get_header();
@@ -10,7 +10,7 @@ get_template_part(
 	array(
 		'logo'   => 'images/logo_dobokulab_nonsub.svg',
 		'alt'    => '教えて！みんなの土木ラボ',
-		'href'   => dobolink_page_url( 'dobokulab' ),
+		'href'   => dobolink_page_url( 'lab' ),
 		'width'  => 447,
 		'height' => 195,
 	)

@@ -168,7 +168,7 @@ get_template_part( 'template-parts/page-head' );
               <p class="about-content__text">
                 小中学生向けに、土木を楽しく学べる動画や解説記事を提供しています。学校の学習にもご活用いただけます。
               </p>
-              <a class="text-link" href="<?php echo esc_url( home_url( '/dobokulab/' ) ); ?>"
+              <a class="text-link" href="<?php echo esc_url( home_url( '/lab/' ) ); ?>"
                 >詳しくみる<img
                   class="text-link__icon"
                   src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>"

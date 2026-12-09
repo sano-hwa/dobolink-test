@@ -1,5 +1,5 @@
 <section class="promos" aria-label="関連コンテンツ">
-  <a class="promo reveal" id="lab" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">
+  <a class="promo reveal" id="lab" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">
     <span class="promo__body">
       <img class="promo__logo" src="<?php echo esc_url( dobolink_uri( 'images/logo_dobokulab.svg' ) ); ?>" alt="教えて！みんなの土木ラボ　くらしの中で発見する！土木の世界" width="447" height="222" />
       <span class="promo__text">小中学生向けに、土木のしくみや仕事を動画で楽しく学べるコンテンツです。</span>
@@ -32,7 +32,7 @@
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'about' ) ); ?>">DOBOLINKとは</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_articles_url() ); ?>">記事一覧</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">あらためて知ろう！〜土木の世界〜</a></li>
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">あらためて知ろう！〜土木の世界〜</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) ); ?>">広告掲載のご案内</a></li>
       </ul>
       <ul class="site-footer__list">

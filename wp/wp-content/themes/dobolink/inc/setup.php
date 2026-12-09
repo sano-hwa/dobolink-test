@@ -93,9 +93,10 @@ function dobolink_ensure_pages() {
 			'template'     => 'page-ad.php',
 			'former_slugs' => array( 'publish' ),
 		),
-		'dobokulab' => array(
-			'title'    => '教えて！みんなの土木ラボ',
-			'template' => 'page-dobokulab.php',
+		'lab'       => array(
+			'title'        => '教えて！みんなの土木ラボ',
+			'template'     => 'page-dobokulab.php',
+			'former_slugs' => array( 'dobokulab' ),
 		),
 	);
 

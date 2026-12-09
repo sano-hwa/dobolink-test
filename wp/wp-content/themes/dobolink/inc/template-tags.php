@@ -28,12 +28,12 @@ function dobolink_articles_url() {
 }
 
 function dobolink_lab_articles_url() {
-	return home_url( '/dobokulab/articles/' );
+	return home_url( '/lab/articles/' );
 }
 
 function dobolink_lab_category_url( $category ) {
 	$slug = $category instanceof WP_Term ? $category->slug : (string) $category;
-	return home_url( user_trailingslashit( 'dobokulab/articles/category/' . $slug ) );
+	return home_url( user_trailingslashit( 'lab/articles/category/' . $slug ) );
 }
 
 /**
@@ -78,7 +78,7 @@ function dobolink_lab_categories() {
 }
 
 function dobolink_movies_url() {
-	return home_url( '/dobokulab/movies/' );
+	return home_url( '/lab/movies/' );
 }
 
 function dobolink_publications_url() {

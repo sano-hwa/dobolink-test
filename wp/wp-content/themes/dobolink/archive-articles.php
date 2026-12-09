@@ -1,6 +1,6 @@
 <?php
 /**
- * /dobokulab/articles/
+ * /lab/articles/
  */
 get_header();
 get_template_part(
@@ -9,7 +9,7 @@ get_template_part(
 	array(
 		'logo'   => 'images/logo_dobokulab_nonsub.svg',
 		'alt'    => '教えて！みんなの土木ラボ',
-		'href'   => dobolink_page_url( 'dobokulab' ),
+		'href'   => dobolink_page_url( 'lab' ),
 		'width'  => 447,
 		'height' => 195,
 	)
@@ -47,7 +47,7 @@ if ( $lab_category_slug ) {
   <?php endif; ?>
 
   <p class="post__more reveal">
-    <a class="btn-pill" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">
+    <a class="btn-pill" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">
     土木ラボトップに戻る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" />
     </a>
   </p>

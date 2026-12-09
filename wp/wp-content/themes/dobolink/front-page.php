@@ -190,7 +190,7 @@ $home_books = new WP_Query(
     <?php endif; ?>
   </section>
 </main>
-<a class="hero__banner reveal" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">
+<a class="hero__banner reveal" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">
   <img class="hero__banner-image" src="<?php echo esc_url( dobolink_uri( 'images/banner.png' ) ); ?>" alt="教えて！みんなの土木ラボ　くらしの中で発見する！土木の世界" width="530" height="211" />
 </a>
 <?php

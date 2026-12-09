@@ -17,7 +17,7 @@
         <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'about' ) ); ?>">DOBOLINKとは？</a>
         <a class="nav__link" href="<?php echo esc_url( dobolink_articles_url() ); ?>">記事一覧</a>
         <a class="nav__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a>
-        <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">教えて！みんなの土木ラボ</a>
+        <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">教えて！みんなの土木ラボ</a>
         <a class="nav__link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) ); ?>">広告掲載のご案内</a>
       </nav>
       <div class="nav__aside">

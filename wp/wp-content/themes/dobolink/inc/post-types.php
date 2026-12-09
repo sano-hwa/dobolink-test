@@ -28,11 +28,11 @@ function dobolink_register_post_types() {
 			),
 			'public'       => true,
 			'show_in_rest' => true,
-			'has_archive'  => 'dobokulab/articles',
+			'has_archive'  => 'lab/articles',
 			'menu_icon'    => 'dashicons-welcome-learn-more',
 			'menu_position'=> 7,
 			'rewrite'      => array(
-				'slug'       => 'dobokulab/articles',
+				'slug'       => 'lab/articles',
 				'with_front' => false,
 			),
 			'taxonomies'   => array( 'category', 'post_tag' ),
@@ -96,11 +96,11 @@ function dobolink_register_post_types() {
 			'show_in_rest'       => false,
 			'publicly_queryable' => true,
 			'exclude_from_search'=> true,
-			'has_archive'        => 'dobokulab/movies',
+			'has_archive'        => 'lab/movies',
 			'menu_icon'          => 'dashicons-video-alt3',
 			'menu_position'      => 6,
 			'rewrite'            => array(
-				'slug'       => 'dobokulab/movies',
+				'slug'       => 'lab/movies',
 				'with_front' => false,
 			),
 			'supports'           => array( 'title' ),
@@ -154,7 +154,7 @@ function dobolink_post_editor_hint( $post ) {
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
+		echo '<p class="description">この記事は /lab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );

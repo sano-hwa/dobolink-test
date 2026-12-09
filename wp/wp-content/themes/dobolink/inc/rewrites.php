@@ -1,6 +1,6 @@
 <?php
 /**
- * /articles/ は投稿。/dobokulab/articles/ はカスタム投稿 articles のアーカイブ。
+ * /articles/ は投稿。/lab/articles/ はカスタム投稿 articles のアーカイブ。
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,12 +17,12 @@ add_filter( 'query_vars', 'dobolink_query_vars' );
 function dobolink_register_rewrites() {
 	$rules = array(
 		'^articles/([^/]+)/?$'              => 'index.php?post_type=post&name=$matches[1]',
-		'^dobokulab/movies/?$'              => 'index.php?post_type=movies',
+		'^lab/movies/?$'              => 'index.php?post_type=movies',
 		'^articles/?$'                      => 'index.php?dobolink_posts=1',
-		'^dobokulab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
+		'^lab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
 		'^articles/page/([0-9]+)/?$'        => 'index.php?dobolink_posts=1&paged=$matches[1]',
-		'^dobokulab/articles/category/([^/]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]',
-		'^dobokulab/articles/category/([^/]+)/page/([0-9]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]&paged=$matches[2]',
+		'^lab/articles/category/([^/]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]',
+		'^lab/articles/category/([^/]+)/page/([0-9]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]&paged=$matches[2]',
 	);
 
 	foreach ( $rules as $regex => $query ) {
