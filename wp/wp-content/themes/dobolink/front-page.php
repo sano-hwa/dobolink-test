@@ -140,7 +140,8 @@ $home_books = new WP_Query(
       if ( ! $cover ) {
         $cover = dobolink_uri( 'images/publication-cover.jpg' );
       }
-      $lead = get_post_field( 'post_excerpt', get_the_ID() );
+      $lead       = get_post_field( 'post_excerpt', get_the_ID() );
+      $detail_url = dobolink_publication_detail_url();
       ?>
       <div class="featured reveal">
         <img class="featured__cover" src="<?php echo esc_url( $cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
@@ -149,7 +150,9 @@ $home_books = new WP_Query(
           <?php if ( $lead ) : ?>
             <p class="featured__lead"><?php echo wp_kses( nl2br( esc_html( $lead ) ), array( 'br' => array() ) ); ?></p>
           <?php endif; ?>
-          <a class="text-link text-link--light" href="<?php the_permalink(); ?>">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle-light.svg' ) ); ?>" alt="" width="40" height="40" /></a>
+          <?php if ( $detail_url ) : ?>
+            <a class="text-link text-link--light" href="<?php echo esc_url( $detail_url ); ?>" target="_blank" rel="noopener noreferrer">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle-light.svg' ) ); ?>" alt="" width="40" height="40" /></a>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -163,9 +166,12 @@ $home_books = new WP_Query(
               $item_cover = dobolink_uri( 'images/publication-cover.jpg' );
             }
             $item_excerpt = get_post_field( 'post_excerpt', get_the_ID() );
+            $item_url     = dobolink_publication_detail_url();
             ?>
             <li class="book-list__item reveal">
-              <a class="book-list__link" href="<?php the_permalink(); ?>">
+              <?php if ( $item_url ) : ?>
+                <a class="book-list__link" href="<?php echo esc_url( $item_url ); ?>" target="_blank" rel="noopener noreferrer">
+              <?php endif; ?>
                 <img class="book-list__cover" src="<?php echo esc_url( $item_cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
                 <p class="book-list__text">
                   <?php echo esc_html( get_the_title() ); ?>
@@ -173,7 +179,9 @@ $home_books = new WP_Query(
                     <br /><?php echo wp_kses( nl2br( esc_html( $item_excerpt ) ), array( 'br' => array() ) ); ?>
                   <?php endif; ?>
                 </p>
-              </a>
+              <?php if ( $item_url ) : ?>
+                </a>
+              <?php endif; ?>
             </li>
           <?php endwhile; ?>
         </ul>

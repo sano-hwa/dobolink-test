@@ -47,7 +47,10 @@ if ( $paged === 1 ) {
           <div class="pub-feature__box">
             <div class="pub-feature__text"><?php echo apply_filters( 'the_content', $featured->post_content ); ?></div>
           </div>
-          <a class="btn-pill" href="<?php echo esc_url( get_permalink( $featured ) ); ?>">詳しく見る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+          <?php $featured_url = dobolink_publication_detail_url( $featured ); ?>
+          <?php if ( $featured_url ) : ?>
+            <a class="btn-pill" href="<?php echo esc_url( $featured_url ); ?>" target="_blank" rel="noopener noreferrer">詳しく見る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+          <?php endif; ?>
         </div>
       </div>
     </article>
@@ -59,10 +62,15 @@ if ( $paged === 1 ) {
       <?php
       while ( have_posts() ) :
         the_post();
-        $excerpt = get_post_field( 'post_excerpt', get_the_ID() );
+        $excerpt    = get_post_field( 'post_excerpt', get_the_ID() );
+        $detail_url = dobolink_publication_detail_url();
         ?>
         <li class="reveal">
-          <a class="pub-card" href="<?php the_permalink(); ?>">
+          <?php if ( $detail_url ) : ?>
+            <a class="pub-card" href="<?php echo esc_url( $detail_url ); ?>" target="_blank" rel="noopener noreferrer">
+          <?php else : ?>
+            <div class="pub-card">
+          <?php endif; ?>
             <?php if ( has_post_thumbnail() ) : ?>
               <?php the_post_thumbnail( 'medium_large', array( 'class' => 'pub-card__cover', 'alt' => get_the_title() ) ); ?>
             <?php else : ?>
@@ -74,7 +82,11 @@ if ( $paged === 1 ) {
                 <p class="pub-card__meta"><?php echo wp_kses( nl2br( esc_html( $excerpt ) ), array( 'br' => array() ) ); ?></p>
               <?php endif; ?>
             </div>
-          </a>
+          <?php if ( $detail_url ) : ?>
+            </a>
+          <?php else : ?>
+            </div>
+          <?php endif; ?>
         </li>
       <?php endwhile; ?>
     </ul>

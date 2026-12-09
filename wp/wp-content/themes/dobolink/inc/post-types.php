@@ -144,7 +144,7 @@ function dobolink_publication_editor_hint( $post ) {
 	if ( $post->post_type !== 'publications' ) {
 		return;
 	}
-	echo '<p class="description">タイトルが書名、抜粋が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。</p>';
+	echo '<p class="description">タイトルが書名、抜粋が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
 }
 add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
@@ -281,7 +281,7 @@ function dobolink_publication_meta_box_html( $post ) {
 	<?php if ( ! $books ) : ?>
 		<p class="description">公開中の書籍がまだありません。書籍メニューから追加してください。</p>
 	<?php else : ?>
-		<p class="description">詳細の「本記事の掲載誌」に、選んだ書籍の表紙・書名・抜粋を表示します。書名の半角スペースは黒帯の改行になります。「注文する」は書籍ページへ移動します。未選択のときは掲載誌の欄を出しません。</p>
+		<p class="description">詳細の「本記事の掲載誌」に、選んだ書籍の表紙・書名・抜粋を表示します。書名の半角スペースは黒帯の改行になります。「注文する」は、その書籍の「詳細ページのURL」を新しいタブで開きます。URLが空のときはボタンを出しません。未選択のときは掲載誌の欄を出しません。</p>
 	<?php endif; ?>
 	<?php
 }
@@ -311,3 +311,64 @@ function dobolink_publication_save( $post_id ) {
 	update_post_meta( $post_id, 'publication_id', $publication_id );
 }
 add_action( 'save_post_post', 'dobolink_publication_save' );
+
+function dobolink_register_publication_detail_meta() {
+	register_post_meta(
+		'publications',
+		'detail_url',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'esc_url_raw',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
+}
+add_action( 'init', 'dobolink_register_publication_detail_meta' );
+
+function dobolink_publication_detail_meta_box() {
+	add_meta_box(
+		'dobolink_publication_detail',
+		'詳細ページのURL',
+		'dobolink_publication_detail_meta_box_html',
+		'publications',
+		'normal',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes_publications', 'dobolink_publication_detail_meta_box' );
+
+function dobolink_publication_detail_meta_box_html( $post ) {
+	$url = get_post_meta( $post->ID, 'detail_url', true );
+	wp_nonce_field( 'dobolink_publication_detail_save', 'dobolink_publication_detail_nonce' );
+	?>
+	<p>
+		<label for="dobolink-publication-detail" class="screen-reader-text">詳細ページのURL</label>
+		<input id="dobolink-publication-detail" name="dobolink_publication_detail_url" type="url" class="widefat" value="<?php echo esc_attr( $url ); ?>" placeholder="https://example.com/..." />
+	</p>
+	<p class="description">トップの「詳しくみる」、書籍情報の「詳しく見る」、記事の「注文する」、一覧の表紙から、このURLを新しいタブで開きます。空欄のときは、そのリンクとボタンを表示しません。</p>
+	<?php
+}
+
+function dobolink_publication_detail_save( $post_id ) {
+	if ( ! isset( $_POST['dobolink_publication_detail_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_publication_detail_nonce'] ) ), 'dobolink_publication_detail_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$url = isset( $_POST['dobolink_publication_detail_url'] ) ? esc_url_raw( wp_unslash( $_POST['dobolink_publication_detail_url'] ) ) : '';
+	if ( $url === '' ) {
+		delete_post_meta( $post_id, 'detail_url' );
+		return;
+	}
+	update_post_meta( $post_id, 'detail_url', $url );
+}
+add_action( 'save_post_publications', 'dobolink_publication_detail_save' );

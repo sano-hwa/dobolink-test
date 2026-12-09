@@ -186,6 +186,23 @@ function dobolink_article_publication( $post_id = 0 ) {
 }
 
 /**
+ * 書籍の外部詳細URL。空なら空文字。
+ */
+function dobolink_publication_detail_url( $post = 0 ) {
+	$post = get_post( $post ? $post : get_the_ID() );
+	if ( ! $post ) {
+		return '';
+	}
+
+	$url = trim( (string) get_post_meta( $post->ID, 'detail_url', true ) );
+	if ( $url === '' ) {
+		return '';
+	}
+
+	return esc_url( $url );
+}
+
+/**
  * 書名の半角スペースと改行を、掲載誌の黒帯1行ずつに分ける。
  */
 function dobolink_publication_name_lines( $title ) {

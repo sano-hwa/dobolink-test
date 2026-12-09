@@ -104,7 +104,7 @@ get_template_part( 'template-parts/page-head' );
               <p class="about-content__text">
                 土木に関するニュースやトピックス、新しい技術・制度の動向をいち早くお届けします。
               </p>
-              <a class="text-link" href="<?php echo esc_url( home_url( '/#articles' ) ); ?>"
+              <a class="text-link" href="<?php echo esc_url( home_url( '/articles/' ) ); ?>"
                 >詳しくみる<img
                   class="text-link__icon"
                   src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>"
@@ -196,7 +196,7 @@ get_template_part( 'template-parts/page-head' );
           </p>
         </div>
         <p class="about-page__action reveal">
-          <a class="btn-pill" href="#company"
+          <a class="btn-pill" href="https://officespace.co.jp/corporate/" target="_blank" rel="noopener noreferrer"
             >運営会社<img
               class="btn-pill__icon"
               src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>"
