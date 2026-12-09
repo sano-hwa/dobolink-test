@@ -219,6 +219,21 @@ p {
   transition: none;
 }
 
+.hero__link {
+  position: absolute;
+  z-index: 2;
+  top: 50px;
+  right: 50px;
+  width: calc(100% - 50px);
+  height: calc(100% - 120px);
+  border-radius: 30px;
+}
+
+.hero__link:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
 .pickup {
   position: relative;
   z-index: 2;
@@ -233,7 +248,22 @@ p {
   border: 1px solid var(--black);
   border-radius: 10px;
   box-shadow: var(--shadow);
-  padding: 30px;
+}
+
+.pickup__link {
+  display: block;
+  color: inherit;
+}
+
+.pickup__link:hover .pickup__title,
+.pickup__link:focus-visible .pickup__title {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.pickup__link:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: -3px;
 }
 
 .pickup__window {
@@ -269,6 +299,7 @@ p {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding: 30px;
 }
 
 .pickup__title {
@@ -2915,7 +2946,8 @@ a.dobokulab-btn.reveal {
     max-height: 520px;
   }
 
-  .hero__image {
+  .hero__image,
+  .hero__link {
     inset: 0;
     top: 0;
     right: 0;
@@ -3085,7 +3117,8 @@ a.dobokulab-btn.reveal {
     max-height: none;
   }
 
-  .hero__image {
+  .hero__image,
+  .hero__link {
     border-radius: 16px;
   }
 
@@ -3094,7 +3127,7 @@ a.dobokulab-btn.reveal {
     width: calc(100% - 40px);
   }
 
-  .pickup__card {
+  .pickup__body {
     padding: 16px 11px 14px;
   }
 

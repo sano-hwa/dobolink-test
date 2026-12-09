@@ -57,6 +57,10 @@ function initPickup(reduceMotion) {
     }
   ];
 
+  slides.forEach((slide) => {
+    slide.url = "articles/detail/";
+  });
+
   const pickupDuration = 5000;
   let pickupIndex = 2;
   let meterFrame = 0;
@@ -76,7 +80,15 @@ function initPickup(reduceMotion) {
     date.className = "pickup__date";
     date.textContent = slide.date;
     body.append(title, text, date);
-    article.append(body);
+    if (slide.url) {
+      const link = document.createElement("a");
+      link.className = "pickup__link";
+      link.href = slide.url;
+      link.append(body);
+      article.append(link);
+    } else {
+      article.append(body);
+    }
     track.append(article);
     return article;
   });
@@ -92,6 +104,11 @@ function initPickup(reduceMotion) {
     visual.append(img);
     return img;
   });
+
+  const heroLink = document.createElement("a");
+  heroLink.className = "hero__link";
+  heroLink.hidden = true;
+  visual.append(heroLink);
 
   function startMeter() {
     window.cancelAnimationFrame(meterFrame);
@@ -113,8 +130,11 @@ function initPickup(reduceMotion) {
     pickupIndex = index;
     const width = windowEl.clientWidth;
     slideEls.forEach((slide, slideIndex) => {
+      const active = slideIndex === index;
       slide.style.width = `${width}px`;
-      slide.setAttribute("aria-hidden", slideIndex === index ? "false" : "true");
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      const link = slide.querySelector(".pickup__link");
+      if (link) link.tabIndex = active ? 0 : -1;
     });
     const instant = !animate || reduceMotion.matches;
     track.classList.toggle("pickup__track--instant", instant);
@@ -125,6 +145,16 @@ function initPickup(reduceMotion) {
       img.classList.toggle("hero__image--active", active);
       img.setAttribute("aria-hidden", active ? "false" : "true");
     });
+    const current = slides[index];
+    if (current && current.url) {
+      heroLink.hidden = false;
+      heroLink.href = current.url;
+      heroLink.setAttribute("aria-label", current.title);
+    } else {
+      heroLink.hidden = true;
+      heroLink.removeAttribute("href");
+      heroLink.removeAttribute("aria-label");
+    }
     countEl.textContent = `${index + 1} / ${slides.length}`;
     dotsEl.querySelectorAll("button").forEach((button, buttonIndex) => {
       const selected = buttonIndex === index;

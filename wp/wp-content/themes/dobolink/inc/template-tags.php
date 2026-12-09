@@ -275,6 +275,7 @@ function dobolink_pickup_slides() {
 				'image' => $image,
 				'alt'   => get_the_title(),
 				'focus' => 'center center',
+				'url'   => get_permalink(),
 			);
 		}
 		wp_reset_postdata();

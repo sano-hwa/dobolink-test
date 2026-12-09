@@ -28,7 +28,9 @@
             <span class="tagline__text">土木を、もっと<span class="tagline__em">おもしろく。</span></span>
             <img class="tagline__line" src="<?php echo esc_url( dobolink_uri( 'images/catch-line.svg' ) ); ?>" alt="" width="308" height="33" />
           </p>
-          <img class="brand-logo" src="<?php echo esc_url( dobolink_uri( 'images/logo-dobolink.svg' ) ); ?>" alt="DOBOLINK" width="416" height="67" />
+          <a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+            <img class="brand-logo" src="<?php echo esc_url( dobolink_uri( 'images/logo-dobolink.svg' ) ); ?>" alt="DOBOLINK" width="416" height="67" />
+          </a>
           <p class="brand-lead">技術、現場、歴史。土木の価値を、選び、編み、届けます。</p>
         </div>
         <div class="company">
