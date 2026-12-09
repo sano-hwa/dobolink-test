@@ -12,15 +12,7 @@ while ( have_posts() ) :
 	if ( $topic === '' || $topic === '記事' ) {
 		$topic = '土木ラボ';
 	}
-	$related = new WP_Query(
-		array(
-			'post_type'           => 'articles',
-			'posts_per_page'      => 3,
-			'post__not_in'        => array( get_the_ID() ),
-			'no_found_rows'       => true,
-			'ignore_sticky_posts' => true,
-		)
-	);
+	$related = dobolink_related_posts( 'articles' );
 	$tags = get_the_tags();
 	?>
 <main class="post">
@@ -69,7 +61,7 @@ while ( have_posts() ) :
     </section>
   <?php endif; ?>
 
-  <?php if ( $related->have_posts() ) : ?>
+  <?php if ( $related && $related->have_posts() ) : ?>
     <section class="post-related reveal">
       <h2 class="post-related__title">関連記事を読む</h2>
       <ul class="post-related__list">

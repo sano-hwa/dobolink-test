@@ -66,7 +66,7 @@ function dobolink_lab_categories() {
 		return array();
 	}
 
-	$skip = array( 'articles', 'lab', 'uncategorized' );
+	$skip = array( 'uncategorized' );
 	return array_values(
 		array_filter(
 			$terms,
@@ -109,6 +109,47 @@ function dobolink_topic_name( $post_id = null ) {
 		}
 	}
 	return $categories[0]->name;
+}
+
+/**
+ * 関連記事に使うテーマカテゴリー ID。
+ * 振り分け用の「記事」「土木ラボ」と未分類は含めない。
+ */
+function dobolink_topic_category_ids( $post_id = null ) {
+	$categories = get_the_category( $post_id );
+	if ( ! $categories ) {
+		return array();
+	}
+	$skip = array( 'uncategorized' );
+	$ids  = array();
+	foreach ( $categories as $category ) {
+		if ( in_array( $category->slug, $skip, true ) ) {
+			continue;
+		}
+		$ids[] = (int) $category->term_id;
+	}
+	return $ids;
+}
+
+/**
+ * 同じテーマカテゴリーの関連記事。最大3件。該当がなければ null。
+ */
+function dobolink_related_posts( $post_type, $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$category_ids = dobolink_topic_category_ids( $post_id );
+	if ( ! $post_id || ! $category_ids ) {
+		return null;
+	}
+	return new WP_Query(
+		array(
+			'post_type'           => $post_type,
+			'posts_per_page'      => 3,
+			'post__not_in'        => array( $post_id ),
+			'category__in'        => $category_ids,
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		)
+	);
 }
 
 /**

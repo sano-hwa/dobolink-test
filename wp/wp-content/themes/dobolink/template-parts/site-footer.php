@@ -29,15 +29,13 @@
     </div>
     <nav class="site-footer__nav reveal" aria-label="フッター">
       <ul class="site-footer__list">
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'about' ) ); ?>">DOBOLINKとは</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_articles_url() ); ?>">記事一覧</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( home_url( '/#articles' ) ); ?>">編集後記一覧</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">最新号のお知らせ</a></li>
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'dobokulab' ) ); ?>">あらためて知ろう！〜土木の世界〜</a></li>
+        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) ); ?>">広告掲載のご案内</a></li>
       </ul>
       <ul class="site-footer__list">
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_publications_url() ); ?>">書籍情報</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) ); ?>">広告掲載のご案内</a></li>
-        <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'about' ) ); ?>">DOBOLINKとは</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'terms' ) ); ?>">利用規約</a></li>
         <li><a class="site-footer__link" href="<?php echo esc_url( dobolink_page_url( 'publish' ) . '#contact' ); ?>">お問い合わせ</a></li>
         <li><a class="site-footer__link" href="#company">運営会社</a></li>
