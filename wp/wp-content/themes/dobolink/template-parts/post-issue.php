@@ -26,6 +26,7 @@ if ( ! $cover ) {
               <span><?php echo esc_html( $name ); ?></span>
             <?php endforeach; ?>
           </p>
+          <p class="post-issue__name-line"><?php echo dobolink_title_pc_breaks( $publication->post_title ); ?></p>
         <?php endif; ?>
         <?php if ( $feature !== '' ) : ?>
           <p class="post-issue__feature"><?php echo wp_kses( nl2br( esc_html( $feature ) ), array( 'br' => array() ) ); ?></p>

@@ -6242,6 +6242,10 @@ body:has(.ad-hero) {
   letter-spacing: 3.6px;
 }
 
+.post-issue__name-line {
+  display: none;
+}
+
 .post-issue__feature {
   padding-left: 90px;
   color: var(--black);
@@ -6394,15 +6398,24 @@ body:has(.ad-hero) {
   }
 
   .post-issue__names {
-    align-items: center;
-    gap: 10px;
+    display: none;
   }
 
-  .post-issue__names span {
+  .post-issue__name-line {
+    display: inline;
     padding: 5px 16px;
+    background: var(--black);
+    color: #fff;
     font-size: 20px;
-    line-height: 1.45;
+    font-weight: 700;
+    line-height: calc(1.42em + 20px);
     letter-spacing: 0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .post-issue__name-line .br-pc {
+    display: none;
   }
 
   .post-issue__feature {
