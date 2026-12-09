@@ -163,6 +163,50 @@ function dobolink_article_writer( $post_id = 0 ) {
 	return trim( (string) get_post_meta( $post_id, 'writer', true ) );
 }
 
+/**
+ * 記事に紐づく掲載誌。公開中の書籍だけ返す。
+ */
+function dobolink_article_publication( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	if ( ! $post_id ) {
+		return null;
+	}
+
+	$publication_id = (int) get_post_meta( $post_id, 'publication_id', true );
+	if ( ! $publication_id ) {
+		return null;
+	}
+
+	$publication = get_post( $publication_id );
+	if ( ! $publication || $publication->post_type !== 'publications' || $publication->post_status !== 'publish' ) {
+		return null;
+	}
+
+	return $publication;
+}
+
+/**
+ * 書名の半角スペースと改行を、掲載誌の黒帯1行ずつに分ける。
+ */
+function dobolink_publication_name_lines( $title ) {
+	$title = trim( (string) $title );
+	if ( $title === '' ) {
+		return array();
+	}
+
+	$parts = preg_split( '/[\r\n]+| +/u', $title );
+	$parts = array_values(
+		array_filter(
+			array_map( 'trim', $parts ),
+			static function ( $line ) {
+				return $line !== '';
+			}
+		)
+	);
+
+	return $parts ? $parts : array( $title );
+}
+
 function dobolink_summary( $words = 40 ) {
 	if ( has_excerpt() ) {
 		return get_the_excerpt();

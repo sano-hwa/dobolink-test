@@ -6370,21 +6370,52 @@ body:has(.ad-hero) {
     row-gap: 32px;
   }
 
+  .post-issue__body {
+    align-items: stretch;
+    gap: 10px;
+  }
+
   .post-issue__row {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
+    align-items: center;
+    gap: 30px;
   }
 
   .post-issue__cover {
-    width: min(301px, 100%);
+    width: min(250px, 70%);
     height: auto;
-    aspect-ratio: 301 / 423;
-    margin-right: 0;
+    margin: 0;
+  }
+
+  .post-issue__copy {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .post-issue__names {
+    align-items: center;
+    gap: 10px;
+  }
+
+  .post-issue__names span {
+    padding: 5px 16px;
+    font-size: 20px;
+    line-height: 1.45;
+    letter-spacing: 0.1em;
   }
 
   .post-issue__feature {
+    margin-top: 10px;
     padding-left: 0;
+    text-align: center;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    white-space: normal;
+  }
+
+  .post-issue__body > .btn-pill {
+    align-self: flex-end;
   }
 
   .post-tags__title,

@@ -150,11 +150,11 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );
@@ -221,3 +221,98 @@ function dobolink_writer_save( $post_id ) {
 }
 add_action( 'save_post_post', 'dobolink_writer_save' );
 add_action( 'save_post_articles', 'dobolink_writer_save' );
+
+function dobolink_register_publication_meta() {
+	$args = array(
+		'type'              => 'integer',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => 'absint',
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_posts' );
+		},
+	);
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		register_post_meta( $type, 'publication_id', $args );
+	}
+}
+add_action( 'init', 'dobolink_register_publication_meta' );
+
+function dobolink_publication_meta_box() {
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		add_meta_box(
+			'dobolink_publication',
+			'本記事の掲載誌',
+			'dobolink_publication_meta_box_html',
+			$type,
+			'side',
+			'default'
+		);
+	}
+}
+add_action( 'add_meta_boxes', 'dobolink_publication_meta_box' );
+
+function dobolink_publication_meta_box_html( $post ) {
+	$selected = (int) get_post_meta( $post->ID, 'publication_id', true );
+	$books    = get_posts(
+		array(
+			'post_type'      => 'publications',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		)
+	);
+	wp_nonce_field( 'dobolink_publication_save', 'dobolink_publication_nonce' );
+	?>
+	<p>
+		<label for="dobolink-publication" class="screen-reader-text">本記事の掲載誌</label>
+		<select id="dobolink-publication" name="dobolink_publication_id" class="widefat">
+			<option value="0" <?php selected( $selected, 0 ); ?>>選択しない</option>
+			<?php foreach ( $books as $book ) : ?>
+				<option value="<?php echo esc_attr( (string) $book->ID ); ?>" <?php selected( $selected, (int) $book->ID ); ?>>
+					<?php
+					echo esc_html( get_the_title( $book ) );
+					$date = get_the_date( 'Y年n月j日', $book );
+					if ( $date ) {
+						echo esc_html( '（' . $date . '）' );
+					}
+					?>
+				</option>
+			<?php endforeach; ?>
+		</select>
+	</p>
+	<?php if ( ! $books ) : ?>
+		<p class="description">公開中の書籍がまだありません。書籍メニューから追加してください。</p>
+	<?php else : ?>
+		<p class="description">詳細の「本記事の掲載誌」に、選んだ書籍の表紙・書名・抜粋を表示します。書名の半角スペースは黒帯の改行になります。「注文する」は書籍ページへ移動します。未選択のときは掲載誌の欄を出しません。</p>
+	<?php endif; ?>
+	<?php
+}
+
+function dobolink_publication_save( $post_id ) {
+	if ( ! isset( $_POST['dobolink_publication_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_publication_nonce'] ) ), 'dobolink_publication_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$publication_id = isset( $_POST['dobolink_publication_id'] ) ? absint( wp_unslash( $_POST['dobolink_publication_id'] ) ) : 0;
+	if ( ! $publication_id ) {
+		delete_post_meta( $post_id, 'publication_id' );
+		return;
+	}
+
+	$publication = get_post( $publication_id );
+	if ( ! $publication || $publication->post_type !== 'publications' || $publication->post_status !== 'publish' ) {
+		return;
+	}
+
+	update_post_meta( $post_id, 'publication_id', $publication_id );
+}
+add_action( 'save_post_post', 'dobolink_publication_save' );
+add_action( 'save_post_articles', 'dobolink_publication_save' );

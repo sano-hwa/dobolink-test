@@ -50,6 +50,8 @@ while ( have_posts() ) :
     </div>
   <?php endif; ?>
 
+  <?php get_template_part( 'template-parts/post-issue' ); ?>
+
   <?php if ( $tags ) : ?>
     <section class="post-tags reveal">
       <h2 class="post-tags__title">関連タグ</h2>
