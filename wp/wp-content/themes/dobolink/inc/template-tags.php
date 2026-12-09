@@ -347,6 +347,25 @@ function dobolink_pickup_slides() {
 	return $slides;
 }
 
+/**
+ * 書籍タイトルの半角スペースを、PC幅だけで改行にする。
+ * 連続する半角スペースは1つの改行にまとめ、前後の空白は除く。
+ */
+function dobolink_title_pc_breaks( $title ) {
+	$html = trim( (string) $title );
+	$html = preg_replace( '/ +/', '<br class="br-pc">', esc_html( $html ) );
+	$html = nl2br( $html, false );
+
+	return wp_kses(
+		$html,
+		array(
+			'br' => array(
+				'class' => true,
+			),
+		)
+	);
+}
+
 function dobolink_arrow( $file, $class ) {
 	printf(
 		'<img class="%1$s" src="%2$s" alt="" width="16" height="18" />',

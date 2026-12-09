@@ -141,7 +141,7 @@ $home_books = new WP_Query(
       <div class="featured reveal">
         <img class="featured__cover" src="<?php echo esc_url( $cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
         <div class="featured__copy">
-          <p class="featured__label"><?php echo wp_kses( nl2br( esc_html( get_the_title() ) ), array( 'br' => array() ) ); ?></p>
+          <p class="featured__label"><?php echo dobolink_title_pc_breaks( get_the_title() ); ?></p>
           <?php if ( $lead ) : ?>
             <p class="featured__lead"><?php echo wp_kses( nl2br( esc_html( $lead ) ), array( 'br' => array() ) ); ?></p>
           <?php endif; ?>

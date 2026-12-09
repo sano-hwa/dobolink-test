@@ -3259,6 +3259,10 @@ a.dobokulab-btn.reveal {
     line-height: calc(1.42em + 20px);
   }
 
+  .featured__label .br-pc {
+    display: none;
+  }
+
   .featured__lead,
   .featured__copy .text-link {
     margin-top: 10px;
