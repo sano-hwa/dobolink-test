@@ -154,7 +154,7 @@ function dobolink_post_editor_hint( $post ) {
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );
@@ -232,23 +232,19 @@ function dobolink_register_publication_meta() {
 			return current_user_can( 'edit_posts' );
 		},
 	);
-	foreach ( array( 'post', 'articles' ) as $type ) {
-		register_post_meta( $type, 'publication_id', $args );
-	}
+	register_post_meta( 'post', 'publication_id', $args );
 }
 add_action( 'init', 'dobolink_register_publication_meta' );
 
 function dobolink_publication_meta_box() {
-	foreach ( array( 'post', 'articles' ) as $type ) {
-		add_meta_box(
-			'dobolink_publication',
-			'本記事の掲載誌',
-			'dobolink_publication_meta_box_html',
-			$type,
-			'side',
-			'default'
-		);
-	}
+	add_meta_box(
+		'dobolink_publication',
+		'本記事の掲載誌',
+		'dobolink_publication_meta_box_html',
+		'post',
+		'side',
+		'default'
+	);
 }
 add_action( 'add_meta_boxes', 'dobolink_publication_meta_box' );
 
@@ -315,4 +311,3 @@ function dobolink_publication_save( $post_id ) {
 	update_post_meta( $post_id, 'publication_id', $publication_id );
 }
 add_action( 'save_post_post', 'dobolink_publication_save' );
-add_action( 'save_post_articles', 'dobolink_publication_save' );
