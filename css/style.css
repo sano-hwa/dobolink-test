@@ -6678,3 +6678,124 @@ a.pub-card,
 .pub-feature__text p + p {
   margin-top: 1em;
 }
+
+.post--lab .post__intro {
+  gap: 20px;
+}
+
+.post--lab .post__mascot {
+  display: block;
+  width: 155px;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+.post--lab .pub__kicker,
+.post--lab .post__title {
+  color: var(--blue);
+  font-family: var(--lubrifont);
+  font-weight: 400;
+}
+
+.post--lab .post__title {
+  line-height: 1.15;
+}
+
+.post--lab .post__heading,
+.post--lab .post__content h2,
+.post--lab .post__content h3 {
+  border-bottom-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.post--lab .post-tags__list a {
+  background: var(--blue);
+}
+
+.lab-speech {
+  --speech-scale: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+main.post > .lab-speech {
+  margin-top: 77px;
+}
+
+.lab-speech__avatar {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: calc(110px * var(--speech-scale));
+  height: calc(110px * var(--speech-scale));
+  overflow: hidden;
+  border: calc(3px * var(--speech-scale)) solid var(--blue);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lab-speech__avatar img {
+  position: absolute;
+  top: calc(10.408px * var(--speech-scale));
+  left: calc(-37.292px * var(--speech-scale));
+  width: calc(183.442px * var(--speech-scale));
+  max-width: none;
+  height: calc(329.638px * var(--speech-scale));
+  border-radius: 0;
+}
+
+.lab-speech__tail {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: calc(48px * var(--speech-scale));
+  max-width: none;
+  height: calc(32.909px * var(--speech-scale));
+  margin-right: calc(-3px * var(--speech-scale));
+  border-radius: 0;
+}
+
+.lab-speech__bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  border: 3px solid var(--blue);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.lab-speech__bubble p,
+.lab-speech__bubble li {
+  margin: 0;
+  color: #000;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+.post__content .lab-speech__bubble p + p,
+.lab-speech__bubble p + p {
+  margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  main.post > .lab-speech {
+    margin-top: 40px;
+  }
+
+  .post--lab .post__mascot {
+    width: 120px;
+  }
+
+  .lab-speech {
+    --speech-scale: 0.72;
+  }
+
+  .lab-speech__bubble {
+    padding: 14px 16px;
+  }
+}

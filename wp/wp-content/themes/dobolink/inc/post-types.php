@@ -154,7 +154,7 @@ function dobolink_post_editor_hint( $post ) {
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );

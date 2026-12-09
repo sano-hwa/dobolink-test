@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "dobolink/speech",
+  "title": "土木凛の吹き出し",
+  "category": "text",
+  "icon": "format-chat",
+  "description": "土木凛が話している吹き出しを挿入します。セリフは吹き出しの中に入力します。",
+  "keywords": ["吹き出し", "土木凛", "セリフ", "キャラクター"],
+  "textdomain": "dobolink",
+  "supports": {
+    "html": false,
+    "align": false,
+    "anchor": false,
+    "reusable": true
+  },
+  "editorScript": "file:./speech.js",
+  "editorStyle": "file:./editor.css"
+}

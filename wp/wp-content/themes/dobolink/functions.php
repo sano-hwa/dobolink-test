@@ -19,3 +19,4 @@ require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/rewrites.php';
 require get_template_directory() . '/inc/movies.php';
 require get_template_directory() . '/inc/setup.php';
+require get_template_directory() . '/inc/blocks.php';

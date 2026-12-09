@@ -1,0 +1,63 @@
+.lab-speech {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+}
+
+.lab-speech__avatar {
+  position: relative;
+  flex: 0 0 auto;
+  box-sizing: content-box;
+  width: 110px;
+  height: 110px;
+  overflow: hidden;
+  border: 3px solid #3168a7;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.lab-speech__avatar img {
+  position: absolute;
+  top: 10.408px;
+  left: -37.292px;
+  width: 183.442px;
+  max-width: none;
+  height: 329.638px;
+  border-radius: 0;
+}
+
+.lab-speech__tail {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 48px;
+  max-width: none;
+  height: 32.909px;
+  margin-right: -3px;
+  border-radius: 0;
+}
+
+.lab-speech__bubble {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  border: 3px solid #3168a7;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.lab-speech__bubble .block-editor-inner-blocks,
+.lab-speech__bubble .block-editor-block-list__layout,
+.lab-speech__bubble p {
+  width: 100%;
+  margin: 0;
+  color: #000;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+}
+
+.lab-speech__bubble p + p {
+  margin-top: 0;
+}

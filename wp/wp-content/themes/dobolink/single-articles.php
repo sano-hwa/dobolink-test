@@ -15,12 +15,13 @@ while ( have_posts() ) :
 	$related = dobolink_related_posts( 'articles' );
 	$tags = get_the_tags();
 	?>
-<main class="post">
+<main class="post post--lab">
   <div class="post__intro reveal">
+    <img class="post__mascot" src="<?php echo esc_url( dobolink_uri( 'images/dobokurin-detail.png' ) ); ?>" alt="" width="620" height="658" />
     <p class="pub__kicker">
-      <img src="<?php echo esc_url( dobolink_uri( 'images/label-line.svg' ) ); ?>" alt="" width="30" height="1" />
+      <img src="<?php echo esc_url( dobolink_uri( 'images/label-line-blue.svg' ) ); ?>" alt="" width="30" height="1" />
       <?php echo esc_html( $topic ); ?>
-      <img src="<?php echo esc_url( dobolink_uri( 'images/label-line.svg' ) ); ?>" alt="" width="30" height="1" />
+      <img src="<?php echo esc_url( dobolink_uri( 'images/label-line-blue.svg' ) ); ?>" alt="" width="30" height="1" />
     </p>
     <h1 class="post__title"><?php the_title(); ?></h1>
   </div>
