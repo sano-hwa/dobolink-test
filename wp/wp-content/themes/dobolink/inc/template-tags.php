@@ -111,6 +111,17 @@ function dobolink_topic_name( $post_id = null ) {
 	return $categories[0]->name;
 }
 
+/**
+ * 記事詳細に出す執筆者。カスタムフィールド writer が空なら空文字。
+ */
+function dobolink_article_writer( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	if ( ! $post_id ) {
+		return '';
+	}
+	return trim( (string) get_post_meta( $post_id, 'writer', true ) );
+}
+
 function dobolink_summary( $words = 40 ) {
 	if ( has_excerpt() ) {
 		return get_the_excerpt();

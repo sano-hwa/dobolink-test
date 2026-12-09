@@ -150,11 +150,74 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。</p>';
+		echo '<p class="description">この記事は /dobokulab/articles/ に出ます。抜粋は詳細ページのリード文、アイキャッチは一覧と冒頭の画像です。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );
+
+function dobolink_register_writer_meta() {
+	$args = array(
+		'type'              => 'string',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_posts' );
+		},
+	);
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		register_post_meta( $type, 'writer', $args );
+	}
+}
+add_action( 'init', 'dobolink_register_writer_meta' );
+
+function dobolink_writer_meta_box() {
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		add_meta_box(
+			'dobolink_writer',
+			'執筆者',
+			'dobolink_writer_meta_box_html',
+			$type,
+			'normal',
+			'high'
+		);
+	}
+}
+add_action( 'add_meta_boxes', 'dobolink_writer_meta_box' );
+
+function dobolink_writer_meta_box_html( $post ) {
+	$writer = get_post_meta( $post->ID, 'writer', true );
+	wp_nonce_field( 'dobolink_writer_save', 'dobolink_writer_nonce' );
+	?>
+	<p>
+		<label for="dobolink-writer" class="screen-reader-text">執筆者</label>
+		<input id="dobolink-writer" name="dobolink_writer" type="text" class="widefat" value="<?php echo esc_attr( $writer ); ?>" placeholder="山田 太郎（所属など）" />
+	</p>
+	<p class="description">詳細ページに「執筆者：」として表示します。空欄のときは執筆者の欄を出しません。</p>
+	<?php
+}
+
+function dobolink_writer_save( $post_id ) {
+	if ( ! isset( $_POST['dobolink_writer_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_writer_nonce'] ) ), 'dobolink_writer_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$writer = isset( $_POST['dobolink_writer'] ) ? sanitize_text_field( wp_unslash( $_POST['dobolink_writer'] ) ) : '';
+	if ( $writer === '' ) {
+		delete_post_meta( $post_id, 'writer' );
+		return;
+	}
+	update_post_meta( $post_id, 'writer', $writer );
+}
+add_action( 'save_post_post', 'dobolink_writer_save' );
+add_action( 'save_post_articles', 'dobolink_writer_save' );

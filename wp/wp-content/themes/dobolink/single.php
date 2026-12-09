@@ -35,7 +35,12 @@ while ( have_posts() ) :
   <p class="post__date reveal">
     <time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y年n月j日' ) ); ?></time>
   </p>
-  <p class="post__author reveal">執筆者：<?php echo esc_html( get_the_author() ); ?></p>
+  <?php
+  $writer = dobolink_article_writer();
+  if ( $writer !== '' ) :
+    ?>
+    <p class="post__author reveal">執筆者：<?php echo esc_html( $writer ); ?></p>
+  <?php endif; ?>
   <?php if ( has_excerpt() ) : ?>
     <p class="post__lead reveal"><?php echo esc_html( get_the_excerpt() ); ?></p>
   <?php endif; ?>
