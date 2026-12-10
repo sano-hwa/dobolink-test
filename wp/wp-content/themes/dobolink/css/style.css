@@ -6881,3 +6881,11 @@ main.post > .lab-speech {
     line-height: 1.4em;
   }
 }
+
+p.wp-block-paragraph {
+  margin-bottom: 20px;
+}
+
+h2.wp-block-heading {
+  margin-bottom: 30px;
+}
