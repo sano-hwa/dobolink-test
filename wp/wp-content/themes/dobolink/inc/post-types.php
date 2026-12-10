@@ -35,7 +35,6 @@ function dobolink_register_post_types() {
 				'slug'       => 'lab/articles',
 				'with_front' => false,
 			),
-			'taxonomies'   => array( 'category', 'post_tag' ),
 			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author' ),
 		)
 	);
@@ -106,8 +105,280 @@ function dobolink_register_post_types() {
 			'supports'           => array( 'title' ),
 		)
 	);
+
+	dobolink_register_article_taxonomies();
 }
 add_action( 'init', 'dobolink_register_post_types' );
+
+/**
+ * 土木ラボ記事だけのカテゴリーとタグ。
+ * ドボリンク記事は組み込みの category / post_tag を使う。
+ */
+function dobolink_register_article_taxonomies() {
+	unregister_taxonomy_for_object_type( 'category', 'articles' );
+	unregister_taxonomy_for_object_type( 'post_tag', 'articles' );
+
+	register_taxonomy(
+		'lab_category',
+		array( 'articles' ),
+		array(
+			'labels'            => array(
+				'name'              => 'カテゴリー',
+				'singular_name'     => 'カテゴリー',
+				'menu_name'         => 'カテゴリー',
+				'all_items'         => 'カテゴリー一覧',
+				'edit_item'         => 'カテゴリーを編集',
+				'view_item'         => 'カテゴリーを表示',
+				'update_item'       => 'カテゴリーを更新',
+				'add_new_item'      => '新規カテゴリーを追加',
+				'new_item_name'     => '新しいカテゴリー名',
+				'search_items'      => 'カテゴリーを検索',
+				'not_found'         => 'カテゴリーはありません',
+				'parent_item'       => '親カテゴリー',
+				'parent_item_colon' => '親カテゴリー:',
+			),
+			'public'            => true,
+			'hierarchical'      => true,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array(
+				'slug'         => 'lab/articles/category',
+				'with_front'   => false,
+				'hierarchical' => false,
+			),
+		)
+	);
+
+	register_taxonomy(
+		'lab_tag',
+		array( 'articles' ),
+		array(
+			'labels'            => array(
+				'name'                       => 'タグ',
+				'singular_name'              => 'タグ',
+				'menu_name'                  => 'タグ',
+				'all_items'                  => 'タグ一覧',
+				'edit_item'                  => 'タグを編集',
+				'view_item'                  => 'タグを表示',
+				'update_item'                => 'タグを更新',
+				'add_new_item'               => '新規タグを追加',
+				'new_item_name'              => '新しいタグ名',
+				'search_items'               => 'タグを検索',
+				'not_found'                  => 'タグはありません',
+				'separate_items_with_commas' => 'タグはコンマで区切ってください',
+				'add_or_remove_items'        => 'タグの追加・削除',
+				'choose_from_most_used'      => 'よく使うタグから選択',
+			),
+			'public'            => true,
+			'hierarchical'      => false,
+			'show_ui'           => true,
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array(
+				'slug'       => 'lab/articles/tag',
+				'with_front' => false,
+			),
+		)
+	);
+}
+
+/**
+ * 共有していたカテゴリーとタグを土木ラボ記事側へ移す。未分類だけ残す。
+ */
+function dobolink_maybe_split_taxonomies() {
+	if ( wp_installing() || get_option( 'dobolink_taxonomies_split' ) === '1' ) {
+		return;
+	}
+	if ( ! taxonomy_exists( 'lab_category' ) || ! taxonomy_exists( 'lab_tag' ) ) {
+		return;
+	}
+	if ( get_transient( 'dobolink_taxonomies_splitting' ) ) {
+		return;
+	}
+
+	set_transient( 'dobolink_taxonomies_splitting', '1', 5 * MINUTE_IN_SECONDS );
+	$moved = dobolink_split_taxonomies();
+	delete_transient( 'dobolink_taxonomies_splitting' );
+	if ( $moved ) {
+		update_option( 'dobolink_taxonomies_split', '1' );
+	}
+}
+add_action( 'init', 'dobolink_maybe_split_taxonomies', 20 );
+
+function dobolink_copy_term_to_taxonomy( $term, $taxonomy ) {
+	$existing = term_exists( $term->slug, $taxonomy );
+	if ( $existing ) {
+		return is_array( $existing ) ? (int) $existing['term_id'] : (int) $existing;
+	}
+
+	$created = wp_insert_term(
+		$term->name,
+		$taxonomy,
+		array(
+			'slug'        => $term->slug,
+			'description' => $term->description,
+		)
+	);
+	if ( is_wp_error( $created ) ) {
+		return 0;
+	}
+	return (int) $created['term_id'];
+}
+
+function dobolink_split_taxonomies() {
+	$uncategorized = get_term_by( 'slug', 'uncategorized', 'category' );
+	if ( $uncategorized && ! is_wp_error( $uncategorized ) ) {
+		update_option( 'default_category', (int) $uncategorized->term_id );
+	}
+
+	$categories = get_terms(
+		array(
+			'taxonomy'   => 'category',
+			'hide_empty' => false,
+		)
+	);
+	$tags = get_terms(
+		array(
+			'taxonomy'   => 'post_tag',
+			'hide_empty' => false,
+		)
+	);
+	if ( is_wp_error( $categories ) || is_wp_error( $tags ) ) {
+		return false;
+	}
+
+	$category_map = array();
+	foreach ( $categories as $category ) {
+		if ( $category->slug === 'uncategorized' ) {
+			continue;
+		}
+		$new_id = dobolink_copy_term_to_taxonomy( $category, 'lab_category' );
+		if ( ! $new_id ) {
+			return false;
+		}
+		$category_map[ (int) $category->term_id ] = $new_id;
+	}
+	foreach ( $categories as $category ) {
+		$new_id = isset( $category_map[ (int) $category->term_id ] ) ? $category_map[ (int) $category->term_id ] : 0;
+		$parent = isset( $category_map[ (int) $category->parent ] ) ? $category_map[ (int) $category->parent ] : 0;
+		if ( $new_id && $parent ) {
+			wp_update_term(
+				$new_id,
+				'lab_category',
+				array(
+					'parent' => $parent,
+				)
+			);
+		}
+	}
+
+	$tag_map = array();
+	foreach ( $tags as $tag ) {
+		$new_id = dobolink_copy_term_to_taxonomy( $tag, 'lab_tag' );
+		if ( ! $new_id ) {
+			return false;
+		}
+		$tag_map[ (int) $tag->term_id ] = $new_id;
+	}
+
+	global $wpdb;
+	$post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", 'articles' ) );
+	$post_ids = array_map( 'intval', $post_ids );
+	foreach ( $post_ids as $post_id ) {
+		$old_categories = wp_get_object_terms( $post_id, 'category', array( 'fields' => 'ids' ) );
+		$lab_categories = array();
+		if ( ! is_wp_error( $old_categories ) ) {
+			foreach ( $old_categories as $old_id ) {
+				if ( isset( $category_map[ (int) $old_id ] ) ) {
+					$lab_categories[] = $category_map[ (int) $old_id ];
+				}
+			}
+		}
+		$kept_categories = wp_get_object_terms( $post_id, 'lab_category', array( 'fields' => 'ids' ) );
+		if ( ! is_wp_error( $kept_categories ) ) {
+			$lab_categories = array_merge( $lab_categories, array_map( 'intval', $kept_categories ) );
+		}
+		$lab_categories = array_values( array_unique( array_filter( $lab_categories ) ) );
+		if ( $lab_categories ) {
+			$set = wp_set_object_terms( $post_id, $lab_categories, 'lab_category' );
+			if ( is_wp_error( $set ) ) {
+				return false;
+			}
+		}
+
+		$old_tags = wp_get_object_terms( $post_id, 'post_tag', array( 'fields' => 'ids' ) );
+		$lab_tags = array();
+		if ( ! is_wp_error( $old_tags ) ) {
+			foreach ( $old_tags as $old_id ) {
+				if ( isset( $tag_map[ (int) $old_id ] ) ) {
+					$lab_tags[] = $tag_map[ (int) $old_id ];
+				}
+			}
+		}
+		$kept_tags = wp_get_object_terms( $post_id, 'lab_tag', array( 'fields' => 'ids' ) );
+		if ( ! is_wp_error( $kept_tags ) ) {
+			$lab_tags = array_merge( $lab_tags, array_map( 'intval', $kept_tags ) );
+		}
+		$lab_tags = array_values( array_unique( array_filter( $lab_tags ) ) );
+		if ( $lab_tags ) {
+			$set = wp_set_object_terms( $post_id, $lab_tags, 'lab_tag' );
+			if ( is_wp_error( $set ) ) {
+				return false;
+			}
+		}
+
+		$cleared_categories = wp_set_object_terms( $post_id, array(), 'category' );
+		$cleared_tags       = wp_set_object_terms( $post_id, array(), 'post_tag' );
+		if ( is_wp_error( $cleared_categories ) || is_wp_error( $cleared_tags ) ) {
+			return false;
+		}
+	}
+
+	$pending = $category_map;
+	$guard   = 0;
+	while ( $pending && $guard < 30 ) {
+		$guard++;
+		foreach ( $pending as $old_id => $new_id ) {
+			if ( (int) get_option( 'default_category' ) === (int) $old_id ) {
+				unset( $pending[ $old_id ] );
+				continue;
+			}
+			$term = get_term( (int) $old_id, 'category' );
+			if ( ! $term || is_wp_error( $term ) ) {
+				unset( $pending[ $old_id ] );
+				continue;
+			}
+			$children = get_term_children( (int) $old_id, 'category' );
+			if ( is_wp_error( $children ) ) {
+				return false;
+			}
+			$children = array_intersect(
+				array_map( 'intval', $children ),
+				array_map( 'intval', array_keys( $pending ) )
+			);
+			if ( $children ) {
+				continue;
+			}
+			$result = wp_delete_term( (int) $old_id, 'category' );
+			if ( is_wp_error( $result ) ) {
+				return false;
+			}
+			unset( $pending[ $old_id ] );
+		}
+	}
+	if ( $pending ) {
+		return false;
+	}
+	foreach ( $tag_map as $old_id => $new_id ) {
+		$result = wp_delete_term( (int) $old_id, 'post_tag' );
+		if ( is_wp_error( $result ) ) {
+			return false;
+		}
+	}
+
+	return true;
+}
 
 function dobolink_post_labels( $labels ) {
 	$labels->name                  = 'ドボリンク記事';
@@ -150,11 +421,11 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。カテゴリーとタグはドボリンク記事専用で、土木ラボ記事とは別です。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /lab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。</p>';
+		echo '<p class="description">この記事は /lab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。カテゴリーとタグは土木ラボ記事専用で、ドボリンク記事とは別です。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );

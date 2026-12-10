@@ -36,6 +36,21 @@ function dobolink_lab_category_url( $category ) {
 	return home_url( user_trailingslashit( 'lab/articles/category/' . $slug ) );
 }
 
+function dobolink_lab_tag_url( $tag ) {
+	$slug = $tag instanceof WP_Term ? $tag->slug : (string) $tag;
+	return home_url( user_trailingslashit( 'lab/articles/tag/' . $slug ) );
+}
+
+function dobolink_topic_taxonomy( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	return get_post_type( $post_id ) === 'articles' ? 'lab_category' : 'category';
+}
+
+function dobolink_tag_taxonomy( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	return get_post_type( $post_id ) === 'articles' ? 'lab_tag' : 'post_tag';
+}
+
 /**
  * 公開中の土木ラボ記事に付いているテーマカテゴリー。
  * 振り分け用の「記事」「土木ラボ」と未分類は含めない。
@@ -56,7 +71,7 @@ function dobolink_lab_categories() {
 
 	$terms = wp_get_object_terms(
 		$post_ids,
-		'category',
+		'lab_category',
 		array(
 			'orderby' => 'name',
 			'order'   => 'ASC',
@@ -66,7 +81,7 @@ function dobolink_lab_categories() {
 		return array();
 	}
 
-	$skip = array( 'uncategorized' );
+	$skip = array( 'uncategorized', 'articles', 'lab' );
 	return array_values(
 		array_filter(
 			$terms,
@@ -98,17 +113,23 @@ function dobolink_page_url( $slug ) {
  * 振り分け用の「記事」「土木ラボ」以外のカテゴリーを優先する。
  */
 function dobolink_topic_name( $post_id = null ) {
-	$categories = get_the_category( $post_id );
-	if ( ! $categories ) {
+	$post_id    = $post_id ? (int) $post_id : get_the_ID();
+	$categories = get_the_terms( $post_id, dobolink_topic_taxonomy( $post_id ) );
+	if ( is_wp_error( $categories ) || ! $categories ) {
 		return '';
 	}
-	$structural = array( 'articles', 'lab' );
+	$structural = array( 'articles', 'lab', 'uncategorized' );
 	foreach ( $categories as $category ) {
 		if ( ! in_array( $category->slug, $structural, true ) ) {
 			return $category->name;
 		}
 	}
-	return $categories[0]->name;
+	foreach ( $categories as $category ) {
+		if ( $category->slug !== 'uncategorized' ) {
+			return $category->name;
+		}
+	}
+	return '';
 }
 
 /**
@@ -116,11 +137,12 @@ function dobolink_topic_name( $post_id = null ) {
  * 振り分け用の「記事」「土木ラボ」と未分類は含めない。
  */
 function dobolink_topic_category_ids( $post_id = null ) {
-	$categories = get_the_category( $post_id );
-	if ( ! $categories ) {
+	$post_id    = $post_id ? (int) $post_id : get_the_ID();
+	$categories = get_the_terms( $post_id, dobolink_topic_taxonomy( $post_id ) );
+	if ( is_wp_error( $categories ) || ! $categories ) {
 		return array();
 	}
-	$skip = array( 'uncategorized' );
+	$skip = array( 'uncategorized', 'articles', 'lab' );
 	$ids  = array();
 	foreach ( $categories as $category ) {
 		if ( in_array( $category->slug, $skip, true ) ) {
@@ -135,7 +157,8 @@ function dobolink_topic_category_ids( $post_id = null ) {
  * 同じテーマカテゴリーの関連記事。最大3件。該当がなければ null。
  */
 function dobolink_related_posts( $post_type, $post_id = 0 ) {
-	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$post_id      = $post_id ? (int) $post_id : get_the_ID();
+	$taxonomy     = $post_type === 'articles' ? 'lab_category' : 'category';
 	$category_ids = dobolink_topic_category_ids( $post_id );
 	if ( ! $post_id || ! $category_ids ) {
 		return null;
@@ -145,11 +168,33 @@ function dobolink_related_posts( $post_type, $post_id = 0 ) {
 			'post_type'           => $post_type,
 			'posts_per_page'      => 3,
 			'post__not_in'        => array( $post_id ),
-			'category__in'        => $category_ids,
+			'tax_query'           => array(
+				array(
+					'taxonomy' => $taxonomy,
+					'field'    => 'term_id',
+					'terms'    => $category_ids,
+				),
+			),
 			'no_found_rows'       => true,
 			'ignore_sticky_posts' => true,
 		)
 	);
+}
+
+function dobolink_article_tags( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$tags    = get_the_terms( $post_id, dobolink_tag_taxonomy( $post_id ) );
+	if ( is_wp_error( $tags ) || ! $tags ) {
+		return array();
+	}
+	return $tags;
+}
+
+function dobolink_article_tag_url( $tag ) {
+	if ( $tag instanceof WP_Term && $tag->taxonomy === 'lab_tag' ) {
+		return dobolink_lab_tag_url( $tag );
+	}
+	return get_tag_link( $tag );
 }
 
 /**

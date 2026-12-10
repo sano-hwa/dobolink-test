@@ -12,7 +12,7 @@ while ( have_posts() ) :
 		$topic = '記事';
 	}
 	$related = dobolink_related_posts( 'post' );
-	$tags = get_the_tags();
+	$tags = dobolink_article_tags();
 	?>
 <main class="post">
   <div class="post__intro reveal">
@@ -59,7 +59,7 @@ while ( have_posts() ) :
       <h2 class="post-tags__title">関連タグ</h2>
       <ul class="post-tags__list">
         <?php foreach ( $tags as $tag ) : ?>
-          <li><a href="<?php echo esc_url( get_tag_link( $tag ) ); ?>"><?php echo esc_html( $tag->name ); ?></a></li>
+          <li><a href="<?php echo esc_url( dobolink_article_tag_url( $tag ) ); ?>"><?php echo esc_html( $tag->name ); ?></a></li>
         <?php endforeach; ?>
       </ul>
     </section>

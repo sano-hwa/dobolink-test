@@ -9,7 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function dobolink_query_vars( $vars ) {
 	$vars[] = 'dobolink_posts';
-	$vars[] = 'dobolink_lab_category';
 	return $vars;
 }
 add_filter( 'query_vars', 'dobolink_query_vars' );
@@ -21,8 +20,10 @@ function dobolink_register_rewrites() {
 		'^articles/?$'                      => 'index.php?dobolink_posts=1',
 		'^lab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
 		'^articles/page/([0-9]+)/?$'        => 'index.php?dobolink_posts=1&paged=$matches[1]',
-		'^lab/articles/category/([^/]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]',
-		'^lab/articles/category/([^/]+)/page/([0-9]+)/?$' => 'index.php?post_type=articles&dobolink_lab_category=$matches[1]&paged=$matches[2]',
+		'^lab/articles/category/([^/]+)/?$' => 'index.php?lab_category=$matches[1]',
+		'^lab/articles/category/([^/]+)/page/([0-9]+)/?$' => 'index.php?lab_category=$matches[1]&paged=$matches[2]',
+		'^lab/articles/tag/([^/]+)/?$' => 'index.php?lab_tag=$matches[1]',
+		'^lab/articles/tag/([^/]+)/page/([0-9]+)/?$' => 'index.php?lab_tag=$matches[1]&paged=$matches[2]',
 	);
 
 	foreach ( $rules as $regex => $query ) {
@@ -48,26 +49,17 @@ function dobolink_posts_per_page( $query ) {
 		return;
 	}
 
-	$lab_category = $query->get( 'dobolink_lab_category' );
-	if ( $lab_category ) {
+	if ( $query->is_category() || $query->is_tag() ) {
+		$query->set( 'post_type', 'post' );
+		$query->set( 'posts_per_page', 12 );
+		$query->set( 'ignore_sticky_posts', true );
+		return;
+	}
+
+	if ( $query->is_tax( 'lab_category' ) || $query->is_tax( 'lab_tag' ) ) {
 		$query->set( 'post_type', 'articles' );
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
-		$term = get_category_by_slug( $lab_category );
-		if ( ! $term || is_wp_error( $term ) ) {
-			$query->set_404();
-			$query->set( 'post__in', array( 0 ) );
-			return;
-		}
-		$tax_query = array(
-			array(
-				'taxonomy' => 'category',
-				'field'    => 'term_id',
-				'terms'    => array( (int) $term->term_id ),
-			),
-		);
-		$query->set( 'tax_query', $tax_query );
-		$query->tax_query = new WP_Tax_Query( $tax_query );
 		return;
 	}
 
@@ -81,7 +73,7 @@ function dobolink_posts_per_page( $query ) {
 		return;
 	}
 
-	$is_article_list = $query->is_post_type_archive( 'articles' ) || $query->is_tag() || $query->is_search();
+	$is_article_list = $query->is_post_type_archive( 'articles' ) || $query->is_search();
 	if ( $is_article_list || $query->is_post_type_archive( 'movies' ) ) {
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
@@ -105,7 +97,7 @@ function dobolink_posts_per_page( $query ) {
 add_action( 'pre_get_posts', 'dobolink_posts_per_page' );
 
 function dobolink_posts_template( $template ) {
-	if ( get_query_var( 'dobolink_lab_category' ) && ! is_404() ) {
+	if ( ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) && ! is_404() ) {
 		$custom = locate_template( 'archive-articles.php' );
 		if ( $custom ) {
 			return $custom;
@@ -120,36 +112,70 @@ function dobolink_posts_template( $template ) {
 	return $template;
 }
 
-function dobolink_lab_category_canonical( $redirect ) {
-	if ( get_query_var( 'dobolink_lab_category' ) ) {
+function dobolink_lab_tax_canonical( $redirect ) {
+	if ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) {
 		return false;
 	}
 	return $redirect;
 }
-add_filter( 'redirect_canonical', 'dobolink_lab_category_canonical' );
-
-function dobolink_lab_category_status() {
-	$slug = get_query_var( 'dobolink_lab_category' );
-	if ( ! $slug ) {
-		return;
-	}
-	$term = get_category_by_slug( $slug );
-	if ( $term && ! is_wp_error( $term ) ) {
-		return;
-	}
-	global $wp_query;
-	$wp_query->set_404();
-	status_header( 404 );
-	nocache_headers();
-}
-add_action( 'template_redirect', 'dobolink_lab_category_status' );
+add_filter( 'redirect_canonical', 'dobolink_lab_tax_canonical' );
 add_filter( 'template_include', 'dobolink_posts_template' );
 
+/**
+ * 土木ラボへ移したカテゴリー・タグの旧URLを、ラボ側の一覧へ送る。
+ * ドボリンク側に同じスラッグが作られたあとは、その一覧を優先する。
+ */
+function dobolink_redirect_moved_terms() {
+	if ( ! is_404() ) {
+		return;
+	}
+
+	$request = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	$path    = wp_parse_url( $request, PHP_URL_PATH );
+	$path    = trim( (string) $path, '/' );
+	$home    = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $home !== '' && ( $path === $home || strpos( $path, $home . '/' ) === 0 ) ) {
+		$path = trim( substr( $path, strlen( $home ) ), '/' );
+	}
+
+	$category_base = trim( (string) get_option( 'category_base' ), '/' );
+	if ( $category_base === '' ) {
+		$category_base = 'category';
+	}
+	$tag_base = trim( (string) get_option( 'tag_base' ), '/' );
+	if ( $tag_base === '' ) {
+		$tag_base = 'tag';
+	}
+
+	$bases = array(
+		$category_base => 'lab_category',
+		$tag_base      => 'lab_tag',
+	);
+	foreach ( $bases as $base => $taxonomy ) {
+		$pattern = '#^' . preg_quote( $base, '#' ) . '/(.+?)(?:/page/[0-9]+)?/?$#';
+		if ( ! preg_match( $pattern, $path, $matches ) ) {
+			continue;
+		}
+		$slug = rawurldecode( basename( $matches[1] ) );
+		$lab  = get_term_by( 'slug', $slug, $taxonomy );
+		if ( ! $lab || is_wp_error( $lab ) ) {
+			return;
+		}
+		$builtin = $taxonomy === 'lab_tag' ? 'post_tag' : 'category';
+		if ( term_exists( $slug, $builtin ) ) {
+			return;
+		}
+		$url = $taxonomy === 'lab_tag' ? dobolink_lab_tag_url( $lab ) : dobolink_lab_category_url( $lab );
+		wp_safe_redirect( $url, 301 );
+		exit;
+	}
+}
+add_action( 'template_redirect', 'dobolink_redirect_moved_terms' );
+
 function dobolink_document_title( $parts ) {
-	$lab_slug = get_query_var( 'dobolink_lab_category' );
-	if ( $lab_slug ) {
-		$term = get_category_by_slug( $lab_slug );
-		if ( $term && ! is_wp_error( $term ) ) {
+	if ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
 			$parts['title'] = $term->name;
 		}
 		return $parts;
