@@ -15,7 +15,7 @@ add_filter( 'query_vars', 'dobolink_query_vars' );
 
 function dobolink_register_rewrites() {
 	$rules = array(
-		'^articles/([^/]+)/?$'              => 'index.php?post_type=post&name=$matches[1]',
+		'^articles/([0-9]+)/?$'             => 'index.php?post_type=post&p=$matches[1]',
 		'^lab/movies/?$'              => 'index.php?post_type=movies',
 		'^articles/?$'                      => 'index.php?dobolink_posts=1',
 		'^lab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
@@ -33,14 +33,10 @@ function dobolink_register_rewrites() {
 add_action( 'init', 'dobolink_register_rewrites' );
 
 function dobolink_post_permalink( $permalink, $post, $leavename ) {
-	if ( $post->post_type !== 'post' ) {
+	if ( $post->post_type !== 'post' || ! $post->ID ) {
 		return $permalink;
 	}
-	$slug = $leavename ? '%postname%' : $post->post_name;
-	if ( $slug === '' ) {
-		return $permalink;
-	}
-	return home_url( user_trailingslashit( 'articles/' . $slug ) );
+	return home_url( user_trailingslashit( 'articles/' . $post->ID ) );
 }
 add_filter( 'post_link', 'dobolink_post_permalink', 10, 3 );
 
@@ -171,6 +167,41 @@ function dobolink_redirect_moved_terms() {
 	}
 }
 add_action( 'template_redirect', 'dobolink_redirect_moved_terms' );
+
+/**
+ * 旧スラッグURL /articles/スラッグ/ を /articles/投稿ID/ へ送る。
+ */
+function dobolink_redirect_article_slug() {
+	if ( ! is_404() ) {
+		return;
+	}
+
+	$request = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
+	$path    = wp_parse_url( $request, PHP_URL_PATH );
+	$path    = trim( (string) $path, '/' );
+	$home    = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+	if ( $home !== '' && ( $path === $home || strpos( $path, $home . '/' ) === 0 ) ) {
+		$path = trim( substr( $path, strlen( $home ) ), '/' );
+	}
+
+	if ( ! preg_match( '#^articles/([^/]+)/?$#', $path, $matches ) ) {
+		return;
+	}
+
+	$slug = rawurldecode( $matches[1] );
+	if ( $slug === '' || ctype_digit( $slug ) ) {
+		return;
+	}
+
+	$post = get_page_by_path( $slug, OBJECT, 'post' );
+	if ( ! $post instanceof WP_Post || $post->post_status !== 'publish' ) {
+		return;
+	}
+
+	wp_safe_redirect( get_permalink( $post ), 301 );
+	exit;
+}
+add_action( 'template_redirect', 'dobolink_redirect_article_slug' );
 
 function dobolink_document_title( $parts ) {
 	if ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) {
