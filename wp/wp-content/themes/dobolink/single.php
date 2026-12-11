@@ -40,11 +40,7 @@ while ( have_posts() ) :
     <p class="post__lead reveal"><?php echo wp_kses( nl2br( esc_html( $description ) ), array( 'br' => array() ) ); ?></p>
   <?php endif; ?>
 
-  <?php if ( has_post_thumbnail() ) : ?>
-    <figure class="post__figure post__figure--hero reveal">
-      <?php the_post_thumbnail( 'large', array( 'alt' => get_the_title() ) ); ?>
-    </figure>
-  <?php endif; ?>
+
 
   <?php if ( trim( get_the_content() ) !== '' ) : ?>
     <div class="post__content">
