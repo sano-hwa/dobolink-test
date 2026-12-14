@@ -68,7 +68,7 @@ function dobolink_register_post_types() {
 				'slug'       => 'publications',
 				'with_front' => false,
 			),
-			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+			'supports'     => array( 'title', 'thumbnail', 'excerpt' ),
 		)
 	);
 
@@ -411,11 +411,93 @@ function dobolink_post_labels( $labels ) {
 }
 add_filter( 'post_type_labels_post', 'dobolink_post_labels' );
 
+/**
+ * 書籍の新規・編集画面か。
+ * 抜粋ラベルの差し替えを、この画面だけに限る。
+ */
+function dobolink_is_publication_editor_screen() {
+	static $is = null;
+	if ( null !== $is ) {
+		return $is;
+	}
+
+	$is = false;
+	if ( ! is_admin() ) {
+		return $is;
+	}
+
+	global $pagenow;
+	if ( 'post-new.php' === $pagenow ) {
+		$post_type = isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+		$is        = ( 'publications' === $post_type );
+		return $is;
+	}
+
+	if ( 'post.php' !== $pagenow ) {
+		return $is;
+	}
+
+	$post_id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
+	if ( ! $post_id ) {
+		return $is;
+	}
+
+	$is = ( 'publications' === get_post_type( $post_id ) );
+	return $is;
+}
+
+/**
+ * 書籍の抜粋欄だけ「内容」と表示する。
+ */
+function dobolink_publication_excerpt_label( $translation, $text, $domain ) {
+	if ( 'Excerpt' !== $text || ( 'default' !== $domain && '' !== $domain ) ) {
+		return $translation;
+	}
+	if ( ! dobolink_is_publication_editor_screen() ) {
+		return $translation;
+	}
+	return '内容';
+}
+add_filter( 'gettext', 'dobolink_publication_excerpt_label', 10, 3 );
+
+/**
+ * ブロックエディター側の「抜粋」パネルも「内容」にする。
+ */
+function dobolink_publication_excerpt_script_translations( $translations, $file, $handle, $domain ) {
+	unset( $file, $handle );
+
+	if ( ! is_string( $translations ) || 'default' !== $domain || ! dobolink_is_publication_editor_screen() ) {
+		return $translations;
+	}
+
+	$updated = preg_replace(
+		'/"Excerpt"\s*:\s*\[\s*"(?:抜粋|\\\\u629c\\\\u7c8b)"\s*\]/u',
+		'"Excerpt":["内容"]',
+		$translations
+	);
+
+	return is_string( $updated ) ? $updated : $translations;
+}
+add_filter( 'load_script_translations', 'dobolink_publication_excerpt_script_translations', 10, 4 );
+
+function dobolink_publication_excerpt_editor_label() {
+	if ( ! dobolink_is_publication_editor_screen() ) {
+		return;
+	}
+
+	wp_add_inline_script(
+		'wp-edit-post',
+		"if ( window.wp && wp.i18n ) { wp.i18n.setLocaleData( { 'Excerpt': [ '内容' ] }, 'default' ); }",
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'dobolink_publication_excerpt_editor_label' );
+
 function dobolink_publication_editor_hint( $post ) {
 	if ( $post->post_type !== 'publications' ) {
 		return;
 	}
-	echo '<p class="description">タイトルが書名、抜粋が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
+	echo '<p class="description">タイトルが書名、内容が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
 }
 add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
@@ -616,7 +698,7 @@ function dobolink_publication_meta_box_html( $post ) {
 	<?php if ( ! $books ) : ?>
 		<p class="description">公開中の書籍がまだありません。書籍メニューから追加してください。</p>
 	<?php else : ?>
-		<p class="description">詳細の「本記事の掲載誌」に、選んだ書籍の表紙・書名・抜粋を表示します。書名の半角スペースは黒帯の改行になります。「注文する」は、その書籍の「詳細ページのURL」を新しいタブで開きます。URLが空のときはボタンを出しません。未選択のときは掲載誌の欄を出しません。</p>
+		<p class="description">詳細の「本記事の掲載誌」に、選んだ書籍の表紙・書名・内容を表示します。書名の半角スペースは黒帯の改行になります。「注文する」は、その書籍の「詳細ページのURL」を新しいタブで開きます。URLが空のときはボタンを出しません。未選択のときは掲載誌の欄を出しません。</p>
 	<?php endif; ?>
 	<?php
 }

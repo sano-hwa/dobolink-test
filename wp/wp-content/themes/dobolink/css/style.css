@@ -816,7 +816,7 @@ p {
 
 .featured__lead {
   margin-top: 40px;
-  font-size: 24px;
+  font-size: 18px;
   line-height: 1.6;
   letter-spacing: 0.1em;
 }
@@ -2911,7 +2911,6 @@ a.dobokulab-btn.reveal {
 
   .featured__lead {
     padding-left: 24px;
-    font-size: 20px;
   }
 
   .book-list {
@@ -3273,7 +3272,6 @@ a.dobokulab-btn.reveal {
   .featured__lead {
     padding-left: 0;
     text-align: center;
-    font-size: 18px;
   }
 
   .book-list {
@@ -6249,7 +6247,7 @@ body:has(.ad-hero) {
 .post-issue__feature {
   padding-left: 90px;
   color: var(--black);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 2.4px;
@@ -6338,8 +6336,7 @@ body:has(.ad-hero) {
   }
 
   .post-issue__feature {
-    padding-left: 24px;
-    font-size: 20px;
+    padding-left: 70px;
     letter-spacing: 0.06em;
     white-space: normal;
   }
@@ -6422,13 +6419,12 @@ body:has(.ad-hero) {
     margin-top: 10px;
     padding-left: 0;
     text-align: center;
-    font-size: 18px;
     letter-spacing: 0.1em;
     white-space: normal;
   }
 
   .post-issue__body > .btn-pill {
-    align-self: flex-end;
+    align-self: center;
   }
 
   .post-tags__title,
