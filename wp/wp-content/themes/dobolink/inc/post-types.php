@@ -68,7 +68,7 @@ function dobolink_register_post_types() {
 				'slug'       => 'publications',
 				'with_front' => false,
 			),
-			'supports'     => array( 'title', 'thumbnail', 'excerpt' ),
+			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
 		)
 	);
 

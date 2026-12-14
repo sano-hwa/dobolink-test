@@ -1,0 +1,144 @@
+.dobolink-manual {
+	max-width: 920px;
+}
+
+.dobolink-manual__lead {
+	max-width: 42em;
+	font-size: 14px;
+	line-height: 1.75;
+}
+
+.dobolink-manual__toc {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 4px 0 24px;
+}
+
+.dobolink-manual__toc a {
+	display: inline-block;
+	padding: 6px 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	background: #fff;
+	color: #1d2327;
+	text-decoration: none;
+	line-height: 1.4;
+}
+
+.dobolink-manual__toc a:hover,
+.dobolink-manual__toc a:focus {
+	border-color: #2271b1;
+	color: #2271b1;
+	box-shadow: none;
+}
+
+.dobolink-manual__section {
+	margin: 0 0 16px;
+	padding: 20px 24px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	scroll-margin-top: 46px;
+}
+
+.dobolink-manual__section h2 {
+	margin: 0 0 12px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #dcdcde;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.dobolink-manual__section h3 {
+	margin: 1.5em 0 0.4em;
+	font-size: 14px;
+}
+
+.dobolink-manual p,
+.dobolink-manual li {
+	font-size: 13px;
+	line-height: 1.75;
+}
+
+.dobolink-manual__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 12px 0 16px;
+}
+
+.dobolink-manual__actions .button {
+	margin: 0;
+}
+
+.dobolink-manual__table {
+	width: 100%;
+	margin: 8px 0 16px;
+	border-collapse: collapse;
+}
+
+.dobolink-manual__table th,
+.dobolink-manual__table td {
+	padding: 8px 10px;
+	border: 1px solid #dcdcde;
+	vertical-align: top;
+	text-align: left;
+	font-size: 13px;
+	line-height: 1.65;
+}
+
+.dobolink-manual__table th {
+	background: #f6f7f7;
+	font-weight: 600;
+}
+
+.dobolink-manual__table th:first-child,
+.dobolink-manual__table td:first-child {
+	width: 22%;
+}
+
+.dobolink-manual__note {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-left: 4px solid #2271b1;
+	background: #f0f6fc;
+}
+
+.dobolink-manual code {
+	padding: 1px 4px;
+	border-radius: 2px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.dobolink-manual__steps {
+	margin-top: 0;
+	padding-left: 1.4em;
+}
+
+.dobolink-manual__steps li + li {
+	margin-top: 0.2em;
+}
+
+@media print {
+	#adminmenumain,
+	#wpadminbar,
+	#wpfooter,
+	.dobolink-manual__toc,
+	.dobolink-manual__actions,
+	.notice,
+	.update-nag {
+		display: none !important;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		margin-left: 0 !important;
+		padding-left: 0 !important;
+	}
+
+	.dobolink-manual__section {
+		break-inside: avoid;
+	}
+}
