@@ -2023,9 +2023,6 @@ p {
   justify-content: center;
 }
 
-.dobokulab-top-article__search-item {
-  width: 220px;
-}
 .dobokulab-top-article__search-link {
   display: block;
   min-width: 220px;
