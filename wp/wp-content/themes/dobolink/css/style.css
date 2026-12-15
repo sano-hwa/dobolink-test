@@ -6448,7 +6448,6 @@ body:has(.ad-hero) {
   width: min(100%, 300px);
   margin: 0 auto 12px;
   color: var(--green);
-  font-family: var(--lubrifont);
   font-size: 32px;
   font-weight: 400;
   line-height: 1.4;
