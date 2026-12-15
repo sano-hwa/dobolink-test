@@ -440,7 +440,7 @@ function dobolink_pickup_slides() {
 			$slides[] = array(
 				'title' => get_the_title(),
 				'text'  => dobolink_article_description(),
-				'date'  => get_the_date( 'Y/m/d' ),
+				'date'  => get_the_date( 'Y.m.d' ),
 				'image' => $image,
 				'alt'   => get_the_title(),
 				'focus' => 'center center',

@@ -686,7 +686,7 @@ function dobolink_publication_meta_box_html( $post ) {
 				<option value="<?php echo esc_attr( (string) $book->ID ); ?>" <?php selected( $selected, (int) $book->ID ); ?>>
 					<?php
 					echo esc_html( get_the_title( $book ) );
-					$date = get_the_date( 'Y年n月j日', $book );
+					$date = get_the_date( 'Y.m.d', $book );
 					if ( $date ) {
 						echo esc_html( '（' . $date . '）' );
 					}

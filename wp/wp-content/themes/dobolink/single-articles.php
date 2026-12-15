@@ -37,7 +37,7 @@ while ( have_posts() ) :
   </div>
 
   <p class="post__date reveal">
-    <time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y年n月j日' ) ); ?></time>
+    <time datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time>
   </p>
   <?php
   $writer = dobolink_article_writer();

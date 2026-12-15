@@ -13,7 +13,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2026/08/01",
+      date: "2026.08.01",
       image: "images/hero.jpg",
       alt: "緑の山々に囲まれたダムと放水路",
       focus: "center center"
@@ -21,7 +21,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2026/09/01",
+      date: "2026.09.01",
       image: "images/hero.jpg",
       alt: "ダム堤体と放水路を左寄りに見た写真",
       focus: "left center"
@@ -29,7 +29,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2026/10/01",
+      date: "2026.10.01",
       image: "images/hero.jpg",
       alt: "ダム湖と周囲の森を右寄りに見た写真",
       focus: "right center"
@@ -37,7 +37,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2026/11/01",
+      date: "2026.11.01",
       image: "images/hero.jpg",
       alt: "遠景の山並みとダム湖を上寄りに見た写真",
       focus: "center top"
@@ -45,7 +45,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2026/12/01",
+      date: "2026.12.01",
       image: "images/hero.jpg",
       alt: "放水路と下流側の敷地を見た写真",
       focus: "30% 80%"
@@ -53,7 +53,7 @@ function initPickup(reduceMotion) {
     {
       title: "特集：砂防の防災減災技術・最新技術特集：砂防の防災",
       text: "新技術情報提供システム（NETIS）に登録された砂防関係の新技術を紹介。土砂災害対策工の新たな可能性を探ります。",
-      date: "2027/01/01",
+      date: "2027.01.01",
       image: "images/hero.jpg",
       alt: "ダム湖の右岸と堤体を見た写真",
       focus: "75% 35%"
