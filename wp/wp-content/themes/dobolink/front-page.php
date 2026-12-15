@@ -93,6 +93,7 @@ $home_books = new WP_Query(
             $photo_reveal = $flip ? 'reveal reveal--left' : 'reveal reveal--right';
             $copy_reveal  = $flip ? 'reveal reveal--right' : 'reveal reveal--left';
             $topic        = dobolink_topic_name();
+            $article_text = wp_trim_words( dobolink_article_description(), 40, '…' );
             $image        = dobolink_featured_image_url();
             if ( ! $image ) {
               $image = dobolink_uri( 'images/article-hero.jpg' );
@@ -109,7 +110,9 @@ $home_books = new WP_Query(
                 </div>
                 <h3 class="article__title"><?php the_title(); ?></h3>
                 <div class="article__foot">
-                  <p class="article__text"><?php echo esc_html( dobolink_summary( 40 ) ); ?></p>
+                  <?php if ( $article_text !== '' ) : ?>
+                    <p class="article__text"><?php echo esc_html( $article_text ); ?></p>
+                  <?php endif; ?>
                   <a class="text-link" href="<?php the_permalink(); ?>">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>" alt="" width="40" height="40" /></a>
                 </div>
               </div>

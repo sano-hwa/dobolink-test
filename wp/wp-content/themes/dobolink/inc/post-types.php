@@ -503,7 +503,7 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋はトップの記事紹介の要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードと、トップのピックアップの文章です。空欄のときはその枠とピックアップの文章を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。カテゴリーとタグはドボリンク記事専用で、土木ラボ記事とは別です。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は公開ページに出しません。アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリード、トップのピックアップの文章、トップの記事紹介です。記事紹介は40文字で切ります。空欄のときはその枠と、ピックアップ・記事紹介の文章を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。カテゴリーとタグはドボリンク記事専用で、土木ラボ記事とは別です。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
@@ -613,7 +613,7 @@ function dobolink_description_meta_box_html( $post ) {
 		<label for="dobolink-description" class="screen-reader-text">ディスクリプション</label>
 		<textarea id="dobolink-description" name="dobolink_description" class="widefat" rows="4" placeholder="詳細ページの枠内に表示する文章"><?php echo esc_textarea( $description ); ?></textarea>
 	</p>
-	<p class="description"><?php echo $post->post_type === 'post' ? '詳細ページの日付・執筆者の下に、枠付きの文章として表示します。トップのピックアップの文章にも使います。改行は詳細ではそのまま反映されます。空欄のときは、この枠とピックアップの文章を出しません。' : '詳細ページの日付・執筆者の下に、枠付きの文章として表示します。改行はそのまま反映されます。空欄のときはこの枠を出しません。'; ?></p>
+	<p class="description"><?php echo $post->post_type === 'post' ? '詳細ページの日付・執筆者の下に、枠付きの文章として表示します。トップのピックアップの文章と、トップの記事紹介（40文字で切る）にも使います。改行は詳細ではそのまま反映されます。空欄のときは、この枠とピックアップ・記事紹介の文章を出しません。' : '詳細ページの日付・執筆者の下に、枠付きの文章として表示します。改行はそのまま反映されます。空欄のときはこの枠を出しません。'; ?></p>
 	<?php
 }
 
