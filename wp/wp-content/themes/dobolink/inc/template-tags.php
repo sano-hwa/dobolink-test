@@ -415,6 +415,99 @@ function dobolink_article_loop() {
 	echo '<p class="archive-empty">記事はまだありません。</p>';
 }
 
+/**
+ * アイキャッチは、WordPress が作った切り抜きや縮小ではなく、アップロード時のファイルを返す。
+ */
+function dobolink_featured_image_url( $post = 0 ) {
+	if ( $post instanceof WP_Post ) {
+		$post_id = (int) $post->ID;
+	} else {
+		$post_id = $post ? (int) $post : (int) get_the_ID();
+	}
+	if ( ! $post_id ) {
+		return '';
+	}
+
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	return dobolink_attachment_upload_url( $attachment_id );
+}
+
+/**
+ * 添付ファイルの、アップロード時点の画像 URL。
+ * 大きい画像の自動縮小より前のファイルを優先し、編集画面で切り抜く前の控えがあればそれを使う。
+ */
+function dobolink_attachment_upload_url( $attachment_id ) {
+	$attachment_id = (int) $attachment_id;
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	$meta = wp_get_attachment_metadata( $attachment_id );
+	if ( is_array( $meta ) && ! empty( $meta['original_image'] ) ) {
+		$url = wp_get_original_image_url( $attachment_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$backup = get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true );
+	if ( is_array( $backup ) && ! empty( $backup['full-orig']['file'] ) ) {
+		$url = dobolink_attachment_sibling_url( $attachment_id, $backup['full-orig']['file'] );
+		if ( $url ) {
+			return $url;
+		}
+	}
+
+	$url = wp_get_attachment_url( $attachment_id );
+	return $url ? $url : '';
+}
+
+function dobolink_attachment_sibling_url( $attachment_id, $filename ) {
+	$filename = wp_basename( (string) $filename );
+	$file     = get_attached_file( $attachment_id );
+	if ( $filename === '' || ! $file ) {
+		return '';
+	}
+
+	$sibling = wp_normalize_path( path_join( dirname( $file ), $filename ) );
+	if ( ! file_exists( $sibling ) ) {
+		return '';
+	}
+
+	$uploads = wp_get_upload_dir();
+	if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) || empty( $uploads['baseurl'] ) ) {
+		return '';
+	}
+
+	$basedir = wp_normalize_path( untrailingslashit( $uploads['basedir'] ) );
+	if ( strpos( $sibling, $basedir . '/' ) !== 0 ) {
+		return '';
+	}
+
+	$relative = substr( $sibling, strlen( $basedir ) + 1 );
+	return $uploads['baseurl'] . '/' . $relative;
+}
+
+function dobolink_the_featured_image( $post = 0, $attr = array() ) {
+	$url = dobolink_featured_image_url( $post );
+	if ( $url === '' ) {
+		return;
+	}
+
+	$class = isset( $attr['class'] ) ? (string) $attr['class'] : '';
+	$alt   = isset( $attr['alt'] ) ? (string) $attr['alt'] : '';
+	printf(
+		'<img src="%1$s" alt="%2$s"%3$s />',
+		esc_url( $url ),
+		esc_attr( $alt ),
+		$class !== '' ? ' class="' . esc_attr( $class ) . '"' : ''
+	);
+}
+
 function dobolink_pickup_slides() {
 	if ( ! is_front_page() ) {
 		return array();
@@ -433,7 +526,7 @@ function dobolink_pickup_slides() {
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
-			$image = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+			$image = dobolink_featured_image_url();
 			if ( ! $image ) {
 				$image = dobolink_uri( 'images/article-hero.jpg' );
 			}

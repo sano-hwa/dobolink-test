@@ -37,7 +37,7 @@ if ( $paged === 1 ) {
     <h1 class="pub__title reveal">最新号</h1>
     <article class="pub-feature reveal">
       <?php if ( has_post_thumbnail( $featured ) ) : ?>
-        <?php echo get_the_post_thumbnail( $featured, 'large', array( 'class' => 'pub-feature__cover', 'alt' => get_the_title( $featured ) ) ); ?>
+        <?php dobolink_the_featured_image( $featured, array( 'class' => 'pub-feature__cover', 'alt' => get_the_title( $featured ) ) ); ?>
       <?php else : ?>
         <img class="pub-feature__cover" src="<?php echo esc_url( dobolink_uri( 'images/publication-cover.jpg' ) ); ?>" alt="<?php echo esc_attr( get_the_title( $featured ) ); ?>" width="1825" height="2560" />
       <?php endif; ?>
@@ -72,7 +72,7 @@ if ( $paged === 1 ) {
             <div class="pub-card">
           <?php endif; ?>
             <?php if ( has_post_thumbnail() ) : ?>
-              <?php the_post_thumbnail( 'medium_large', array( 'class' => 'pub-card__cover', 'alt' => get_the_title() ) ); ?>
+              <?php dobolink_the_featured_image( get_the_ID(), array( 'class' => 'pub-card__cover', 'alt' => get_the_title() ) ); ?>
             <?php else : ?>
               <img class="pub-card__cover" src="<?php echo esc_url( dobolink_uri( 'images/publication-cover.jpg' ) ); ?>" alt="<?php the_title_attribute(); ?>" width="1825" height="2560" />
             <?php endif; ?>

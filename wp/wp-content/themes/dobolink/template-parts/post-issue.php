@@ -9,7 +9,7 @@ if ( ! $publication ) {
 
 $names   = dobolink_publication_name_lines( $publication->post_title );
 $feature = trim( (string) $publication->post_excerpt );
-$cover   = get_the_post_thumbnail_url( $publication, 'large' );
+$cover   = dobolink_featured_image_url( $publication );
 if ( ! $cover ) {
 	$cover = dobolink_uri( 'images/publication-cover.jpg' );
 }

@@ -25,7 +25,6 @@ function dobolink_setup() {
 		'html5',
 		array( 'search-form', 'gallery', 'caption', 'style', 'script' )
 	);
-	add_image_size( 'dobolink-card', 760, 488, true );
 }
 add_action( 'after_setup_theme', 'dobolink_setup' );
 

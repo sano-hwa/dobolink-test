@@ -93,7 +93,7 @@ $home_books = new WP_Query(
             $photo_reveal = $flip ? 'reveal reveal--left' : 'reveal reveal--right';
             $copy_reveal  = $flip ? 'reveal reveal--right' : 'reveal reveal--left';
             $topic        = dobolink_topic_name();
-            $image        = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+            $image        = dobolink_featured_image_url();
             if ( ! $image ) {
               $image = dobolink_uri( 'images/article-hero.jpg' );
             }
@@ -136,7 +136,7 @@ $home_books = new WP_Query(
     <?php if ( $home_books->have_posts() ) : ?>
       <?php
       $home_books->the_post();
-      $cover = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+      $cover = dobolink_featured_image_url();
       if ( ! $cover ) {
         $cover = dobolink_uri( 'images/publication-cover.jpg' );
       }
@@ -161,7 +161,7 @@ $home_books = new WP_Query(
           <?php
           while ( $home_books->have_posts() ) :
             $home_books->the_post();
-            $item_cover = get_the_post_thumbnail_url( get_the_ID(), 'medium_large' );
+            $item_cover = dobolink_featured_image_url();
             if ( ! $item_cover ) {
               $item_cover = dobolink_uri( 'images/publication-cover.jpg' );
             }

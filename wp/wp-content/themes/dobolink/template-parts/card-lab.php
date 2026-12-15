@@ -3,7 +3,7 @@
     <span class="lab-card__media">
       <?php
       if ( has_post_thumbnail() ) {
-        the_post_thumbnail( 'dobolink-card', array( 'alt' => '' ) );
+        dobolink_the_featured_image( get_the_ID(), array( 'alt' => '' ) );
       }
       ?>
     </span>

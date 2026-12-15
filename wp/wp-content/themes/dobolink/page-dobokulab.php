@@ -121,7 +121,7 @@ $img = static function ( $file ) {
         <?php
         while ( $lab_posts->have_posts() ) :
           $lab_posts->the_post();
-          $thumb = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+          $thumb = dobolink_featured_image_url();
           if ( ! $thumb ) {
             $thumb = dobolink_uri( 'images/article-hero.jpg' );
           }

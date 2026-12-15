@@ -5,7 +5,7 @@ $topic = dobolink_topic_name();
   <a class="article-card__link" href="<?php the_permalink(); ?>">
     <div class="article-card__media">
       <?php if ( has_post_thumbnail() ) : ?>
-        <?php the_post_thumbnail( 'dobolink-card', array( 'alt' => '' ) ); ?>
+        <?php dobolink_the_featured_image( get_the_ID(), array( 'alt' => '' ) ); ?>
       <?php else : ?>
         <img src="<?php echo esc_url( dobolink_uri( 'images/article-thumb.jpg' ) ); ?>" alt="" width="1140" height="733" />
       <?php endif; ?>

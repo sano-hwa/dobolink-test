@@ -17,7 +17,7 @@ get_template_part( 'template-parts/page-head' );
     </div>
     <article class="pub-feature reveal">
       <?php if ( has_post_thumbnail() ) : ?>
-        <?php the_post_thumbnail( 'large', array( 'class' => 'pub-feature__cover', 'alt' => get_the_title() ) ); ?>
+        <?php dobolink_the_featured_image( get_the_ID(), array( 'class' => 'pub-feature__cover', 'alt' => get_the_title() ) ); ?>
       <?php else : ?>
         <img class="pub-feature__cover" src="<?php echo esc_url( dobolink_uri( 'images/publication-cover.jpg' ) ); ?>" alt="<?php the_title_attribute(); ?>" width="1825" height="2560" />
       <?php endif; ?>
