@@ -6510,8 +6510,8 @@ body:has(.ad-hero) {
 }
 
 .lab-card__text {
-  padding: 10px;
-  color: #000;
+  padding: 0px 20px 20px;
+  color: #106a97;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.6;

@@ -15,7 +15,7 @@ add_filter( 'query_vars', 'dobolink_query_vars' );
 
 function dobolink_register_rewrites() {
 	$rules = array(
-		'^articles/([0-9]{6})-([0-9]+)/?$'   => 'index.php?post_type=post&p=$matches[2]',
+		'^articles/([0-9]{8})-([0-9]+)/?$'   => 'index.php?post_type=post&p=$matches[2]',
 		'^lab/movies/?$'              => 'index.php?post_type=movies',
 		'^articles/?$'                      => 'index.php?dobolink_posts=1',
 		'^lab/movies/page/([0-9]+)/?$' => 'index.php?post_type=movies&paged=$matches[1]',
@@ -33,12 +33,12 @@ function dobolink_register_rewrites() {
 add_action( 'init', 'dobolink_register_rewrites' );
 
 /**
- * 公開日の年月日（YYMMDD）と投稿ID。例: 261209-23
+ * 公開日の年月日（YYYYMMDD）と投稿ID。例: 20261209-23
  */
 function dobolink_article_slug( $post ) {
-	$date = mysql2date( 'ymd', $post->post_date, false );
-	if ( ! is_string( $date ) || ! preg_match( '/^[0-9]{6}$/', $date ) ) {
-		$date = '000000';
+	$date = mysql2date( 'Ymd', $post->post_date, false );
+	if ( ! is_string( $date ) || ! preg_match( '/^[0-9]{8}$/', $date ) ) {
+		$date = '00000000';
 	}
 	return $date . '-' . (int) $post->ID;
 }
@@ -204,7 +204,7 @@ function dobolink_redirect_article_slug() {
 	}
 
 	$post = null;
-	if ( preg_match( '/^(?:[0-9]{6}-)?([0-9]+)$/', $slug, $parts ) ) {
+	if ( preg_match( '/^(?:(?:[0-9]{8}|[0-9]{6})-)?([0-9]+)$/', $slug, $parts ) ) {
 		$found = get_post( (int) $parts[1] );
 		if ( $found instanceof WP_Post && $found->post_type === 'post' ) {
 			$post = $found;

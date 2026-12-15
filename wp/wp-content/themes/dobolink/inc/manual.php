@@ -146,7 +146,7 @@ function dobolink_manual_page() {
 					<tr>
 						<td>ドボリンク記事</td>
 						<td><?php echo dobolink_manual_public_link( '/articles/' ); ?></td>
-						<td>サイト本体の記事。詳細のURLは <code>/articles/年月日-投稿ID/</code> です。例: <code>/articles/261209-23/</code>（2026年12月9日、投稿ID 23）。</td>
+						<td>サイト本体の記事。詳細のURLは <code>/articles/年月日-投稿ID/</code> です。例: <code>/articles/20261209-23/</code>（2026年12月9日、投稿ID 23）。</td>
 					</tr>
 					<tr>
 						<td>土木ラボ記事</td>
@@ -185,7 +185,7 @@ function dobolink_manual_page() {
 				<li>「執筆者」に、表示したい名前を書きます。所属もこの欄に含めます。</li>
 				<li>テーマ名になるカテゴリーを付けます。必要ならタグも付けます。</li>
 				<li>掲載誌を出すときは、先に書籍を公開してから「本記事の掲載誌」で選びます。</li>
-				<li>公開します。URLは公開日と投稿IDで <code>/articles/261209-23/</code> の形になり、スラッグは使いません。公開日を変えると、年月日の部分も変わります。</li>
+				<li>公開します。URLは公開日と投稿IDで <code>/articles/20261209-23/</code> の形になり、スラッグは使いません。公開日を変えると、年月日の部分も変わります。</li>
 			</ol>
 			<h3>入力欄</h3>
 			<table class="dobolink-manual__table">
