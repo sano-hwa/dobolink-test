@@ -6493,6 +6493,7 @@ body:has(.ad-hero) {
   height: 100%;
   overflow: hidden;
   border: 4px solid #37aadb;
+  box-shadow: 10px 10px 0px #37aadb;
   border-radius: 27px;
   background: #fff;
   color: inherit;
@@ -6503,6 +6504,10 @@ body:has(.ad-hero) {
   width: 100%;
   aspect-ratio: 372 / 234.947;
   background: #d9d9d9;
+}
+
+.lab-articles:not(.lab-articles--movie) .lab-card__media {
+  aspect-ratio: 16 / 9;
 }
 
 .lab-card__text {
@@ -6882,4 +6887,20 @@ p.wp-block-paragraph {
 
 h2.wp-block-heading {
   margin-bottom: 30px;
+  margin-top: 70px;
+}
+
+.post__content figure,
+.post__content .wp-block-image {
+  margin: 30px 0;
+}
+
+.lab-speech__bubble p {
+  font-size: 1.4em;
+}
+
+@media (max-width: 767px) {
+  .lab-speech__bubble p {
+    font-size: 1.2em;
+  }
 }

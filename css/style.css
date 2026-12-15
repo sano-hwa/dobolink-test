@@ -6448,6 +6448,10 @@ body:has(.ad-hero) {
   background: #d9d9d9;
 }
 
+.lab-articles:not(.lab-articles--movie) .lab-card__media {
+  aspect-ratio: 16 / 9;
+}
+
 .lab-card__text {
   padding: 10px;
   color: #000;
