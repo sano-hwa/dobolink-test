@@ -44,10 +44,10 @@
           <a class="nav__sub-link" href="<?php echo esc_url( dobolink_page_url( 'terms' ) ); ?>"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />利用規約</a>
         </li>
         <li>
-          <a class="nav__sub-link" href="#company"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />運営会社</a>
+          <a class="nav__sub-link" href="https://officespace.co.jp/corporate/" target="_blank"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />運営会社</a>
         </li>
         <li>
-          <a class="nav__sub-link" href="<?php echo esc_url( dobolink_page_url( 'ad' ) . '#contact' ); ?>"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />お問い合わせ</a>
+          <a class="nav__sub-link" href="https://officespace.co.jp/contact/" target="_blank"><img class="nav__icon" src="<?php echo esc_url( dobolink_uri( 'images/dot-green.svg' ) ); ?>" alt="" width="10" height="10" />お問い合わせ</a>
         </li>
       </ul>
     </div>
