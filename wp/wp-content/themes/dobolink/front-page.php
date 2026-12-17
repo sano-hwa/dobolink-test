@@ -100,22 +100,26 @@ $home_books = new WP_Query(
             }
             ?>
             <article class="article<?php echo $flip ? ' article--flip' : ''; ?>">
-              <img class="article__photo <?php echo esc_attr( $photo_reveal ); ?>" src="<?php echo esc_url( $image ); ?>" alt="" width="1800" height="1350" />
-              <div class="article__copy <?php echo esc_attr( $copy_reveal ); ?>">
-                <div class="article__meta">
-                  <?php if ( $topic !== '' ) : ?>
-                    <span class="article__category"><?php echo esc_html( $topic ); ?></span>
-                  <?php endif; ?>
-                  <time class="article__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time>
+              <a class="article__link" href="<?php the_permalink(); ?>">
+                <div class="article__photo <?php echo esc_attr( $photo_reveal ); ?>">
+                  <img src="<?php echo esc_url( $image ); ?>" alt="" width="1800" height="1350" />
                 </div>
-                <h3 class="article__title"><?php the_title(); ?></h3>
-                <div class="article__foot">
-                  <?php if ( $article_text !== '' ) : ?>
-                    <p class="article__text"><?php echo esc_html( $article_text ); ?></p>
-                  <?php endif; ?>
-                  <a class="text-link" href="<?php the_permalink(); ?>">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>" alt="" width="40" height="40" /></a>
+                <div class="article__copy <?php echo esc_attr( $copy_reveal ); ?>">
+                  <div class="article__meta">
+                    <?php if ( $topic !== '' ) : ?>
+                      <span class="article__category"><?php echo esc_html( $topic ); ?></span>
+                    <?php endif; ?>
+                    <time class="article__date" datetime="<?php echo esc_attr( get_the_date( 'Y-m-d' ) ); ?>"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></time>
+                  </div>
+                  <h3 class="article__title"><?php the_title(); ?></h3>
+                  <div class="article__foot">
+                    <?php if ( $article_text !== '' ) : ?>
+                      <p class="article__text"><?php echo esc_html( $article_text ); ?></p>
+                    <?php endif; ?>
+                    <span class="text-link">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle.svg' ) ); ?>" alt="" width="40" height="40" /></span>
+                  </div>
                 </div>
-              </div>
+              </a>
             </article>
             <?php
             $article_index++;
@@ -147,16 +151,22 @@ $home_books = new WP_Query(
       $detail_url = dobolink_publication_detail_url();
       ?>
       <div class="featured reveal">
-        <img class="featured__cover" src="<?php echo esc_url( $cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
-        <div class="featured__copy">
-          <p class="featured__label"><?php echo dobolink_title_pc_breaks( get_the_title() ); ?></p>
-          <?php if ( $lead ) : ?>
-            <p class="featured__lead"><?php echo wp_kses( nl2br( esc_html( $lead ) ), array( 'br' => array() ) ); ?></p>
-          <?php endif; ?>
-          <?php if ( $detail_url ) : ?>
-            <a class="text-link text-link--light" href="<?php echo esc_url( $detail_url ); ?>" target="_blank" rel="noopener noreferrer">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle-light.svg' ) ); ?>" alt="" width="40" height="40" /></a>
-          <?php endif; ?>
-        </div>
+        <?php if ( $detail_url ) : ?>
+          <a class="featured__link" href="<?php echo esc_url( $detail_url ); ?>" target="_blank" rel="noopener noreferrer">
+        <?php endif; ?>
+          <img class="featured__cover" src="<?php echo esc_url( $cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
+          <div class="featured__copy">
+            <p class="featured__label"><?php echo dobolink_title_pc_breaks( get_the_title() ); ?></p>
+            <?php if ( $lead ) : ?>
+              <p class="featured__lead"><?php echo wp_kses( nl2br( esc_html( $lead ) ), array( 'br' => array() ) ); ?></p>
+            <?php endif; ?>
+            <?php if ( $detail_url ) : ?>
+              <span class="text-link text-link--light">詳しくみる<img class="text-link__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-circle-light.svg' ) ); ?>" alt="" width="40" height="40" /></span>
+            <?php endif; ?>
+          </div>
+        <?php if ( $detail_url ) : ?>
+          </a>
+        <?php endif; ?>
       </div>
 
       <?php if ( $home_books->have_posts() ) : ?>
@@ -178,9 +188,6 @@ $home_books = new WP_Query(
                 <img class="book-list__cover" src="<?php echo esc_url( $item_cover ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="1122" />
                 <p class="book-list__text">
                   <?php echo esc_html( get_the_title() ); ?>
-                  <?php if ( $item_excerpt ) : ?>
-                    <br /><?php echo wp_kses( nl2br( esc_html( $item_excerpt ) ), array( 'br' => array() ) ); ?>
-                  <?php endif; ?>
                 </p>
               <?php if ( $item_url ) : ?>
                 </a>

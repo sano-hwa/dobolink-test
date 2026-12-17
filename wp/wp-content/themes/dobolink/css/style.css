@@ -634,14 +634,23 @@ p {
 .article {
   --article-title-span: 131.6%;
   --article-side-span: 71.7%;
+}
+
+.article__link {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(200px, 1.165fr);
   gap: 0;
   align-items: stretch;
+  color: inherit;
 }
 
-.article--flip {
+.article--flip .article__link {
   grid-template-columns: minmax(200px, 1.165fr) minmax(0, 1fr);
+}
+
+.article__link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 6px;
 }
 
 .article__copy {
@@ -708,6 +717,7 @@ p {
   letter-spacing: 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  transition: background-color 0.3s ease;
 }
 
 .article__foot {
@@ -746,10 +756,20 @@ p {
   grid-column: 2;
   width: 100%;
   aspect-ratio: 464 / 298;
-  object-fit: cover;
   border-radius: 10px 10px 50px 10px;
   position: relative;
   z-index: 0;
+  overflow: hidden;
+}
+
+.article__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .article--flip .article__photo {
@@ -778,10 +798,24 @@ p {
 .featured {
   max-width: 760px;
   margin: 0 auto;
+}
+
+.featured,
+.featured__link {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 30px;
+}
+
+.featured__link {
+  width: 100%;
+  color: inherit;
+}
+
+a.featured__link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 6px;
 }
 
 .featured__cover {
@@ -812,6 +846,7 @@ p {
   letter-spacing: 0.1em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  transition: background-color 0.3s ease;
 }
 
 .featured__lead {
@@ -2209,13 +2244,42 @@ a.btn-pill--light:focus-visible {
 }
 
 .text-link:hover,
-.text-link:focus-visible {
+.text-link:focus-visible,
+.article__link:hover .text-link,
+.article__link:focus-visible .text-link {
   color: var(--green);
 }
 
 .text-link:hover .text-link__icon,
-.text-link:focus-visible .text-link__icon {
+.text-link:focus-visible .text-link__icon,
+.article__link:hover .text-link__icon,
+.article__link:focus-visible .text-link__icon {
   translate: 6px 0;
+}
+
+.article__link:hover .article__title,
+.article__link:focus-visible .article__title {
+  background: var(--green);
+}
+
+.article__link:hover .article__photo img,
+.article__link:focus-visible .article__photo img {
+  transform: scale(1.08);
+}
+
+a.featured__link:hover .text-link,
+a.featured__link:focus-visible .text-link {
+  color: var(--yellow);
+}
+
+a.featured__link:hover .text-link__icon,
+a.featured__link:focus-visible .text-link__icon {
+  translate: 6px 0;
+}
+
+a.featured__link:hover .featured__label,
+a.featured__link:focus-visible .featured__label {
+  background: var(--yellow);
 }
 
 .text-link--light:hover,
@@ -2994,8 +3058,8 @@ a.dobokulab-btn.reveal {
     margin: 10px 0 0 auto;
   }
 
-  .article,
-  .article--flip {
+  .article__link,
+  .article--flip .article__link {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -3234,7 +3298,8 @@ a.dobokulab-btn.reveal {
     font-size: 40px;
   }
 
-  .featured {
+  .featured,
+  .featured__link {
     flex-direction: column;
     align-items: center;
   }
@@ -3393,6 +3458,11 @@ a.dobokulab-btn.reveal {
   .article-card__link,
   .article-card__media img,
   .article-card__line,
+  .article__link,
+  .article__title,
+  .article__photo img,
+  a.featured__link,
+  .featured__label,
   a.btn-pill,
   .btn-pill__icon,
   .text-link,
@@ -3414,6 +3484,10 @@ a.dobokulab-btn.reveal {
   a.btn-pill:active,
   .text-link:hover .text-link__icon,
   .text-link:focus-visible .text-link__icon,
+  .article__link:hover .text-link__icon,
+  .article__link:focus-visible .text-link__icon,
+  a.featured__link:hover .text-link__icon,
+  a.featured__link:focus-visible .text-link__icon,
   .promo:hover .promo__arrow,
   .promo:focus-visible .promo__arrow,
   .site-footer__link:hover,
@@ -3425,7 +3499,9 @@ a.dobokulab-btn.reveal {
   }
 
   .article-card__link:hover .article-card__media img,
-  .article-card__link:focus-visible .article-card__media img {
+  .article-card__link:focus-visible .article-card__media img,
+  .article__link:hover .article__photo img,
+  .article__link:focus-visible .article__photo img {
     transform: none;
   }
 
