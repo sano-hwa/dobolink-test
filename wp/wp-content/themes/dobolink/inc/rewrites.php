@@ -236,21 +236,56 @@ function dobolink_redirect_article_slug() {
 }
 add_action( 'template_redirect', 'dobolink_redirect_article_slug', 0 );
 
+function dobolink_is_lab_view() {
+	if ( is_page( 'lab' ) || is_page_template( 'page-dobokulab.php' ) ) {
+		return true;
+	}
+	if ( is_singular( array( 'articles', 'movies' ) ) ) {
+		return true;
+	}
+	if ( is_post_type_archive( array( 'articles', 'movies' ) ) ) {
+		return true;
+	}
+	if ( is_tax( array( 'lab_category', 'lab_tag' ) ) ) {
+		return true;
+	}
+
+	$path = dobolink_request_path();
+	return $path === 'lab' || strpos( $path, 'lab/' ) === 0;
+}
+
 function dobolink_document_title( $parts ) {
 	if ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) {
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
 			$parts['title'] = $term->name;
 		}
-		return $parts;
-	}
-	if ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
+	} elseif ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
 		$parts['title'] = '記事一覧';
 	} elseif ( is_post_type_archive( 'publications' ) ) {
 		$parts['title'] = '書籍情報';
 	} elseif ( is_post_type_archive( 'movies' ) ) {
 		$parts['title'] = '動画一覧';
 	}
+
+	if ( ! dobolink_is_lab_view() ) {
+		return $parts;
+	}
+
+	$brand = '教えて！みんなの土木ラボ';
+	$title = isset( $parts['title'] ) ? trim( (string) $parts['title'] ) : '';
+	if ( $title === '' ) {
+		$title = $brand;
+	}
+	$parts['title'] = $title;
+
+	$suffix = $brand . ' - DOBOLINK';
+	if ( $title === $brand || $title === $suffix ) {
+		$parts['site'] = 'DOBOLINK';
+	} else {
+		$parts['site'] = $suffix;
+	}
+
 	return $parts;
 }
 add_filter( 'document_title_parts', 'dobolink_document_title' );
