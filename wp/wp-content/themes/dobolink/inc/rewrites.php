@@ -71,6 +71,7 @@ function dobolink_posts_per_page( $query ) {
 		$query->set( 'post_type', 'post' );
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
+		dobolink_flag_pinned_query( $query, 'post' );
 		return;
 	}
 
@@ -78,6 +79,7 @@ function dobolink_posts_per_page( $query ) {
 		$query->set( 'post_type', 'articles' );
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
+		dobolink_flag_pinned_query( $query, 'articles' );
 		return;
 	}
 
@@ -85,14 +87,18 @@ function dobolink_posts_per_page( $query ) {
 		$query->set( 'post_type', 'post' );
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
+		dobolink_flag_pinned_query( $query, 'post' );
 		$query->is_home     = false;
 		$query->is_archive  = true;
 		$query->is_singular = false;
 		return;
 	}
 
-	$is_article_list = $query->is_post_type_archive( 'articles' ) || $query->is_search();
-	if ( $is_article_list || $query->is_post_type_archive( 'movies' ) ) {
+	if ( $query->is_post_type_archive( 'articles' ) ) {
+		$query->set( 'posts_per_page', 12 );
+		$query->set( 'ignore_sticky_posts', true );
+		dobolink_flag_pinned_query( $query, 'articles' );
+	} elseif ( $query->is_search() || $query->is_post_type_archive( 'movies' ) ) {
 		$query->set( 'posts_per_page', 12 );
 		$query->set( 'ignore_sticky_posts', true );
 	}

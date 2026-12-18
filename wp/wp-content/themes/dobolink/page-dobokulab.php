@@ -12,11 +12,13 @@ $lab_movies = new WP_Query(
 	)
 );
 $lab_posts = new WP_Query(
-	array(
-		'post_type'           => 'articles',
-		'posts_per_page'      => 3,
-		'no_found_rows'       => true,
-		'ignore_sticky_posts' => true,
+	dobolink_pinned_list_args(
+		array(
+			'post_type'           => 'articles',
+			'posts_per_page'      => 3,
+			'no_found_rows'       => true,
+			'ignore_sticky_posts' => true,
+		)
 	)
 );
 $img = static function ( $file ) {

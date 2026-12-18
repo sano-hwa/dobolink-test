@@ -401,6 +401,76 @@ function dobolink_pagination() {
 	echo '</nav>';
 }
 
+/**
+ * ピン止めした公開記事のID。公開日の新しい順。
+ */
+function dobolink_pinned_ids( $post_type ) {
+	static $cache = array();
+
+	$post_type = $post_type === 'articles' ? 'articles' : 'post';
+	if ( isset( $cache[ $post_type ] ) ) {
+		return $cache[ $post_type ];
+	}
+
+	$ids = get_posts(
+		array(
+			'post_type'           => $post_type,
+			'post_status'         => 'publish',
+			'posts_per_page'      => -1,
+			'fields'              => 'ids',
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'meta_key'            => 'dobolink_pinned',
+			'meta_value'          => '1',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+
+	$cache[ $post_type ] = array_map( 'intval', $ids );
+	return $cache[ $post_type ];
+}
+
+/**
+ * 一覧クエリで、ピン止めした記事を公開日より前に出す。
+ */
+function dobolink_flag_pinned_query( $query, $post_type ) {
+	$ids = dobolink_pinned_ids( $post_type );
+	if ( $ids ) {
+		$query->set( 'dobolink_pin_ids', $ids );
+	}
+}
+
+function dobolink_pinned_list_args( $args ) {
+	$post_type = isset( $args['post_type'] ) ? $args['post_type'] : 'post';
+	if ( is_array( $post_type ) ) {
+		$post_type = reset( $post_type );
+	}
+	$ids = dobolink_pinned_ids( $post_type );
+	if ( $ids ) {
+		$args['dobolink_pin_ids'] = $ids;
+	}
+	return $args;
+}
+
+function dobolink_posts_clauses_pin( $clauses, $query ) {
+	$ids = $query->get( 'dobolink_pin_ids' );
+	if ( ! is_array( $ids ) || ! $ids ) {
+		return $clauses;
+	}
+
+	$ids = array_values( array_filter( array_map( 'intval', $ids ) ) );
+	if ( ! $ids ) {
+		return $clauses;
+	}
+
+	global $wpdb;
+	$list = implode( ',', $ids );
+	$clauses['orderby'] = "CASE WHEN {$wpdb->posts}.ID IN ({$list}) THEN 0 ELSE 1 END ASC, {$wpdb->posts}.post_date DESC, {$wpdb->posts}.ID DESC";
+	return $clauses;
+}
+add_filter( 'posts_clauses', 'dobolink_posts_clauses_pin', 10, 2 );
+
 function dobolink_article_loop() {
 	if ( have_posts() ) {
 		echo '<ul class="article-list">';

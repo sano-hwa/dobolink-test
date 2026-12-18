@@ -503,11 +503,11 @@ add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
 function dobolink_post_editor_hint( $post ) {
 	if ( $post->post_type === 'post' ) {
-		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は公開ページに出しません。アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリード、トップのピックアップの文章、トップの記事紹介です。記事紹介は40文字で切ります。空欄のときはその枠と、ピックアップ・記事紹介の文章を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。カテゴリーとタグはドボリンク記事専用で、土木ラボ記事とは別です。</p>';
+		echo '<p class="description">ドボリンク記事は /articles/ に出ます。抜粋は公開ページに出しません。アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリード、トップのピックアップの文章、トップの記事紹介です。記事紹介は40文字で切ります。空欄のときはその枠と、ピックアップ・記事紹介の文章を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。掲載誌はサイドの「本記事の掲載誌」で書籍から選びます。未選択のときは出しません。先頭に出すときはサイドの「ピン止め」です。カテゴリーとタグはドボリンク記事専用で、土木ラボ記事とは別です。</p>';
 		return;
 	}
 	if ( $post->post_type === 'articles' ) {
-		echo '<p class="description">この記事は /lab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。カテゴリーとタグは土木ラボ記事専用で、ドボリンク記事とは別です。</p>';
+		echo '<p class="description">この記事は /lab/articles/ に出ます。抜粋はトップなどの要約、アイキャッチは一覧と冒頭の画像です。ディスクリプションは詳細ページの枠付きリードです。空欄のときはその枠を出しません。執筆者は下の「執筆者」欄です。空欄のときは詳細に出しません。先頭に出すときはサイドの「ピン止め」です。本文の「土木凛の吹き出し」ブロックで、キャラクターのセリフを入れられます。カテゴリーとタグは土木ラボ記事専用で、ドボリンク記事とは別です。</p>';
 	}
 }
 add_action( 'edit_form_after_title', 'dobolink_post_editor_hint' );
@@ -638,6 +638,164 @@ function dobolink_description_save( $post_id ) {
 }
 add_action( 'save_post_post', 'dobolink_description_save' );
 add_action( 'save_post_articles', 'dobolink_description_save' );
+
+function dobolink_register_pin_meta() {
+	$args = array(
+		'type'              => 'string',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => static function ( $value ) {
+			return ( $value === '1' || $value === 1 || $value === true ) ? '1' : '';
+		},
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_posts' );
+		},
+	);
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		register_post_meta( $type, 'dobolink_pinned', $args );
+	}
+}
+add_action( 'init', 'dobolink_register_pin_meta' );
+
+function dobolink_pin_meta_box() {
+	foreach ( array( 'post', 'articles' ) as $type ) {
+		add_meta_box(
+			'dobolink_pin',
+			'ピン止め',
+			'dobolink_pin_meta_box_html',
+			$type,
+			'side',
+			'high'
+		);
+	}
+}
+add_action( 'add_meta_boxes', 'dobolink_pin_meta_box' );
+
+function dobolink_pin_meta_box_html( $post ) {
+	$pinned = get_post_meta( $post->ID, 'dobolink_pinned', true ) === '1';
+	wp_nonce_field( 'dobolink_pin_save', 'dobolink_pin_nonce' );
+	if ( $post->post_type === 'articles' ) {
+		$where = '土木ラボトップの「読んで学ぼう」（3件）、/lab/articles/、カテゴリー、タグの一覧';
+	} else {
+		$where = 'トップの記事紹介（3件）、/articles/、カテゴリー、タグの一覧';
+	}
+	?>
+	<p>
+		<label>
+			<input type="checkbox" name="dobolink_pinned" value="1" <?php checked( $pinned ); ?> />
+			先頭に固定する
+		</label>
+	</p>
+	<p class="description"><?php echo esc_html( $where ); ?>で、公開日より前に表示します。複数あるときは、固定した記事どうしは公開日の新しい順です。外すと、公開日の位置に戻ります。</p>
+	<?php
+}
+
+function dobolink_pin_save( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	if ( ! in_array( get_post_type( $post_id ), array( 'post', 'articles' ), true ) ) {
+		return;
+	}
+
+	$from_editor = isset( $_POST['dobolink_pin_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_pin_nonce'] ) ), 'dobolink_pin_save' );
+	$from_quick  = isset( $_POST['dobolink_pin_quick_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_pin_quick_nonce'] ) ), 'dobolink_pin_quick_save' );
+	if ( ! $from_editor && ! $from_quick ) {
+		return;
+	}
+
+	$pinned = isset( $_POST['dobolink_pinned'] ) && sanitize_text_field( wp_unslash( $_POST['dobolink_pinned'] ) ) === '1';
+	if ( $pinned ) {
+		update_post_meta( $post_id, 'dobolink_pinned', '1' );
+		return;
+	}
+	delete_post_meta( $post_id, 'dobolink_pinned' );
+}
+add_action( 'save_post_post', 'dobolink_pin_save' );
+add_action( 'save_post_articles', 'dobolink_pin_save' );
+
+function dobolink_pin_quick_edit( $column, $post_type ) {
+	if ( $column !== 'dobolink_pinned' || ! in_array( $post_type, array( 'post', 'articles' ), true ) ) {
+		return;
+	}
+
+	wp_nonce_field( 'dobolink_pin_quick_save', 'dobolink_pin_quick_nonce' );
+	?>
+	<fieldset class="inline-edit-col-right">
+		<div class="inline-edit-col">
+			<label class="alignleft">
+				<input type="checkbox" name="dobolink_pinned" value="1" />
+				<span class="checkbox-title">先頭に固定する</span>
+			</label>
+		</div>
+	</fieldset>
+	<?php
+}
+add_action( 'quick_edit_custom_box', 'dobolink_pin_quick_edit', 10, 2 );
+
+function dobolink_pin_admin_assets( $hook ) {
+	if ( $hook !== 'edit.php' ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || ! in_array( $screen->post_type, array( 'post', 'articles' ), true ) ) {
+		return;
+	}
+
+	wp_enqueue_script( 'inline-edit-post' );
+	wp_add_inline_script(
+		'inline-edit-post',
+		"(function () {\n"
+		. "\tif (!window.inlineEditPost || !inlineEditPost.edit) { return; }\n"
+		. "\tvar edit = inlineEditPost.edit;\n"
+		. "\tinlineEditPost.edit = function (id) {\n"
+		. "\t\tedit.apply(this, arguments);\n"
+		. "\t\tvar postId = typeof id === 'object' ? parseInt(this.getId(id), 10) : parseInt(id, 10);\n"
+		. "\t\tif (!postId) { return; }\n"
+		. "\t\tvar row = document.getElementById('post-' + postId);\n"
+		. "\t\tvar editor = document.getElementById('edit-' + postId);\n"
+		. "\t\tif (!row || !editor) { return; }\n"
+		. "\t\tvar marker = row.querySelector('.column-dobolink_pinned [data-pinned]');\n"
+		. "\t\tvar input = editor.querySelector('input[name=\"dobolink_pinned\"]');\n"
+		. "\t\tif (input) { input.checked = !!(marker && marker.getAttribute('data-pinned') === '1'); }\n"
+		. "\t};\n"
+		. "})();\n"
+	);
+}
+add_action( 'admin_enqueue_scripts', 'dobolink_pin_admin_assets' );
+
+function dobolink_pin_columns( $columns ) {
+	$next = array();
+	foreach ( $columns as $key => $label ) {
+		$next[ $key ] = $label;
+		if ( $key === 'title' ) {
+			$next['dobolink_pinned'] = 'ピン止め';
+		}
+	}
+	return $next;
+}
+add_filter( 'manage_posts_columns', 'dobolink_pin_columns' );
+add_filter( 'manage_articles_posts_columns', 'dobolink_pin_columns' );
+
+function dobolink_pin_column( $column, $post_id ) {
+	if ( $column !== 'dobolink_pinned' ) {
+		return;
+	}
+	if ( get_post_meta( $post_id, 'dobolink_pinned', true ) === '1' ) {
+		echo '<span data-pinned="1">固定</span>';
+		return;
+	}
+	echo '<span data-pinned="0">—</span>';
+}
+add_action( 'manage_posts_custom_column', 'dobolink_pin_column', 10, 2 );
+add_action( 'manage_articles_posts_custom_column', 'dobolink_pin_column', 10, 2 );
 
 function dobolink_register_publication_meta() {
 	$args = array(
