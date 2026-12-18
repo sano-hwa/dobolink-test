@@ -54,7 +54,7 @@ get_template_part(
     </ul>
     <?php dobolink_pagination(); ?>
   <?php else : ?>
-    <p class="archive-empty">動画はまだありません。</p>
+    <p class="archive-empty reveal">現在、公開中の動画はありません。</p>
   <?php endif; ?>
   <p class="post__more reveal">
     <a class="btn-pill" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">

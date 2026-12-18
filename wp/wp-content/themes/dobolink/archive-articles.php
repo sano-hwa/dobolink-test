@@ -46,8 +46,13 @@ if ( $lab_term instanceof WP_Term && in_array( $lab_term->taxonomy, array( 'lab_
   <?php endif; ?>
 
   <p class="post__more reveal">
+    <?php if ( $lab_term instanceof WP_Term && $lab_term->taxonomy === 'lab_tag' ) : ?>
+      <a class="btn-pill" href="<?php echo esc_url( dobolink_lab_articles_url() ); ?>">
+        最新記事一覧へ<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" />
+      </a>
+    <?php endif; ?>
     <a class="btn-pill" href="<?php echo esc_url( dobolink_page_url( 'lab' ) ); ?>">
-    土木ラボトップに戻る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" />
+      土木ラボトップに戻る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" />
     </a>
   </p>
 </main>

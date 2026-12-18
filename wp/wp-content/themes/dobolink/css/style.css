@@ -6584,7 +6584,9 @@ body:has(.ad-hero) {
 
 .post__more {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 20px;
   margin-top: 154px;
 }
 
