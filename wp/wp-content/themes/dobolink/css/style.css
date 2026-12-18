@@ -4915,6 +4915,107 @@ body:has(.ad-hero) {
   background: #fff;
 }
 
+.price-sheet__block + .price-sheet__block {
+  margin-top: 40px;
+}
+
+.price-sheet__title {
+  margin-bottom: 14px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.price-table-wrap {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.price-table__place {
+  width: 40%;
+}
+
+.price-table__size {
+  width: 34%;
+}
+
+.price-table__fee {
+  width: 26%;
+}
+
+.price-table th,
+.price-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(42, 148, 90, 0.18);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.price-table thead th {
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.price-table thead th:first-child {
+  border-radius: 8px 0 0 0;
+}
+
+.price-table thead th:last-child {
+  border-radius: 0 8px 0 0;
+  text-align: right;
+}
+
+.price-table tbody th {
+  font-weight: 700;
+}
+
+.price-table tbody tr:nth-child(even) {
+  background: rgba(42, 148, 90, 0.06);
+}
+
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.price-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.price-table td:last-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price-mark {
+  margin-left: 2px;
+  font-size: 0.75em;
+  font-weight: 700;
+  vertical-align: super;
+}
+
+.ad-panel .price-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .steps {
   border-top: 1px dashed #8e8e8e;
 }
@@ -5823,6 +5924,77 @@ body:has(.ad-hero) {
   .ad-panel {
     margin-right: -15px;
     padding: 30px 20px 24px;
+  }
+
+  .price-sheet__block + .price-sheet__block {
+    margin-top: 32px;
+  }
+
+  .price-sheet__title {
+    font-size: 16px;
+  }
+
+  .price-table {
+    position: relative;
+    min-width: 0;
+  }
+
+  .price-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .price-table,
+  .price-table tbody {
+    display: block;
+  }
+
+  .price-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(42, 148, 90, 0.18);
+  }
+
+  .price-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .price-table tbody th,
+  .price-table tbody td {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    font-size: 14px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .price-table tbody th {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .price-table tbody td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+    font-weight: 400;
+    white-space: normal;
+  }
+
+  .price-table tbody td:last-child {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13px;
+    text-align: right;
+    white-space: nowrap;
   }
 
   .step {

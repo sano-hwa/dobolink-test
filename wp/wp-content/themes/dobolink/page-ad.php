@@ -642,7 +642,96 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               id="price-panel-seko"
               aria-labelledby="price-tab-seko"
             >
-              
+              <div class="price-sheet">
+                <section class="price-sheet__block">
+                  <h4 class="price-sheet__title">カラーページ</h4>
+                  <div class="price-table-wrap">
+                    <table class="price-table" aria-label="土木施工 カラーページの掲載料金">
+                      <colgroup>
+                        <col class="price-table__place" />
+                        <col class="price-table__size" />
+                        <col class="price-table__fee" />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th scope="col">掲載面</th>
+                          <th scope="col">サイズ（天地×左右）mm</th>
+                          <th scope="col">掲載料金</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">表紙1+口絵(グラビア3ページ)</th>
+                          <td>編集部作成</td>
+                          <td>お問い合わせください。</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">表紙2</th>
+                          <td>210×297mm</td>
+                          <td>お問い合わせください。</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">表紙3</th>
+                          <td>210×297mm</td>
+                          <td>￥308,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">表紙4</th>
+                          <td>213×280mm</td>
+                          <td>￥385,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">前付ページ</th>
+                          <td>210×297mm</td>
+                          <td>￥275,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">記事中</th>
+                          <td>210×297mm</td>
+                          <td>￥275,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">記事広告（2P）</th>
+                          <td>210×297mm×2ページ</td>
+                          <td>￥462,000（税込）</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+                <section class="price-sheet__block">
+                  <h4 class="price-sheet__title">モノクロページ</h4>
+                  <div class="price-table-wrap">
+                    <table class="price-table" aria-label="土木施工 モノクロページの掲載料金">
+                      <colgroup>
+                        <col class="price-table__place" />
+                        <col class="price-table__size" />
+                        <col class="price-table__fee" />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th scope="col">掲載面</th>
+                          <th scope="col">サイズ（天地×左右）mm</th>
+                          <th scope="col">掲載料金</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">後付ページ</th>
+                          <td>210×297mm</td>
+                          <td>￥198,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">記事広告（2P）</th>
+                          <td>210×297mm</td>
+                          <td>￥300,000（税込）</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="price-note">※モノクロ広告の記事中は、原則としてモノクロ掲載の特集・一般の場合に限る。</p>
+                </section>
+              </div>
             </div>
             <div
               class="ad-panel"
@@ -651,7 +740,67 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               aria-labelledby="price-tab-bridge"
               hidden
             >
-              
+              <div class="price-sheet">
+                <section class="price-sheet__block">
+                  <h4 class="price-sheet__title">カラーページ</h4>
+                  <div class="price-table-wrap">
+                    <table class="price-table" aria-label="橋 BRIDGES IN JAPAN カラーページの掲載料金">
+                      <colgroup>
+                        <col class="price-table__place" />
+                        <col class="price-table__size" />
+                        <col class="price-table__fee" />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th scope="col">掲載面</th>
+                          <th scope="col">サイズ（天地×左右）mm</th>
+                          <th scope="col">掲載料金</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">2ページ枠</th>
+                          <td>210×297mm×2ページ</td>
+                          <td>￥440,000（税込）</td>
+                        </tr>
+                        <tr>
+                          <th scope="row">1ページ枠</th>
+                          <td>210×297mm<sup class="price-mark">※</sup></td>
+                          <td>￥275,000（税込）</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="price-note">※文字やロゴマークは天地左右それぞれ10cm程度内側に収めてください。</p>
+                </section>
+                <section class="price-sheet__block">
+                  <h4 class="price-sheet__title">モノクロページ</h4>
+                  <div class="price-table-wrap">
+                    <table class="price-table" aria-label="橋 BRIDGES IN JAPAN モノクロページの掲載料金">
+                      <colgroup>
+                        <col class="price-table__place" />
+                        <col class="price-table__size" />
+                        <col class="price-table__fee" />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th scope="col">掲載面</th>
+                          <th scope="col">サイズ（天地×左右）mm</th>
+                          <th scope="col">掲載料金</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <th scope="row">1ページ</th>
+                          <td>210×297mm</td>
+                          <td>￥110,000（税込）</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="price-note">※モノクロ広告の記事中は、原則としてモノクロ掲載の特集・一般の場合に限る。</p>
+                </section>
+              </div>
             </div>
           </div>
         </section>
@@ -670,7 +819,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
                 <p>
                   広告掲載のご依頼・ご相談は、下記フォームよりご連絡ください。
                 </p>
-                <a class="ad-more" href="#contact">
+                <a class="ad-more" href="https://officespace.co.jp/contact/" target="_blank" rel="noopener noreferrer">
                   お問い合わせ
                   <img
                     src="<?php echo esc_url( dobolink_uri( 'images/publish-arrow-circle.svg' ) ); ?>"
@@ -745,7 +894,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
             <p>
               『土木施工』では、企業・団体様からの技術記事のご寄稿、施工事例の紹介、各種記事広告を承っております。掲載の流れや、原稿の仕様などの詳細につきましては、下記お問い合わせフォームよりお気軽にご連絡ください。
             </p>
-            <a class="ad-more" id="contact" href="#contact">
+            <a class="ad-more" id="contact" href="https://officespace.co.jp/contact/" target="_blank" rel="noopener noreferrer">
               お問い合わせ
               <img
                 src="<?php echo esc_url( dobolink_uri( 'images/publish-arrow-circle.svg' ) ); ?>"
