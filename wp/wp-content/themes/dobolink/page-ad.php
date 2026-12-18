@@ -539,7 +539,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               aria-labelledby="spec-tab-seko"
             >
               <p>
-                説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。
+              ※予告無しに、内容等が変更になる場合があります。
               </p>
               <img
                 class="ad-panel__figure"
@@ -557,8 +557,15 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               hidden
             >
               <p>
-                説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。
+              ※予告無しに、内容等が変更になる場合があります。
               </p>
+              <img
+                class="ad-panel__figure"
+                src="<?php echo esc_url( dobolink_uri( 'images/publish-ad-size2.jpg' ) ); ?>"
+                alt="仕上がり寸法・製版寸法"
+                width="1640"
+                height="829"
+              />
             </div>
           </div>
 
@@ -635,16 +642,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               id="price-panel-seko"
               aria-labelledby="price-tab-seko"
             >
-              <p>
-                説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。
-              </p>
-              <img
-                class="ad-panel__figure"
-                src="<?php echo esc_url( dobolink_uri( 'images/publish-price.jpg' ) ); ?>"
-                alt="土木施工のカラーページとモノクロページの掲載料金表"
-                width="786"
-                height="570"
-              />
+              
             </div>
             <div
               class="ad-panel"
@@ -653,9 +651,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               aria-labelledby="price-tab-bridge"
               hidden
             >
-              <p>
-                説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。説明テキストが入ります。
-              </p>
+              
             </div>
           </div>
         </section>

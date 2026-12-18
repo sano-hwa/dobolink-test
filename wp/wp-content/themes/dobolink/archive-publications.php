@@ -36,10 +36,17 @@ if ( $paged === 1 ) {
     <?php setup_postdata( $featured ); ?>
     <h1 class="pub__title reveal">最新号</h1>
     <article class="pub-feature reveal">
+      <?php $featured_url = dobolink_publication_detail_url( $featured ); ?>
+      <?php if ( $featured_url ) : ?>
+        <a class="pub-feature__cover-link" href="<?php echo esc_url( $featured_url ); ?>" target="_blank" rel="noopener noreferrer">
+      <?php endif; ?>
       <?php if ( has_post_thumbnail( $featured ) ) : ?>
         <?php dobolink_the_featured_image( $featured, array( 'class' => 'pub-feature__cover', 'alt' => get_the_title( $featured ) ) ); ?>
       <?php else : ?>
         <img class="pub-feature__cover" src="<?php echo esc_url( dobolink_uri( 'images/publication-cover.jpg' ) ); ?>" alt="<?php echo esc_attr( get_the_title( $featured ) ); ?>" width="1825" height="2560" />
+      <?php endif; ?>
+      <?php if ( $featured_url ) : ?>
+        </a>
       <?php endif; ?>
       <div class="pub-feature__body">
         <h2 class="pub-feature__title"><?php echo esc_html( get_the_title( $featured ) ); ?></h2>
@@ -47,7 +54,6 @@ if ( $paged === 1 ) {
           <div class="pub-feature__box">
             <div class="pub-feature__text"><?php echo apply_filters( 'the_content', $featured->post_content ); ?></div>
           </div>
-          <?php $featured_url = dobolink_publication_detail_url( $featured ); ?>
           <?php if ( $featured_url ) : ?>
             <a class="btn-pill" href="<?php echo esc_url( $featured_url ); ?>" target="_blank" rel="noopener noreferrer">詳しく見る<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
           <?php endif; ?>
@@ -100,7 +106,7 @@ if ( $paged === 1 ) {
     公式ウェブサイトをご確認ください。
   </p>
   <p class="pub__more reveal">
-    <a class="btn-pill" href="#">書籍のご案内<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
+    <a class="btn-pill" href="https://officespace.co.jp/intro/" target="_blank" rel="noopener noreferrer">書籍のご案内<img class="btn-pill__icon" src="<?php echo esc_url( dobolink_uri( 'images/arrow-white.svg' ) ); ?>" alt="" width="16" height="18" /></a>
   </p>
 </main>
 <?php

@@ -3768,6 +3768,12 @@ a.dobokulab-btn.reveal {
   box-shadow: 15px 15px 0 var(--green);
 }
 
+.pub-feature__cover-link {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
 .pub-feature__body {
   width: 745px;
   flex: none;
