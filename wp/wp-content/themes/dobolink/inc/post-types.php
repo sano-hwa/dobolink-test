@@ -76,8 +76,8 @@ function dobolink_register_post_types() {
 		'movies',
 		array(
 			'labels'             => array(
-				'name'               => '土木ラボ動画',
-				'singular_name'      => '土木ラボ動画',
+				'name'               => '動画一覧',
+				'singular_name'      => '動画一覧',
 				'add_new'            => '新規追加',
 				'add_new_item'       => '土木ラボ動画を追加',
 				'edit_item'          => '土木ラボ動画を編集',
