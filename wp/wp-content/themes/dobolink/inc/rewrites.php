@@ -105,16 +105,13 @@ function dobolink_posts_per_page( $query ) {
 
 	if ( $query->is_post_type_archive( 'publications' ) ) {
 		$query->set( 'posts_per_page', 12 );
-		$latest = get_posts(
-			array(
-				'post_type'      => 'publications',
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-				'post_status'    => 'publish',
-			)
-		);
-		if ( $latest ) {
-			$query->set( 'post__not_in', $latest );
+		$query->set( 'orderby', 'date' );
+		$query->set( 'order', 'DESC' );
+		$listed = dobolink_listed_publication_ids();
+		$query->set( 'post__in', $listed ? $listed : array( 0 ) );
+		$paged = max( 1, (int) $query->get( 'paged' ) );
+		if ( 1 === $paged && $listed ) {
+			$query->set( 'post__not_in', array( $listed[0] ) );
 		}
 	}
 }

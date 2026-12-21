@@ -288,6 +288,98 @@ function dobolink_article_publication( $post_id = 0 ) {
 }
 
 /**
+ * 書籍の誌種。土木施工か橋。
+ */
+function dobolink_publication_series_choices() {
+	return array(
+		'seko'   => '土木施工',
+		'bridge' => '橋',
+	);
+}
+
+function dobolink_sanitize_publication_series( $value ) {
+	$value   = is_string( $value ) ? $value : '';
+	$choices = dobolink_publication_series_choices();
+	return isset( $choices[ $value ] ) ? $value : 'seko';
+}
+
+/**
+ * 誌種が未設定のとき、書名から土木施工か橋かを見る。
+ */
+function dobolink_infer_publication_series( $title ) {
+	$title = (string) $title;
+	if ( preg_match( '/BRIDGES|橋/iu', $title ) ) {
+		return 'bridge';
+	}
+	return 'seko';
+}
+
+function dobolink_publication_series( $post_id = 0 ) {
+	$post = get_post( $post_id ? $post_id : get_the_ID() );
+	if ( ! $post ) {
+		return 'seko';
+	}
+
+	$stored = (string) get_post_meta( $post->ID, 'publication_series', true );
+	if ( 'seko' === $stored || 'bridge' === $stored ) {
+		return $stored;
+	}
+
+	return dobolink_infer_publication_series( $post->post_title );
+}
+
+function dobolink_publication_series_label( $post_id = 0 ) {
+	$series  = dobolink_publication_series( $post_id );
+	$choices = dobolink_publication_series_choices();
+	return isset( $choices[ $series ] ) ? $choices[ $series ] : $choices['seko'];
+}
+
+/**
+ * 書籍情報に出す書籍ID。新しい順。
+ * 土木施工は最新号を含めて12冊。橋は公開日から1年以内。
+ */
+function dobolink_listed_publication_ids() {
+	static $ids = null;
+	if ( null !== $ids ) {
+		return $ids;
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'              => 'publications',
+			'post_status'            => 'publish',
+			'posts_per_page'         => -1,
+			'orderby'                => 'date',
+			'order'                  => 'DESC',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => true,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	$ids        = array();
+	$seko_count = 0;
+	$cutoff     = current_datetime()->sub( new DateInterval( 'P1Y' ) );
+
+	foreach ( $posts as $post ) {
+		if ( 'bridge' === dobolink_publication_series( $post->ID ) ) {
+			$published = get_post_datetime( $post );
+			if ( $published && $published >= $cutoff ) {
+				$ids[] = (int) $post->ID;
+			}
+			continue;
+		}
+
+		if ( $seko_count < 12 ) {
+			$ids[] = (int) $post->ID;
+			++$seko_count;
+		}
+	}
+
+	return $ids;
+}
+
+/**
  * 書籍の外部詳細URL。空なら空文字。
  */
 function dobolink_publication_detail_url( $post = 0 ) {

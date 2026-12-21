@@ -494,7 +494,7 @@ function dobolink_publication_excerpt_editor_label() {
 add_action( 'enqueue_block_editor_assets', 'dobolink_publication_excerpt_editor_label' );
 
 /**
- * 書籍一覧に「内容」列を足す。
+ * 書籍一覧に「誌種」と「内容」列を足す。
  * クイック編集の欄は、独自の列があるときだけ出る。
  */
 function dobolink_publication_excerpt_columns( $columns ) {
@@ -502,6 +502,7 @@ function dobolink_publication_excerpt_columns( $columns ) {
 	foreach ( $columns as $key => $label ) {
 		$next[ $key ] = $label;
 		if ( 'title' === $key ) {
+			$next['dobolink_series']  = '誌種';
 			$next['dobolink_excerpt'] = '内容';
 		}
 	}
@@ -510,6 +511,13 @@ function dobolink_publication_excerpt_columns( $columns ) {
 add_filter( 'manage_publications_posts_columns', 'dobolink_publication_excerpt_columns' );
 
 function dobolink_publication_excerpt_column( $column, $post_id ) {
+	if ( 'dobolink_series' === $column ) {
+		$series = dobolink_publication_series( $post_id );
+		echo '<span class="dobolink-series-source hidden" hidden data-series="' . esc_attr( $series ) . '">' . esc_html( dobolink_publication_series_label( $post_id ) ) . '</span>';
+		echo esc_html( dobolink_publication_series_label( $post_id ) );
+		return;
+	}
+
 	if ( 'dobolink_excerpt' !== $column ) {
 		return;
 	}
@@ -547,6 +555,34 @@ function dobolink_publication_excerpt_quick_edit( $column, $post_type ) {
 	<?php
 }
 add_action( 'quick_edit_custom_box', 'dobolink_publication_excerpt_quick_edit', 10, 2 );
+
+/**
+ * クイック編集の誌種。
+ */
+function dobolink_publication_series_quick_edit( $column, $post_type ) {
+	if ( 'dobolink_series' !== $column || 'publications' !== $post_type ) {
+		return;
+	}
+
+	wp_nonce_field( 'dobolink_publication_series_quick_save', 'dobolink_publication_series_quick_nonce' );
+	?>
+	<fieldset class="inline-edit-col-right">
+		<div class="inline-edit-col">
+			<label>
+				<span class="title">誌種</span>
+				<span class="input-text-wrap">
+					<select name="dobolink_publication_series">
+						<?php foreach ( dobolink_publication_series_choices() as $value => $label ) : ?>
+							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</span>
+			</label>
+		</div>
+	</fieldset>
+	<?php
+}
+add_action( 'quick_edit_custom_box', 'dobolink_publication_series_quick_edit', 10, 2 );
 
 /**
  * クイック編集の内容を抜粋として保存する。
@@ -599,6 +635,9 @@ function dobolink_publication_excerpt_admin_assets( $hook ) {
 		. "\t\tvar source = row.querySelector('.dobolink-excerpt-source');\n"
 		. "\t\tvar input = editor.querySelector('textarea[name=\"dobolink_publication_excerpt\"]');\n"
 		. "\t\tif (source && input) { input.value = source.value; }\n"
+		. "\t\tvar series = row.querySelector('.dobolink-series-source');\n"
+		. "\t\tvar select = editor.querySelector('select[name=\"dobolink_publication_series\"]');\n"
+		. "\t\tif (series && select) { select.value = series.getAttribute('data-series') || 'seko'; }\n"
 		. "\t};\n"
 		. "\tif (window.jQuery) {\n"
 		. "\t\twindow.jQuery('#inline-edit textarea[name=\"dobolink_publication_excerpt\"]').on('keydown', function (event) {\n"
@@ -610,7 +649,8 @@ function dobolink_publication_excerpt_admin_assets( $hook ) {
 
 	wp_add_inline_style(
 		'common',
-		'.column-dobolink_excerpt{width:22%}'
+		'.column-dobolink_series{width:8%}'
+		. '.column-dobolink_excerpt{width:22%}'
 		. '.column-dobolink_excerpt .dobolink-excerpt-preview{white-space:normal}'
 		. '.inline-edit-row fieldset.dobolink-excerpt-edit{clear:both;float:none;width:100%}'
 		. '.inline-edit-row fieldset.dobolink-excerpt-edit .title{float:none;width:auto}'
@@ -623,7 +663,7 @@ function dobolink_publication_editor_hint( $post ) {
 	if ( $post->post_type !== 'publications' ) {
 		return;
 	}
-	echo '<p class="description">タイトルが書名、内容が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
+	echo '<p class="description">タイトルが書名、内容が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。誌種はサイドの「誌種」です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
 }
 add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 
@@ -1073,3 +1113,107 @@ function dobolink_publication_detail_save( $post_id ) {
 	update_post_meta( $post_id, 'detail_url', $url );
 }
 add_action( 'save_post_publications', 'dobolink_publication_detail_save' );
+
+function dobolink_register_publication_series_meta() {
+	register_post_meta(
+		'publications',
+		'publication_series',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'sanitize_callback' => 'dobolink_sanitize_publication_series',
+			'auth_callback'     => static function () {
+				return current_user_can( 'edit_posts' );
+			},
+		)
+	);
+}
+add_action( 'init', 'dobolink_register_publication_series_meta' );
+
+/**
+ * 誌種が空の既存書籍へ、書名から土木施工か橋かを入れる。
+ */
+function dobolink_migrate_publication_series() {
+	if ( get_option( 'dobolink_publication_series_ready' ) ) {
+		return;
+	}
+
+	$ids = get_posts(
+		array(
+			'post_type'              => 'publications',
+			'post_status'            => 'any',
+			'posts_per_page'         => -1,
+			'fields'                 => 'ids',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => true,
+			'update_post_term_cache' => false,
+		)
+	);
+
+	foreach ( $ids as $post_id ) {
+		$stored = (string) get_post_meta( $post_id, 'publication_series', true );
+		if ( 'seko' === $stored || 'bridge' === $stored ) {
+			continue;
+		}
+		update_post_meta( $post_id, 'publication_series', dobolink_infer_publication_series( get_the_title( $post_id ) ) );
+	}
+
+	update_option( 'dobolink_publication_series_ready', '1', false );
+}
+add_action( 'init', 'dobolink_migrate_publication_series', 20 );
+
+function dobolink_publication_series_meta_box() {
+	add_meta_box(
+		'dobolink_publication_series',
+		'誌種',
+		'dobolink_publication_series_meta_box_html',
+		'publications',
+		'side',
+		'high'
+	);
+}
+add_action( 'add_meta_boxes_publications', 'dobolink_publication_series_meta_box' );
+
+function dobolink_publication_series_meta_box_html( $post ) {
+	$series = dobolink_publication_series( $post->ID );
+	wp_nonce_field( 'dobolink_publication_series_save', 'dobolink_publication_series_nonce' );
+	?>
+	<?php foreach ( dobolink_publication_series_choices() as $value => $label ) : ?>
+		<p>
+			<label>
+				<input type="radio" name="dobolink_publication_series" value="<?php echo esc_attr( $value ); ?>" <?php checked( $series, $value ); ?> />
+				<?php echo esc_html( $label ); ?>
+			</label>
+		</p>
+	<?php endforeach; ?>
+	<p class="description">書籍情報では、土木施工は新しい順に12冊（最新号を含む）、橋は公開日から1年以内だけ出します。期間を過ぎた書籍も、公開したままなら記事の掲載誌に選べます。一覧のクイック編集からも変えられます。</p>
+	<?php
+}
+
+function dobolink_publication_series_save( $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$from_editor = isset( $_POST['dobolink_publication_series_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_publication_series_nonce'] ) ), 'dobolink_publication_series_save' );
+	$from_quick  = isset( $_POST['dobolink_publication_series_quick_nonce'], $_POST['_inline_edit'] )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['dobolink_publication_series_quick_nonce'] ) ), 'dobolink_publication_series_quick_save' )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_inline_edit'] ) ), 'inlineeditnonce' );
+	if ( ! $from_editor && ! $from_quick ) {
+		return;
+	}
+	if ( ! isset( $_POST['dobolink_publication_series'] ) ) {
+		return;
+	}
+
+	$series = dobolink_sanitize_publication_series( sanitize_text_field( wp_unslash( $_POST['dobolink_publication_series'] ) ) );
+	update_post_meta( $post_id, 'publication_series', $series );
+}
+add_action( 'save_post_publications', 'dobolink_publication_series_save' );

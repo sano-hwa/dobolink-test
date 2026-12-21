@@ -7,11 +7,15 @@ get_template_part( 'template-parts/page-head' );
 
 $paged    = max( 1, (int) get_query_var( 'paged' ) );
 $featured = null;
-if ( $paged === 1 ) {
+$listed   = dobolink_listed_publication_ids();
+if ( $paged === 1 && $listed ) {
 	$latest = new WP_Query(
 		array(
 			'post_type'      => 'publications',
 			'posts_per_page' => 1,
+			'post__in'       => $listed,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
 			'no_found_rows'  => true,
 		)
 	);
