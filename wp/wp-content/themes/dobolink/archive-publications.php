@@ -71,7 +71,7 @@ if ( $paged === 1 ) {
         $excerpt    = get_post_field( 'post_excerpt', get_the_ID() );
         $detail_url = dobolink_publication_detail_url();
         ?>
-        <li class="reveal">
+        <li class="reveal pub-list__item">
           <?php if ( $detail_url ) : ?>
             <a class="pub-card" href="<?php echo esc_url( $detail_url ); ?>" target="_blank" rel="noopener noreferrer">
           <?php else : ?>

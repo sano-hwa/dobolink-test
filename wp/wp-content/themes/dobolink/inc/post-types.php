@@ -493,6 +493,127 @@ function dobolink_publication_excerpt_editor_label() {
 }
 add_action( 'enqueue_block_editor_assets', 'dobolink_publication_excerpt_editor_label' );
 
+/**
+ * 書籍一覧に「内容」列を足す。
+ * クイック編集の欄は、独自の列があるときだけ出る。
+ */
+function dobolink_publication_excerpt_columns( $columns ) {
+	$next = array();
+	foreach ( $columns as $key => $label ) {
+		$next[ $key ] = $label;
+		if ( 'title' === $key ) {
+			$next['dobolink_excerpt'] = '内容';
+		}
+	}
+	return $next;
+}
+add_filter( 'manage_publications_posts_columns', 'dobolink_publication_excerpt_columns' );
+
+function dobolink_publication_excerpt_column( $column, $post_id ) {
+	if ( 'dobolink_excerpt' !== $column ) {
+		return;
+	}
+
+	$excerpt = (string) get_post_field( 'post_excerpt', $post_id, 'raw' );
+	echo '<textarea class="dobolink-excerpt-source hidden" hidden readonly tabindex="-1" aria-hidden="true">' . esc_textarea( $excerpt ) . '</textarea>';
+	if ( '' === $excerpt ) {
+		echo '<span aria-hidden="true">—</span>';
+		return;
+	}
+	echo '<span class="dobolink-excerpt-preview">' . wp_kses( nl2br( esc_html( $excerpt ), false ), array( 'br' => array() ) ) . '</span>';
+}
+add_action( 'manage_publications_posts_custom_column', 'dobolink_publication_excerpt_column', 10, 2 );
+
+/**
+ * クイック編集の内容欄。
+ * 欄名を excerpt にすると、本体が保存前に今の抜粋で上書きする。
+ */
+function dobolink_publication_excerpt_quick_edit( $column, $post_type ) {
+	if ( 'dobolink_excerpt' !== $column || 'publications' !== $post_type ) {
+		return;
+	}
+	?>
+	<fieldset class="dobolink-excerpt-edit">
+		<div class="inline-edit-col">
+			<label>
+				<span class="title">内容</span>
+				<span class="input-text-wrap">
+					<textarea cols="22" rows="3" name="dobolink_publication_excerpt" autocomplete="off"></textarea>
+				</span>
+			</label>
+			<p class="description">一覧カードの補足（号・価格など）です。改行も反映されます。空欄にすると補足を出しません。</p>
+		</div>
+	</fieldset>
+	<?php
+}
+add_action( 'quick_edit_custom_box', 'dobolink_publication_excerpt_quick_edit', 10, 2 );
+
+/**
+ * クイック編集の内容を抜粋として保存する。
+ * 本体が書き込む直前の値を差し替える。
+ */
+function dobolink_publication_excerpt_quick_save( $data, $postarr ) {
+	if ( ! isset( $data['post_type'] ) || 'publications' !== $data['post_type'] ) {
+		return $data;
+	}
+	if ( ! isset( $_POST['dobolink_publication_excerpt'], $_POST['_inline_edit'] ) ) {
+		return $data;
+	}
+	if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_inline_edit'] ) ), 'inlineeditnonce' ) ) {
+		return $data;
+	}
+	$post_id = isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
+	if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+		return $data;
+	}
+
+	$excerpt = wp_slash( (string) wp_unslash( $_POST['dobolink_publication_excerpt'] ) );
+	$data['post_excerpt'] = apply_filters( 'excerpt_save_pre', $excerpt );
+	return $data;
+}
+add_filter( 'wp_insert_post_data', 'dobolink_publication_excerpt_quick_save', 10, 2 );
+
+function dobolink_publication_excerpt_admin_assets( $hook ) {
+	if ( 'edit.php' !== $hook ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || 'publications' !== $screen->post_type ) {
+		return;
+	}
+
+	wp_enqueue_script( 'inline-edit-post' );
+	wp_add_inline_script(
+		'inline-edit-post',
+		"(function () {\n"
+		. "\tif (!window.inlineEditPost || !inlineEditPost.edit) { return; }\n"
+		. "\tvar edit = inlineEditPost.edit;\n"
+		. "\tinlineEditPost.edit = function (id) {\n"
+		. "\t\tedit.apply(this, arguments);\n"
+		. "\t\tvar postId = typeof id === 'object' ? parseInt(this.getId(id), 10) : parseInt(id, 10);\n"
+		. "\t\tif (!postId) { return; }\n"
+		. "\t\tvar row = document.getElementById('post-' + postId);\n"
+		. "\t\tvar editor = document.getElementById('edit-' + postId);\n"
+		. "\t\tif (!row || !editor) { return; }\n"
+		. "\t\tvar source = row.querySelector('.dobolink-excerpt-source');\n"
+		. "\t\tvar input = editor.querySelector('textarea[name=\"dobolink_publication_excerpt\"]');\n"
+		. "\t\tif (source && input) { input.value = source.value; }\n"
+		. "\t};\n"
+		. "})();\n"
+	);
+
+	wp_add_inline_style(
+		'common',
+		'.column-dobolink_excerpt{width:22%}'
+		. '.column-dobolink_excerpt .dobolink-excerpt-preview{white-space:normal}'
+		. '.inline-edit-row fieldset.dobolink-excerpt-edit{clear:both;float:none;width:100%}'
+		. '.inline-edit-row fieldset.dobolink-excerpt-edit .title{float:none;width:auto}'
+		. '.inline-edit-row fieldset.dobolink-excerpt-edit textarea{width:100%;box-sizing:border-box}'
+	);
+}
+add_action( 'admin_enqueue_scripts', 'dobolink_publication_excerpt_admin_assets' );
+
 function dobolink_publication_editor_hint( $post ) {
 	if ( $post->post_type !== 'publications' ) {
 		return;

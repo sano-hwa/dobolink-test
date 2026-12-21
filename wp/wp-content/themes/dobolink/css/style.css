@@ -3829,6 +3829,10 @@ a.dobokulab-btn.reveal {
   list-style: none;
 }
 
+.pub-list__item {
+  display: flex;
+}
+
 .pub-card {
   display: flex;
   flex-direction: column;
@@ -3846,6 +3850,7 @@ a.dobokulab-btn.reveal {
   flex-direction: column;
   gap: 20px;
   min-height: 110px;
+  flex-grow: 1;
   border-bottom: 1px solid #000;
 }
 
