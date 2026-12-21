@@ -27,6 +27,37 @@ get_template_part( 'template-parts/page-head' );
         </p>
       </div>
 
+      <section class="about-ai reveal" aria-labelledby="about-ai-title">
+        <div class="about-ai__body">
+          <h2 class="about-ai__title" id="about-ai-title">
+            <span class="about-ai__mark" aria-hidden="true"></span>
+            <span class="about-ai__title-text">
+              <span class="about-ai__title-line">AI時代だからこそ、</span>
+              <span class="about-ai__title-line">現場から生まれる確かな知識を。</span>
+            </span>
+          </h2>
+          <div class="about-ai__text">
+            <p>
+              AIの発展によって、情報を得ることが容易になった今、私たちは情報そのものの価値を改めて考える必要があります。
+            </p>
+            <p>
+              土木の現場で培われる技術、経験、判断、そして試行錯誤。そこから生まれる知見を正確に記録し、社会に共有し、次の世代へ伝えていくことは、時代が変化しても失われることのない価値です。
+            </p>
+            <p>
+              DOBOLINKは、専門誌『土木施工』『橋』とともに、技術を記録すること、社会に伝えること、次世代へ継承することの意義を追求していきます。
+            </p>
+          </div>
+        </div>
+        <div class="about-ai__photo">
+          <img
+            src="<?php echo esc_url( dobolink_uri( 'images/about-ai-bridge.jpg' ) ); ?>"
+            alt="デジタルの光が重なる斜張橋"
+            width="1024"
+            height="558"
+          />
+        </div>
+      </section>
+
       <section class="about-page__section about-page__section--mission">
         <h2 class="about-page__heading reveal">私たちがめざすこと</h2>
         <div class="about-page__copy reveal">

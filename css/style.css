@@ -3977,8 +3977,92 @@ a.dobokulab-btn.reveal {
   line-height: 1.6;
 }
 
+.about-ai {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  align-items: stretch;
+  margin-top: 36px;
+  border: 2px solid var(--green);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.about-ai__body {
+  position: relative;
+  z-index: 1;
+  padding: 32px 88px 32px 32px;
+}
+
+.about-ai__title {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.about-ai__mark {
+  flex: none;
+  width: 10px;
+  background: var(--green);
+}
+
+.about-ai__title-line {
+  display: block;
+  text-wrap: balance;
+}
+
+.about-ai__text {
+  margin-top: 18px;
+  padding-left: 26px;
+  color: #000;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.about-ai__text p + p {
+  margin-top: 0.7em;
+}
+
+.about-ai__photo {
+  position: relative;
+}
+
+.about-ai__photo img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% + 72px);
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 46% 42%;
+  clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 1100px) {
+  .about-ai__body {
+    padding-right: 76px;
+  }
+
+  .about-ai__title {
+    font-size: 26px;
+  }
+
+  .about-ai__photo img {
+    width: calc(100% + 52px);
+    clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
 .about-page__section--mission {
-  margin-top: 281px;
+  margin-top: 96px;
 }
 
 .about-page__section--contents {
@@ -4127,6 +4211,27 @@ a.dobokulab-btn.reveal {
     padding: 10px 16px;
     font-size: 18px;
   }
+
+  .about-ai {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-ai__body {
+    padding: 24px 20px 20px;
+  }
+
+  .about-ai__title {
+    font-size: 24px;
+  }
+
+  .about-ai__photo img {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    clip-path: none;
+  }
 }
 
 @media (max-width: 767px) {
@@ -4151,6 +4256,18 @@ a.dobokulab-btn.reveal {
 
   .about-page__lead {
     margin-top: 28px;
+  }
+
+  .about-ai {
+    margin-top: 24px;
+  }
+
+  .about-ai__title {
+    font-size: clamp(18px, 4.8vw, 22px);
+  }
+
+  .about-ai__text {
+    font-size: 14px;
   }
 
   .about-page__section--mission,
