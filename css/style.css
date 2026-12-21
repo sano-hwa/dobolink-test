@@ -1004,6 +1004,10 @@ p {
   gap: 20px;
 }
 
+.company > a {
+  flex: none;
+}
+
 .company__logo {
   width: 90px;
   height: 90px;

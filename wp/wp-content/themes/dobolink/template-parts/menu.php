@@ -32,7 +32,9 @@
           <p class="brand-lead">技術、現場、歴史。土木の価値を、選び、編み、届けます。</p>
         </div>
         <div class="company">
-          <img class="company__logo" src="<?php echo esc_url( dobolink_uri( 'images/logo-office.svg' ) ); ?>" alt="" width="90" height="90" />
+          <a href="https://officespace.co.jp/" target="_blank" rel="noopener noreferrer">
+            <img class="company__logo" src="<?php echo esc_url( dobolink_uri( 'images/logo-office.svg' ) ); ?>" alt="株式会社オフィス・スペース" width="90" height="90" />
+          </a>
           <div>
             <p class="company__name">株式会社オフィス・スペース</p>
             <p class="company__address">〒103-0025　<br />東京都中央区日本橋茅場町2-12-3 寿ビル2F<br />TEL：03-5645-1448</p>
