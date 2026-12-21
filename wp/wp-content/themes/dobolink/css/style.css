@@ -4941,8 +4941,23 @@ body:has(.ad-hero) {
 }
 
 .strengths__item:nth-child(n + 3) {
-  padding-top: 72px;
+  padding-top: 40px;
   border-top: 3px dotted var(--green);
+}
+
+.strengths__item:nth-child(3) {
+  position: relative;
+  border-right: 0;
+}
+
+.strengths__item:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: 0;
+  bottom: 0;
+  border-right: 3px dotted var(--green);
+  pointer-events: none;
 }
 
 .strengths__item img {
@@ -6085,6 +6100,10 @@ body:has(.ad-hero) {
     margin-top: 28px;
     padding-top: 28px;
     border-top: 3px dotted var(--green);
+  }
+
+  .strengths__item:nth-child(3)::after {
+    content: none;
   }
 
   .stat-pair__item {
