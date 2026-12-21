@@ -15,6 +15,21 @@ get_template_part( 'template-parts/page-head' );
     <p class="pub__en" lang="en">Articles</p>
   </div>
   <?php dobolink_article_loop(); ?>
+  <?php
+  $list_categories = dobolink_post_categories();
+  if ( $list_categories ) :
+    ?>
+    <div class="home-cats reveal">
+      <p class="home-cats__title">カテゴリー</p>
+      <ul class="home-cats__list">
+        <?php foreach ( $list_categories as $list_category ) : ?>
+          <li>
+            <a class="home-cats__link" href="<?php echo esc_url( get_category_link( $list_category ) ); ?>"><?php echo esc_html( $list_category->name ); ?></a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  <?php endif; ?>
 </main>
 <?php
 get_footer();

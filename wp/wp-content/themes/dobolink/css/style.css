@@ -886,6 +886,62 @@ a.featured__link:focus-visible {
   line-height: 1.6;
 }
 
+.home-cats {
+  margin: 80px 0 0;
+  padding-top: 48px;
+  border-top: 1px solid var(--gray);
+}
+
+.home-cats__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.home-cats__title::before,
+.home-cats__title::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--black);
+}
+
+.home-cats__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.home-cats__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px;
+  border-radius: 26px;
+  background: var(--black);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.4;
+  transition: background-color 0.3s ease;
+}
+
+.home-cats__link:hover,
+.home-cats__link:focus-visible {
+  background: var(--green);
+}
+
+.home-cats__link:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
 .promos {
   display: grid;
   grid-template-columns: 50% 50%;
@@ -3340,6 +3396,26 @@ a.dobokulab-btn.reveal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 20px;
     margin-top: 48px;
+  }
+
+  .home-cats {
+    margin-top: 48px;
+    padding-top: 40px;
+  }
+
+  .home-cats__title {
+    font-size: 14px;
+    letter-spacing: 0.12em;
+  }
+
+  .home-cats__list {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .home-cats__link {
+    padding: 8px 18px;
+    font-size: 14px;
   }
 
   .promo {
@@ -6526,6 +6602,7 @@ body:has(.ad-hero) {
   white-space: nowrap;
 }
 
+.post-cats,
 .post-tags {
   display: flex;
   flex-direction: column;
@@ -6630,6 +6707,7 @@ body:has(.ad-hero) {
   .post__section,
   .post__split,
   .post-issue,
+  .post-cats,
   .post-tags,
   .post-related,
   .post__more {

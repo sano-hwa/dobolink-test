@@ -50,6 +50,20 @@ while ( have_posts() ) :
 
   <?php get_template_part( 'template-parts/post-issue' ); ?>
 
+  <?php
+  $detail_categories = dobolink_post_categories();
+  if ( $detail_categories ) :
+    ?>
+    <section class="post-cats reveal" aria-labelledby="post-cats-title">
+      <h2 class="post-tags__title" id="post-cats-title">カテゴリー</h2>
+      <ul class="post-tags__list">
+        <?php foreach ( $detail_categories as $detail_category ) : ?>
+          <li><a href="<?php echo esc_url( get_category_link( $detail_category ) ); ?>"><?php echo esc_html( $detail_category->name ); ?></a></li>
+        <?php endforeach; ?>
+      </ul>
+    </section>
+  <?php endif; ?>
+
   <?php if ( $tags ) : ?>
     <section class="post-tags reveal">
       <h2 class="post-tags__title">関連タグ</h2>

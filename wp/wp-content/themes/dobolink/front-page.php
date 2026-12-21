@@ -131,6 +131,21 @@ $home_books = new WP_Query(
         ?>
       </div>
     </div>
+    <?php
+    $home_categories = dobolink_post_categories();
+    if ( $home_categories ) :
+      ?>
+      <div class="home-cats reveal">
+        <p class="home-cats__title">カテゴリー</p>
+        <ul class="home-cats__list">
+          <?php foreach ( $home_categories as $home_category ) : ?>
+            <li>
+              <a class="home-cats__link" href="<?php echo esc_url( get_category_link( $home_category ) ); ?>"><?php echo esc_html( $home_category->name ); ?></a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    <?php endif; ?>
   </section>
 
   <section class="publications" id="publications" aria-labelledby="publications-title">

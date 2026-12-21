@@ -92,6 +92,52 @@ function dobolink_lab_categories() {
 	);
 }
 
+/**
+ * 公開中のドボリンク記事に付いているカテゴリー。
+ * 振り分け用の「記事」「土木ラボ」と未分類は含めない。
+ * 1件以下のときは一覧を出さないので、空配列を返す。
+ */
+function dobolink_post_categories() {
+	$post_ids = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	if ( ! $post_ids ) {
+		return array();
+	}
+
+	$terms = wp_get_object_terms(
+		$post_ids,
+		'category',
+		array(
+			'orderby' => 'name',
+			'order'   => 'ASC',
+		)
+	);
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return array();
+	}
+
+	$skip = array( 'uncategorized', 'articles', 'lab' );
+	$terms = array_values(
+		array_filter(
+			$terms,
+			static function ( $term ) use ( $skip ) {
+				return ! in_array( $term->slug, $skip, true );
+			}
+		)
+	);
+	if ( count( $terms ) < 2 ) {
+		return array();
+	}
+	return $terms;
+}
+
 function dobolink_movies_url() {
 	return home_url( '/lab/movies/' );
 }
