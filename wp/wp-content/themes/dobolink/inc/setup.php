@@ -77,6 +77,24 @@ function dobolink_noscript_css() {
 }
 add_action( 'wp_head', 'dobolink_noscript_css', 20 );
 
+/**
+ * /lab/ 配下だけ、土木ラボ用のファビコンに差し替える。
+ * それ以外のページは管理画面のサイトアイコンのまま。
+ */
+function dobolink_lab_favicon() {
+	if ( ! dobolink_is_lab_view() ) {
+		return;
+	}
+
+	remove_action( 'wp_head', 'wp_site_icon', 99 );
+
+	$url = esc_url( dobolink_uri( 'images/favicon-lab.png' ) );
+	printf( '<link rel="icon" href="%s" sizes="32x32" />' . "\n", $url );
+	printf( '<link rel="icon" href="%s" sizes="192x192" />' . "\n", $url );
+	printf( '<link rel="apple-touch-icon" href="%s" />' . "\n", $url );
+}
+add_action( 'wp_head', 'dobolink_lab_favicon', 1 );
+
 function dobolink_ensure_pages() {
 	$pages = array(
 		'about'     => array(
