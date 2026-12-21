@@ -254,34 +254,96 @@ function dobolink_is_lab_view() {
 	return $path === 'lab' || strpos( $path, 'lab/' ) === 0;
 }
 
-function dobolink_document_title( $parts ) {
+function dobolink_archive_title_label() {
 	if ( is_tax( 'lab_category' ) || is_tax( 'lab_tag' ) ) {
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
-			$parts['title'] = $term->name;
+			return $term->name;
 		}
-	} elseif ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
-		$parts['title'] = '記事一覧';
-	} elseif ( is_post_type_archive( 'publications' ) ) {
-		$parts['title'] = '書籍情報';
-	} elseif ( is_post_type_archive( 'movies' ) ) {
-		$parts['title'] = '動画一覧';
+	}
+	if ( get_query_var( 'dobolink_posts' ) || is_post_type_archive( 'articles' ) ) {
+		return '記事一覧';
+	}
+	if ( is_post_type_archive( 'publications' ) ) {
+		return '書籍情報';
+	}
+	if ( is_post_type_archive( 'movies' ) ) {
+		return '動画一覧';
+	}
+	return '';
+}
+
+function dobolink_lab_title_suffix() {
+	return '教えて！みんなの土木ラボ - DOBOLINK - 土木を、もっとおもしろく。';
+}
+
+function dobolink_lab_base_title() {
+	$label = dobolink_archive_title_label();
+	if ( $label !== '' ) {
+		return $label;
+	}
+	if ( is_singular() ) {
+		return wp_strip_all_tags( single_post_title( '', false ) );
+	}
+	if ( is_404() ) {
+		return 'ページが見つかりません';
+	}
+	if ( is_page( 'lab' ) || is_page_template( 'page-dobokulab.php' ) ) {
+		return '教えて！みんなの土木ラボ';
+	}
+
+	$queried = get_queried_object();
+	if ( $queried instanceof WP_Post ) {
+		return wp_strip_all_tags( get_the_title( $queried ) );
+	}
+	if ( $queried instanceof WP_Term ) {
+		return $queried->name;
+	}
+
+	return '';
+}
+
+function dobolink_lab_full_title() {
+	$brand  = '教えて！みんなの土木ラボ';
+	$suffix = dobolink_lab_title_suffix();
+	$title  = trim( (string) dobolink_lab_base_title() );
+	$paged  = max( (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+
+	if ( $paged >= 2 ) {
+		$title = trim( $title . ' - ' . $paged . 'ページ目' );
+	}
+	if ( $title === '' || $title === $brand || $title === $suffix ) {
+		return $suffix;
+	}
+	if ( substr( $title, -strlen( $suffix ) ) === $suffix ) {
+		return $title;
+	}
+
+	return $title . ' - ' . $suffix;
+}
+
+function dobolink_document_title( $parts ) {
+	$label = dobolink_archive_title_label();
+	if ( $label !== '' ) {
+		$parts['title'] = $label;
 	}
 
 	if ( ! dobolink_is_lab_view() ) {
 		return $parts;
 	}
 
-	$brand = '教えて！みんなの土木ラボ';
-	$title = isset( $parts['title'] ) ? trim( (string) $parts['title'] ) : '';
+	$brand   = '教えて！みんなの土木ラボ';
+	$tagline = '土木を、もっとおもしろく。';
+	$title   = isset( $parts['title'] ) ? trim( (string) $parts['title'] ) : '';
 	if ( $title === '' ) {
 		$title = $brand;
 	}
 	$parts['title'] = $title;
+	unset( $parts['tagline'] );
 
-	$suffix = $brand . ' - DOBOLINK';
+	$suffix = dobolink_lab_title_suffix();
 	if ( $title === $brand || $title === $suffix ) {
-		$parts['site'] = 'DOBOLINK';
+		$parts['site'] = 'DOBOLINK - ' . $tagline;
 	} else {
 		$parts['site'] = $suffix;
 	}
@@ -289,3 +351,17 @@ function dobolink_document_title( $parts ) {
 	return $parts;
 }
 add_filter( 'document_title_parts', 'dobolink_document_title' );
+
+/**
+ * AIOSEO は pre_get_document_title でタイトルを確定するため、
+ * document_title_parts だけでは土木ラボの接尾辞が付かない。
+ */
+function dobolink_lab_seo_title( $title ) {
+	if ( is_admin() || ! dobolink_is_lab_view() ) {
+		return $title;
+	}
+	return dobolink_lab_full_title();
+}
+add_filter( 'pre_get_document_title', 'dobolink_lab_seo_title', 100000 );
+add_filter( 'aioseo_title', 'dobolink_lab_seo_title', 20 );
+add_filter( 'aioseop_title', 'dobolink_lab_seo_title', 20 );
