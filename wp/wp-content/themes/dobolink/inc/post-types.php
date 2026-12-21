@@ -541,7 +541,7 @@ function dobolink_publication_excerpt_quick_edit( $column, $post_type ) {
 					<textarea cols="22" rows="3" name="dobolink_publication_excerpt" autocomplete="off"></textarea>
 				</span>
 			</label>
-			<p class="description">一覧カードの補足（号・価格など）です。改行も反映されます。空欄にすると補足を出しません。</p>
+			<p class="description">一覧カードの補足（号・価格など）です。この欄では Enter で改行できます。空欄にすると補足を出しません。</p>
 		</div>
 	</fieldset>
 	<?php
@@ -600,6 +600,11 @@ function dobolink_publication_excerpt_admin_assets( $hook ) {
 		. "\t\tvar input = editor.querySelector('textarea[name=\"dobolink_publication_excerpt\"]');\n"
 		. "\t\tif (source && input) { input.value = source.value; }\n"
 		. "\t};\n"
+		. "\tif (window.jQuery) {\n"
+		. "\t\twindow.jQuery('#inline-edit textarea[name=\"dobolink_publication_excerpt\"]').on('keydown', function (event) {\n"
+		. "\t\t\tif (event.which === 13) { event.stopPropagation(); }\n"
+		. "\t\t});\n"
+		. "\t}\n"
 		. "})();\n"
 	);
 
