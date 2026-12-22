@@ -3184,10 +3184,10 @@ a.dobokulab-btn.reveal {
   .nav__inner {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "links"
       "brand"
-      "company"
-      "sub";
+      "links"
+      "sub"
+      "company";
   }
 }
 
