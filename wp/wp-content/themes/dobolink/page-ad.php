@@ -406,7 +406,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
                 width="1400"
                 height="753"
               />
-              <p class="stat__value"><span>10,500</span>部/月</p>
+              <p class="stat__value"><span>10,000</span>部/月</p>
               <p class="stat__text">
                 （仮）『土木施工』は1960年12月創刊。総合土木技術誌として、65年以上にわたり、土木技術者に読み継がれてきました。
               </p>
