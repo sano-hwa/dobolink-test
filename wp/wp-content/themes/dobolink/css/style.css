@@ -387,7 +387,7 @@ p {
   position: fixed;
   right: 27px;
   bottom: 21px;
-  width: min(530px, 36%);
+  width: min(530px, 50%);
   z-index: 15;
 }
 
@@ -3095,12 +3095,8 @@ a.dobokulab-btn.reveal {
   }
   .hero__banner {
     position: fixed;
-    right: auto;
-    left: 50%;
     bottom: 16px;
-    width: min(530px, calc(100% - 32px));
     margin: 0;
-    translate: -50% 0;
   }
 
   .about::after {
@@ -3272,7 +3268,7 @@ a.dobokulab-btn.reveal {
   }
 
   .hero__banner {
-    width: min(530px, calc(100% - 24px));
+    width: min(530px, 60%);
     margin: 0;
   }
 
@@ -5870,7 +5866,7 @@ body:has(.ad-hero) {
   }
 
   .ad-nav {
-    position: sticky;
+    position: static;
     top: 0;
     z-index: 30;
     flex-direction: row;
