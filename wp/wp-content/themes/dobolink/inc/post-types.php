@@ -663,7 +663,7 @@ function dobolink_publication_editor_hint( $post ) {
 	if ( $post->post_type !== 'publications' ) {
 		return;
 	}
-	echo '<p class="description">タイトルが書名、内容が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。誌種はサイドの「誌種」です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
+	echo '<p class="description">タイトルが書名、内容が一覧カードの補足（号・価格など）、本文が最新号の紹介文、アイキャッチが表紙です。トップの大きな書名は、半角換算（半角1・全角2）で10文字ごとに、半角スペースの位置でPC幅だけ改行します。10文字以内に収まる語は同じ行に残します。誌種はサイドの「誌種」です。詳細リンクは下の「詳細ページのURL」です。別サイトを新しいタブで開きます。空欄のときは「詳しく見る」などのボタンを出しません。</p>';
 }
 add_action( 'edit_form_after_title', 'dobolink_publication_editor_hint' );
 

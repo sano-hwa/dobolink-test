@@ -849,6 +849,11 @@ a.featured__link:focus-visible {
   transition: background-color 0.3s ease;
 }
 
+.featured__label .br-sp,
+.post-issue__name-line .br-sp {
+  display: none;
+}
+
 .featured__lead {
   margin-top: 40px;
   font-size: 18px;
@@ -3384,6 +3389,10 @@ a.dobokulab-btn.reveal {
 
   .featured__label .br-pc {
     display: none;
+  }
+
+  .featured__label .br-sp {
+    display: inline;
   }
 
   .featured__lead,
@@ -6905,6 +6914,10 @@ body:has(.ad-hero) {
 
   .post-issue__name-line .br-pc {
     display: none;
+  }
+
+  .post-issue__name-line .br-sp {
+    display: inline;
   }
 
   .post-issue__feature {

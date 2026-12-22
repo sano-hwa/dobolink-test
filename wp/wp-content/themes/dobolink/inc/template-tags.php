@@ -766,19 +766,95 @@ function dobolink_pickup_slides() {
 }
 
 /**
- * 書籍タイトルの半角スペースを、PC幅だけで改行にする。
- * 連続する半角スペースは1つの改行にまとめ、前後の空白は除く。
+ * タイトルの表示幅を、半角1・全角2で数える。
+ */
+function dobolink_title_halfwidth_length( $title ) {
+	$title = (string) $title;
+	if ( function_exists( 'mb_strwidth' ) ) {
+		return (int) mb_strwidth( $title, 'UTF-8' );
+	}
+
+	$length = 0;
+	$chars  = preg_split( '//u', $title, -1, PREG_SPLIT_NO_EMPTY );
+	if ( ! is_array( $chars ) ) {
+		return strlen( $title );
+	}
+
+	foreach ( $chars as $char ) {
+		$length += ( strlen( $char ) === 1 ) ? 1 : 2;
+	}
+
+	return $length;
+}
+
+/**
+ * 書籍タイトルを、半角換算10文字ごとに半角スペース位置で分ける。
+ * 10文字以内に収まる語は同じ行に残す。連続する半角スペースは1つにまとめ、前後の空白は除く。
+ */
+function dobolink_title_pc_break_lines( $title, $limit = 10 ) {
+	$title = trim( (string) $title );
+	if ( $title === '' ) {
+		return array();
+	}
+
+	$paragraphs = preg_split( '/\R/u', $title );
+	$lines      = array();
+
+	foreach ( $paragraphs as $paragraph ) {
+		$paragraph = trim( preg_replace( '/ +/', ' ', $paragraph ) );
+		if ( $paragraph === '' ) {
+			continue;
+		}
+
+		$words   = explode( ' ', $paragraph );
+		$current = '';
+
+		foreach ( $words as $word ) {
+			if ( $current === '' ) {
+				$current = $word;
+				continue;
+			}
+
+			$candidate = $current . ' ' . $word;
+			if ( dobolink_title_halfwidth_length( $candidate ) <= $limit ) {
+				$current = $candidate;
+			} else {
+				$lines[] = $current;
+				$current = $word;
+			}
+		}
+
+		if ( $current !== '' ) {
+			$lines[] = $current;
+		}
+	}
+
+	return $lines;
+}
+
+/**
+ * 書籍タイトルを、PC幅だけで半角換算10文字ごとに改行する。
  */
 function dobolink_title_pc_breaks( $title ) {
-	$html = trim( (string) $title );
-	$html = preg_replace( '/ +/', '<br class="br-pc">', esc_html( $html ) );
-	$html = nl2br( $html, false );
+	$lines = dobolink_title_pc_break_lines( $title );
+	if ( ! $lines ) {
+		return '';
+	}
+
+	$html = implode(
+		'<br class="br-pc"><span class="br-sp" aria-hidden="true"> </span>',
+		array_map( 'esc_html', $lines )
+	);
 
 	return wp_kses(
 		$html,
 		array(
-			'br' => array(
+			'br'   => array(
 				'class' => true,
+			),
+			'span' => array(
+				'class'       => true,
+				'aria-hidden' => true,
 			),
 		)
 	);
