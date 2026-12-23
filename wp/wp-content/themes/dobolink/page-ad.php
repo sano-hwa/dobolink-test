@@ -395,7 +395,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               />
               <p class="stat__value"><span>1960</span>年</p>
               <p class="stat__text">
-                （仮）『土木施工』は1960年12月創刊。総合土木技術誌として、65年以上にわたり、土木技術者に読み継がれてきました。
+                『土木施工』は1960年12月創刊。総合土木技術誌として、65年以上にわたり、土木技術者に読み継がれてきました。
               </p>
             </article>
             <article class="stat-pair__item">
@@ -408,7 +408,7 @@ get_template_part( 'template-parts/page-head', null, array( 'width' => 300, 'hei
               />
               <p class="stat__value"><span>10,000</span>部/月</p>
               <p class="stat__text">
-                （仮）『土木施工』は1960年12月創刊。総合土木技術誌として、65年以上にわたり、土木技術者に読み継がれてきました。
+              （仮）土木分野の施工技術・事例を扱う月刊の総合技術誌としてトップシェアを誇ります。全国の現場技術者に毎月お届けしています。
               </p>
             </article>
           </div>
