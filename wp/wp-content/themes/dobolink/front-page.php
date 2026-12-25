@@ -96,15 +96,12 @@ $home_books = new WP_Query(
             $copy_reveal  = $flip ? 'reveal reveal--right' : 'reveal reveal--left';
             $topic        = dobolink_topic_name();
             $article_text = wp_trim_words( dobolink_article_description(), 40, '…' );
-            $image        = dobolink_featured_image_url();
-            if ( ! $image ) {
-              $image = dobolink_uri( 'images/article-hero.jpg' );
-            }
+            $image        = dobolink_home_article_image();
             ?>
             <article class="article<?php echo $flip ? ' article--flip' : ''; ?>">
               <a class="article__link" href="<?php the_permalink(); ?>">
                 <div class="article__photo <?php echo esc_attr( $photo_reveal ); ?>">
-                  <img src="<?php echo esc_url( $image ); ?>" alt="" width="1800" height="1350" />
+                  <img src="<?php echo esc_url( $image['url'] ); ?>" alt="" width="<?php echo esc_attr( (string) $image['width'] ); ?>" height="<?php echo esc_attr( (string) $image['height'] ); ?>" />
                 </div>
                 <div class="article__copy <?php echo esc_attr( $copy_reveal ); ?>">
                   <div class="article__meta">

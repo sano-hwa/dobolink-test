@@ -674,6 +674,38 @@ function dobolink_attachment_upload_url( $attachment_id ) {
 	return $url ? $url : '';
 }
 
+/**
+ * 添付ファイルの、アップロード時点の画像パス。
+ */
+function dobolink_attachment_upload_path( $attachment_id ) {
+	$attachment_id = (int) $attachment_id;
+	if ( ! $attachment_id ) {
+		return '';
+	}
+
+	$meta = wp_get_attachment_metadata( $attachment_id );
+	if ( is_array( $meta ) && ! empty( $meta['original_image'] ) ) {
+		$path = wp_get_original_image_path( $attachment_id );
+		if ( $path && file_exists( $path ) ) {
+			return $path;
+		}
+	}
+
+	$backup = get_post_meta( $attachment_id, '_wp_attachment_backup_sizes', true );
+	if ( is_array( $backup ) && ! empty( $backup['full-orig']['file'] ) ) {
+		$file = get_attached_file( $attachment_id );
+		if ( $file ) {
+			$sibling = path_join( dirname( $file ), wp_basename( $backup['full-orig']['file'] ) );
+			if ( file_exists( $sibling ) ) {
+				return $sibling;
+			}
+		}
+	}
+
+	$path = get_attached_file( $attachment_id );
+	return ( $path && file_exists( $path ) ) ? $path : '';
+}
+
 function dobolink_attachment_sibling_url( $attachment_id, $filename ) {
 	$filename = wp_basename( (string) $filename );
 	$file     = get_attached_file( $attachment_id );
@@ -698,6 +730,191 @@ function dobolink_attachment_sibling_url( $attachment_id, $filename ) {
 
 	$relative = substr( $sibling, strlen( $basedir ) + 1 );
 	return $uploads['baseurl'] . '/' . $relative;
+}
+
+/**
+ * アップロード配下のファイルパスを URL にする。
+ */
+function dobolink_upload_path_url( $path ) {
+	$path = wp_normalize_path( (string) $path );
+	if ( $path === '' || ! file_exists( $path ) ) {
+		return '';
+	}
+
+	$uploads = wp_get_upload_dir();
+	if ( ! empty( $uploads['error'] ) || empty( $uploads['basedir'] ) || empty( $uploads['baseurl'] ) ) {
+		return '';
+	}
+
+	$basedir = wp_normalize_path( untrailingslashit( $uploads['basedir'] ) );
+	if ( strpos( $path, $basedir . '/' ) !== 0 ) {
+		return '';
+	}
+
+	$relative = substr( $path, strlen( $basedir ) + 1 );
+	return $uploads['baseurl'] . '/' . $relative;
+}
+
+/**
+ * トップの記事写真枠。表示はおよそ 464×298。Retina とホバー拡大を見て 1200×772 を覆う解像度にする。
+ */
+function dobolink_home_article_cover_size() {
+	return array( 1200, 772 );
+}
+
+/**
+ * 画像を、指定枠を覆える大きさまで縦横比を保って縮小する。切り抜きはしない。
+ * すでに枠より小さいときは、元ファイルのまま返す。
+ */
+function dobolink_resize_image_to_cover( $source_path, $cover_width, $cover_height, $dest_path ) {
+	$source_path  = (string) $source_path;
+	$dest_path    = (string) $dest_path;
+	$cover_width  = (int) $cover_width;
+	$cover_height = (int) $cover_height;
+	if ( $source_path === '' || ! file_exists( $source_path ) || $cover_width < 1 || $cover_height < 1 ) {
+		return false;
+	}
+
+	$size = wp_getimagesize( $source_path );
+	if ( ! is_array( $size ) || empty( $size[0] ) || empty( $size[1] ) ) {
+		return false;
+	}
+
+	$src_width  = (int) $size[0];
+	$src_height = (int) $size[1];
+	$scale      = max( $cover_width / $src_width, $cover_height / $src_height );
+	if ( $scale >= 1 ) {
+		return array(
+			'path'   => $source_path,
+			'width'  => $src_width,
+			'height' => $src_height,
+		);
+	}
+
+	$dst_width  = max( 1, (int) round( $src_width * $scale ) );
+	$dst_height = max( 1, (int) round( $src_height * $scale ) );
+
+	if ( file_exists( $dest_path ) ) {
+		$dest_size = wp_getimagesize( $dest_path );
+		if ( is_array( $dest_size ) && (int) $dest_size[0] === $dst_width && (int) $dest_size[1] === $dst_height ) {
+			return array(
+				'path'   => $dest_path,
+				'width'  => $dst_width,
+				'height' => $dst_height,
+			);
+		}
+	}
+
+	$editor = wp_get_image_editor( $source_path );
+	if ( is_wp_error( $editor ) ) {
+		return false;
+	}
+	if ( method_exists( $editor, 'maybe_exif_rotate' ) ) {
+		$editor->maybe_exif_rotate();
+		$rotated = $editor->get_size();
+		if ( is_array( $rotated ) && ! empty( $rotated['width'] ) && ! empty( $rotated['height'] ) ) {
+			$src_width  = (int) $rotated['width'];
+			$src_height = (int) $rotated['height'];
+			$scale      = max( $cover_width / $src_width, $cover_height / $src_height );
+			if ( $scale >= 1 ) {
+				return array(
+					'path'   => $source_path,
+					'width'  => $src_width,
+					'height' => $src_height,
+				);
+			}
+			$dst_width  = max( 1, (int) round( $src_width * $scale ) );
+			$dst_height = max( 1, (int) round( $src_height * $scale ) );
+		}
+	}
+
+	$editor->set_quality( 82 );
+	$resized = $editor->resize( $dst_width, $dst_height, false );
+	if ( is_wp_error( $resized ) ) {
+		return false;
+	}
+
+	$saved = $editor->save( $dest_path );
+	if ( is_wp_error( $saved ) || empty( $saved['path'] ) ) {
+		return false;
+	}
+
+	return array(
+		'path'   => $saved['path'],
+		'width'  => isset( $saved['width'] ) ? (int) $saved['width'] : $dst_width,
+		'height' => isset( $saved['height'] ) ? (int) $saved['height'] : $dst_height,
+	);
+}
+
+/**
+ * トップの記事写真用。アップロード時のアイキャッチを、表示枠に合う解像度へ下げて返す。
+ */
+function dobolink_home_article_image( $post = 0 ) {
+	$fallback = array(
+		'url'    => dobolink_uri( 'images/article-hero-home.jpg' ),
+		'width'  => 1323,
+		'height' => 772,
+	);
+
+	if ( $post instanceof WP_Post ) {
+		$post_id = (int) $post->ID;
+	} else {
+		$post_id = $post ? (int) $post : (int) get_the_ID();
+	}
+	if ( ! $post_id ) {
+		return $fallback;
+	}
+
+	$attachment_id = (int) get_post_thumbnail_id( $post_id );
+	if ( ! $attachment_id ) {
+		return $fallback;
+	}
+
+	$source_path = dobolink_attachment_upload_path( $attachment_id );
+	$source_url  = dobolink_attachment_upload_url( $attachment_id );
+	if ( $source_path === '' || $source_url === '' ) {
+		return $fallback;
+	}
+
+	$mime = (string) get_post_mime_type( $attachment_id );
+	if ( $mime === 'image/gif' ) {
+		$size = wp_getimagesize( $source_path );
+		return array(
+			'url'    => $source_url,
+			'width'  => ( is_array( $size ) && ! empty( $size[0] ) ) ? (int) $size[0] : 1200,
+			'height' => ( is_array( $size ) && ! empty( $size[1] ) ) ? (int) $size[1] : 772,
+		);
+	}
+
+	list( $cover_width, $cover_height ) = dobolink_home_article_cover_size();
+	$info                               = pathinfo( $source_path );
+	$extension                          = isset( $info['extension'] ) ? strtolower( $info['extension'] ) : 'jpg';
+	$source_mtime                       = (int) filemtime( $source_path );
+	$dest_name                          = $info['filename'] . '-home-article-' . $cover_width . 'x' . $cover_height . '-' . $source_mtime . '.' . $extension;
+	$dest_path                          = path_join( dirname( $source_path ), $dest_name );
+
+	$resized = dobolink_resize_image_to_cover( $source_path, $cover_width, $cover_height, $dest_path );
+	if ( ! is_array( $resized ) ) {
+		$size = wp_getimagesize( $source_path );
+		return array(
+			'url'    => $source_url,
+			'width'  => ( is_array( $size ) && ! empty( $size[0] ) ) ? (int) $size[0] : 1200,
+			'height' => ( is_array( $size ) && ! empty( $size[1] ) ) ? (int) $size[1] : 772,
+		);
+	}
+
+	$url = ( wp_normalize_path( $resized['path'] ) === wp_normalize_path( $source_path ) )
+		? $source_url
+		: dobolink_upload_path_url( $resized['path'] );
+	if ( $url === '' ) {
+		$url = $source_url;
+	}
+
+	return array(
+		'url'    => $url,
+		'width'  => (int) $resized['width'],
+		'height' => (int) $resized['height'],
+	);
 }
 
 function dobolink_the_featured_image( $post = 0, $attr = array() ) {
