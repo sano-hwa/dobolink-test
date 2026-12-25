@@ -631,6 +631,19 @@ p {
   gap: 90px;
 }
 
+.articles__comingsoon {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  width: 100%;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .article {
   --article-title-span: 131.6%;
   --article-side-span: 71.7%;
@@ -3031,6 +3044,10 @@ a.dobokulab-btn.reveal {
     width: auto;
   }
 
+  .articles__comingsoon {
+    min-height: 180px;
+  }
+
   .featured__label {
     font-size: 28px;
   }
@@ -3327,6 +3344,10 @@ a.dobokulab-btn.reveal {
 
   .articles__list {
     gap: 40px;
+  }
+
+  .articles__comingsoon {
+    min-height: 120px;
   }
 
   .article__title {

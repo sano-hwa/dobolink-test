@@ -124,6 +124,10 @@ $home_books = new WP_Query(
             $article_index++;
           endwhile;
           wp_reset_postdata();
+        else :
+          ?>
+          <p class="articles__comingsoon">現在準備中です...</p>
+          <?php
         endif;
         ?>
       </div>
