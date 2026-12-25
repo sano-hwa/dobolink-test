@@ -108,11 +108,11 @@ function dobolink_posts_per_page( $query ) {
 		$query->set( 'orderby', 'date' );
 		$query->set( 'order', 'DESC' );
 		$listed = dobolink_listed_publication_ids();
-		$query->set( 'post__in', $listed ? $listed : array( 0 ) );
-		$paged = max( 1, (int) $query->get( 'paged' ) );
-		if ( 1 === $paged && $listed ) {
-			$query->set( 'post__not_in', array( $listed[0] ) );
+		// 最新号は .pub-feature に出すため、一覧（.pub-list）からは外す。
+		if ( $listed ) {
+			$listed = array_slice( $listed, 1 );
 		}
+		$query->set( 'post__in', $listed ? $listed : array( 0 ) );
 	}
 }
 add_action( 'pre_get_posts', 'dobolink_posts_per_page' );

@@ -72,6 +72,9 @@ if ( $paged === 1 && $listed ) {
       <?php
       while ( have_posts() ) :
         the_post();
+        if ( $featured && (int) get_the_ID() === (int) $featured->ID ) {
+          continue;
+        }
         $excerpt    = get_post_field( 'post_excerpt', get_the_ID() );
         $detail_url = dobolink_publication_detail_url();
         ?>
